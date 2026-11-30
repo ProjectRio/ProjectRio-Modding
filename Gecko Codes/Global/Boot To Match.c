@@ -62,7 +62,7 @@ typedef struct BootStateConfig
     u8 runner_rosterLoc[3];
     u8 runner_charID[3];
 
-    u8 positionSwap[2][9];    // positionSwapMapping, draft-slot order (identity does NOT work)
+    u8 positionSwap[2][9];    // positionSwapMapping: each draft slot's fielding position
 
     // Pitcher stamina per natural batting slot (the inMemRoster index), P1/P2-indexed.
     // TBM_STAMINA_KEEP leaves the game's starting value.
@@ -216,7 +216,7 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
         }
     }
 
-    ForceSwap_StageRoster();
+    ForceSwap_StageRosterKeepPositions();
 
     g_d_GameSettings.StadiumID = (u8)cursorToStadIDMapping[s->stadiumCursor];
 

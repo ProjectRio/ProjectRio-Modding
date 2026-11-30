@@ -32,7 +32,13 @@ re-enters (returning to the menu re-boots). The order is `loadDemoMatch`'s
    = captain) and `rosterSpotFilledInd = 1`. Duplicates allowed over all 54 ids.
 6. Conversion chain, once: `copyInfoToInMemRoster`, `teamLogoDetermination(0/1)`,
    `unsure_FillRosterPositions(0/1)`, `characterSelectScreen(0/1)`,
-   `setCaptainLocInRoster`.
+   `setCaptainLocInRoster`. `unsure_FillRosterPositions` is the CPU/demo
+   auto-picker: it ignores `positionSwapMapping`, gives the captain pitcher and
+   everyone else a position from their class's preferences, and writes its picks
+   back over `positionSwapMapping`. Boot To Match uses
+   `ForceSwap_StageRosterKeepPositions`, which puts the staged positions back
+   before `characterSelectScreen` copies them into `lineUpInfoStruct[team][slot][2]`,
+   the table the fielders are placed from. Instant Randoms keeps the auto picks.
 7. Stadium: `PatchInstruction_Conditional(0x80067220, 0x38800005, 0x38800006)`
    lets `selectRandomStadium()` pick Toy Field too.
 8. Settings: `inningSetting.inningCount` (`0x800E8754`) is the actual inning
@@ -131,7 +137,7 @@ that load, so the gate is self-limiting.
 | currentBatter_A_H[2] | current batter's slot, 1-indexed                       |
 | orderFieldHand/BatHand/Superstar_P1P2[2][9] | per natural batting slot, P1/P2-indexed |
 | runner_present/rosterLoc/charID[3] | 1B/2B/3B                                 |
-| positionSwap[2][9] | `positionSwapMapping`: the fielding position each roster slot plays, in draft order. Staged verbatim; identity does not work because a position-order roster feeds the fielder-table build wrong. |
+| positionSwap[2][9] | `positionSwapMapping`: the fielding position each roster slot plays, in draft order. Restored after the auto-picker overwrites it (step 6), so it reaches the fielders as staged. |
 | stamina_P1P2[2][9] | pitcher stamina (u16) per natural batting slot, P1/P2-indexed; `0xFFFF` keeps the game's starting value. Written to `PitcherStats_P1_P2[team][slot].stamina` (`0x803535D8 + (team*9 + slot)*0x1E`), which `initializeStats()` resets to 10 during the load, so it is re-applied every load frame like the score. |
 | inningRuns_A_H[2][18] | runs per inning (u16), AWAY/HOME. Written to `g_Scores.scores[team].byInning[i]` (away `0x808928A6`, home `0x808928CC`, 2 bytes per inning). `g_Scores.scores` is indexed by half inning, so row 0 is the true away team even on a bottom-of-inning boot. The client caps each inning at 99 and keeps the totals equal to the sums; if a HUD's innings don't add up to its total it books the whole total into inning 1 instead. |
 | hits_A_H[2]        | team hits (u16), AWAY/HOME, written to `g_Scores.hits[team].total` (`0x808928F0` / `0x80892916`), which the scoreboard's H column shows. Per-inning hits are left at 0; the game only increments them and nothing restored reads them. |
