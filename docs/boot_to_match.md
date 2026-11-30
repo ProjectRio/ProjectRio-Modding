@@ -32,13 +32,23 @@ re-enters (returning to the menu re-boots). The order is `loadDemoMatch`'s
    = captain) and `rosterSpotFilledInd = 1`. Duplicates allowed over all 54 ids.
 6. Conversion chain, once: `copyInfoToInMemRoster`, `teamLogoDetermination(0/1)`,
    `unsure_FillRosterPositions(0/1)`, `characterSelectScreen(0/1)`,
-   `setCaptainLocInRoster`.
+   `setCaptainLocInRoster`. `unsure_FillRosterPositions` is the CPU/demo
+   auto-picker: it ignores `positionSwapMapping`, gives the captain pitcher and
+   everyone else a position from their class's preferences, and writes its picks
+   back over `positionSwapMapping`. Boot To Match uses
+   `ForceSwap_StageRosterKeepPositions`, which puts the staged positions back
+   before `characterSelectScreen` copies them into `lineUpInfoStruct[team][slot][2]`,
+   the table the fielders are placed from. Instant Randoms keeps the auto picks.
 7. Stadium: `PatchInstruction_Conditional(0x80067220, 0x38800005, 0x38800006)`
    lets `selectRandomStadium()` pick Toy Field too.
 8. Settings: `inningSetting.inningCount` (`0x800E8754`) is the actual inning
    count, not a cursor index. `g_d_GameSettings.home_AwaySetting` = who bats
    first (0 = P1 away). `inningSetting.starSkillsSetting` = the match-wide
-   star-swing toggle.
+   star-swing toggle. The boot also writes the menu's own copies in
+   `gameSettings` (`0x803C5F04`): +0x3C first batter, +0x3D star skills and
+   +0x3F mercy (0 or 1). The menu normally fills these before the match, and
+   Rio's HUD file reads them. +0x3C gets the true first batter, so a
+   bottom-of-inning boot writes `1 - firstBatter`.
 9. Superstars: the team-management menu stars a character by parking
    `aiPosSwapInputs.teamManagement_cursorPos[team]` on its slot (1-indexed) and
    calling `transferStatsToInMemRoster(team)`. The boot drives that primitive
@@ -86,7 +96,9 @@ gecko code from a HUD file: it scans the compiled code for the magic `'RIOB'`
   client's byte patching silently stops applying.
 
 Payload layout: `magic` at 0, `spec` at 4 (85 bytes + 1 pad), `config` at 90
-(170 bytes; `stamina_P1P2` at payload 224). 260 bytes in all.
+(246 bytes; `stamina_P1P2` at payload 224, `inningRuns_A_H` at 260, `hits_A_H`
+at 332). 336 bytes in all, so the C0's PIC `bl` is `0x48000155` (336 + 4).
+New fields go at the END of `BootStateConfig` so existing offsets never move.
 
 ### BootMatchSpec
 
@@ -118,15 +130,17 @@ that load, so the gate is self-limiting.
 | apply_state        | 0 = fresh match, 1 = jump to the state below             |
 | inning             | 1-based; keep <= the spec's `innings` (a value past regulation boots into extras and the loader never stages that BGM) |
 | bottom_of_inning   | 0 top, 1 bottom; also sets `homeTeamBattingInd_fieldingTeam` / `awayTeamBattingInd_battingTeam` |
-| score_away/home    | totals, also written to inning 1's box                   |
+| score_away/home    | run totals (`g_Scores.scores[0/1].total`, `0x808928A4` / `0x808928CA`). Must equal the row sums of `inningRuns_A_H`: the game recomputes each total as the sum of its 18 innings (capped at 99) whenever a run scores. |
 | balls, strikes, outs, stars_p1/p2, star_chance | as named                     |
 | apply_order        | 0 = leave the game's default order alone                 |
 | orderChar_A_H[2][9], orderPos_A_H[2][9] | batting order and fielding position per slot, AWAY/HOME order, current-batter-first |
 | currentBatter_A_H[2] | current batter's slot, 1-indexed                       |
 | orderFieldHand/BatHand/Superstar_P1P2[2][9] | per natural batting slot, P1/P2-indexed |
 | runner_present/rosterLoc/charID[3] | 1B/2B/3B                                 |
-| positionSwap[2][9] | `positionSwapMapping`: the fielding position each roster slot plays, in draft order. Staged verbatim; identity does not work because a position-order roster feeds the fielder-table build wrong. |
+| positionSwap[2][9] | `positionSwapMapping`: the fielding position each roster slot plays, in draft order. Restored after the auto-picker overwrites it (step 6), so it reaches the fielders as staged. |
 | stamina_P1P2[2][9] | pitcher stamina (u16) per natural batting slot, P1/P2-indexed; `0xFFFF` keeps the game's starting value. Written to `PitcherStats_P1_P2[team][slot].stamina` (`0x803535D8 + (team*9 + slot)*0x1E`), which `initializeStats()` resets to 10 during the load, so it is re-applied every load frame like the score. |
+| inningRuns_A_H[2][18] | runs per inning (u16), AWAY/HOME. Written to `g_Scores.scores[team].byInning[i]` (away `0x808928A6`, home `0x808928CC`, 2 bytes per inning). `g_Scores.scores` is indexed by half inning, so row 0 is the true away team even on a bottom-of-inning boot. The client caps each inning at 99 and keeps the totals equal to the sums; if a HUD's innings don't add up to its total it books the whole total into inning 1 instead. |
+| hits_A_H[2]        | team hits (u16), AWAY/HOME, written to `g_Scores.hits[team].total` (`0x808928F0` / `0x80892916`), which the scoreboard's H column shows. Per-inning hits are left at 0; the game only increments them and nothing restored reads them. |
 
 `characterSelectScreen()` only builds a default order from the position-ordered
 roster, so the real batting order, the fielder at each position and the current
