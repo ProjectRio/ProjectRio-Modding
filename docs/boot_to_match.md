@@ -38,7 +38,11 @@ re-enters (returning to the menu re-boots). The order is `loadDemoMatch`'s
 8. Settings: `inningSetting.inningCount` (`0x800E8754`) is the actual inning
    count, not a cursor index. `g_d_GameSettings.home_AwaySetting` = who bats
    first (0 = P1 away). `inningSetting.starSkillsSetting` = the match-wide
-   star-swing toggle.
+   star-swing toggle. The boot also writes the menu's own copies in
+   `gameSettings` (`0x803C5F04`): +0x3C first batter, +0x3D star skills and
+   +0x3F mercy (0 or 1). The menu normally fills these before the match, and
+   Rio's HUD file reads them. +0x3C gets the true first batter, so a
+   bottom-of-inning boot writes `1 - firstBatter`.
 9. Superstars: the team-management menu stars a character by parking
    `aiPosSwapInputs.teamManagement_cursorPos[team]` on its slot (1-indexed) and
    calling `transferStatsToInMemRoster(team)`. The boot drives that primitive

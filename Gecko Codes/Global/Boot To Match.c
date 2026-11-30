@@ -184,6 +184,11 @@ static inline u32 tbm_runnerRestoreInstr(int i) { return (i == 0) ? 0xB0650234 :
 #define TBM_OUTS_DELAY_FRAMES 180
 #define TBM_OUTS_BURST_FRAMES 10
 
+// The menu's gameSettings object (decomp symbols.txt: .bss 0x803C5F04, size 0x70), not in the synced headers
+#define GAMESETTINGS_FIRST_BATTER VAR_ADDRESS(u8, 0x803C5F40)
+#define GAMESETTINGS_STAR_SKILLS  VAR_ADDRESS(u8, 0x803C5F41)
+#define GAMESETTINGS_MERCY        VAR_ADDRESS(u8, 0x803C5F43)
+
 
 // Stage the predetermined match and request the swap. Runs once per session:
 // the caller only stages from TBM_PHASE_IDLE.
@@ -219,6 +224,12 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
     inningSetting.inningCount               = s->innings;
     inningSetting.starSkillsSetting  = s->starSkills;
     inningSetting.runsNeededForMercy          = s->mercy ? 10 : 0; // MSSB mercy = 10 runs; 0/off UNVERIFIED
+
+    // The menu's copies, which the menu fills before setting up a match. Rio's HUD reads these.
+    // A bottom-of-inning boot makes the true home player the in-game away side, so undo that here.
+    GAMESETTINGS_FIRST_BATTER = (c->apply_state && c->bottom_of_inning) ? (u8)(1 - s->firstBatter) : s->firstBatter;
+    GAMESETTINGS_STAR_SKILLS  = s->starSkills;
+    GAMESETTINGS_MERCY        = s->mercy;
 
     setPortOfEachPlayer();
 
