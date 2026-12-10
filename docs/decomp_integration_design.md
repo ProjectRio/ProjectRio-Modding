@@ -95,10 +95,13 @@ independent size-voting derivation. Only `.text` must be measured per REL, plus
 
 ## 2. Architecture
 
-A single script in this repo, output gitignored:
+A single script in this repo. It reads the decomp from its checkout in the Rio
+workspace (`../mssb-dtk`), and its output is committed along with the decomp
+commit it came from (`Include/_decomp_version.txt`); see "Decomp headers" in the
+README for the update workflow:
 
 ```
-python SyncFromDecomp.py --decomp "../MSSB Decomp"
+python SyncFromDecomp.py
 ```
 
 It reads the decomp's `include/` tree plus `config/*/symbols.txt` and writes

@@ -2,8 +2,8 @@
 """
 Build the migration map from the old Ghidra-exported headers to decomp names.
 
-    python BuildRenameMap.py --decomp "../MSSB Decomp"          # write docs/rename_map.md
-    python BuildRenameMap.py --decomp "../MSSB Decomp" --apply  # rewrite mod sources
+    python BuildRenameMap.py --decomp "../mssb-dtk"          # write docs/rename_map.md
+    python BuildRenameMap.py --decomp "../mssb-dtk" --apply  # rewrite mod sources
 
 Every mapping is anchored on the **address** the old header recorded, never on a
 similar-looking name: for each symbol a mod references, look up what the decomp
@@ -216,7 +216,7 @@ def write_report(rows, path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--decomp", default="../MSSB Decomp")
+    ap.add_argument("--decomp", default="../mssb-dtk")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
 

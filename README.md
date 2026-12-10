@@ -20,6 +20,29 @@ git submodule update --init --recursive
 
 4. Setup and learn [CGecko](https://github.com/LittleCoaks/CGecko)
 
+## Decomp headers
+
+The game headers under `Include/` (everything except `Include/Rio/`) are
+generated from the [MSSB decomp](https://github.com/LittleCoaks/mssb-dtk) by
+`SyncFromDecomp.py` and committed, so building a code needs no decomp checkout.
+`Include/_decomp_version.txt` names the decomp commit they came from. Don't
+edit them by hand: hand-written headers go in `Include/Rio/`.
+
+To bring in newer decomp work, with mssb-dtk cloned next to this repo in the Rio
+workspace (`Rio/mssb-dtk`):
+
+```bash
+git -C ../mssb-dtk pull
+python SyncFromDecomp.py
+python CGecko/build_all.py
+```
+
+Fix any code the new headers break (a renamed symbol, a moved struct field),
+then commit the headers and the fixes together in one PR. The sync refuses a
+decomp checkout with uncommitted changes or commits that are not on
+`origin/main`, so the headers always match a commit anyone can fetch. CI checks
+that `Include/` matches a fresh sync of the recorded commit.
+
 ## Tips
 - Check out existing codes here in the Gecko Codes folder to see how other mods are typically written
 - Update the submodules every so often to make sure you're on the latest version of CGecko
@@ -85,7 +108,7 @@ own file via cgecko's `--ini`. After adding or renaming a manifest, run
 `python BuildCodeList.py --write-scripts` to refresh the launchers.
 
 CI (`.github/workflows/build.yml`) runs on every push and pull request: it
-compiles every code under `Gecko Codes/` plus the RioModPack bundle, then builds
+checks the committed decomp headers (see above), compiles every code under `Gecko Codes/` plus the RioModPack bundle, then builds
 the lists and uploads two artifacts -- **all-codes** (every code) and
 **rio-server-codes** (only the selection in `rio-server.json`). On `main` the
 same files are republished as the rolling **codes-latest** release, so the

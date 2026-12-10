@@ -2,8 +2,8 @@
 """
 Map struct field names from the old Ghidra-exported headers to the decomp's.
 
-    python BuildFieldMap.py --decomp "../MSSB Decomp"          # write docs/field_map.md
-    python BuildFieldMap.py --decomp "../MSSB Decomp" --apply   # rewrite mod sources
+    python BuildFieldMap.py --decomp "../mssb-dtk"          # write docs/field_map.md
+    python BuildFieldMap.py --decomp "../mssb-dtk" --apply   # rewrite mod sources
 
 Anchoring, in two steps, neither of which guesses from names:
 
@@ -165,7 +165,7 @@ def build(decomp):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--decomp", default="../MSSB Decomp")
+    ap.add_argument("--decomp", default="../mssb-dtk")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
     decomp = Path(args.decomp).expanduser().resolve()
