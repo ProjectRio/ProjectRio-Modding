@@ -14,7 +14,7 @@
 
 #include "Include/static/UnknownHomes_Static.h"
 #include "Include/menus/yd_step.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 #define g_magic  VAR_ADDRESS(u32, 0x802EC270)   // one-shot init sentinel
 #define g_aCount VAR_ADDRESS(s32, 0x802EC274)
 

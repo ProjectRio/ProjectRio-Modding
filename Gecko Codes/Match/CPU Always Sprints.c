@@ -18,11 +18,11 @@ void CPUAlwaysSprints()
     if (g_Batter.aiControlledInd) {
         for (int r = 0; r < 4; r++) {
             InMemRunnerType* runner = &g_Runners[r];
-            if (runner->runnerOnFieldOrOutOrScored != RUNNER_STATUS_ON_FIELD)
+            if (runner->runnerStatus != RUNNER_STATUS_ON_FIELD)
                 continue;
 
             runner->runningDirectionDesired    = RUNNER_MOVEMENT_FORWARDS;
-            runner->FramesUntilNotSprinting = 6;
+            runner->mashHoldFrames = 6;
             runner->delayBeforeStartingToRun   = 0;
         }
     }
@@ -31,6 +31,6 @@ void CPUAlwaysSprints()
     s16 selFielder = g_FieldingLogic.selectedFielder;
     if (g_Fielders[selFielder].AI_Ind) {
         int fieldingPort = g_GameLogic.teamFielding;
-        g_FieldingLogic.fielderDashByPort[fieldingPort][FIELDER_DASH_SPRINTING_STATE] = DASH_STATE_SPRINTING;
+        g_FieldingLogic.fielderDashByPort[fieldingPort].sprintingState = DASH_STATE_SPRINTING;
     }
 }

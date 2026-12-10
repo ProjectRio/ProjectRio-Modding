@@ -11,7 +11,7 @@
 // Both REL link sites fire for every REL, so check which one just linked here.
 static void RollGameID(void)
 {
-    if (inningSetting.rel != 5)                                  // menus.rel / debug.rel link here too
+    if (g_MenuControl.rel != 5)                                  // menus.rel / debug.rel link here too
         return;
     if (g_d_GameSettings.GameModeSelected == GAME_TYPE_DEMO)     // title-screen attract match: not a game
         return;

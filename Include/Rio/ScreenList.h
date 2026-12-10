@@ -13,7 +13,7 @@
 #define SCREENLIST_H
 
 #include "Include/Rio/ScreenText.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 
 #ifndef LIST_CURSOR_WIDTH
 #define LIST_CURSOR_WIDTH 20

@@ -1,12 +1,16 @@
 name: Build
 
-# One pipeline, three stages:
+# One pipeline, four stages:
 #
-#   compile  Every code under "Gecko Codes/" (and the RioModPack bundle) still
-#            builds against the pinned Decomp commit. SyncFromDecomp.py
-#            regenerates Include/ exactly like a developer would after pulling,
-#            so a decomp change that breaks a mod -- a renamed symbol, a moved
-#            struct field -- fails here instead of surprising someone locally.
+#   headers  The committed headers in Include/ are exactly what SyncFromDecomp.py
+#            produces from the decomp commit named in Include/_decomp_version.txt,
+#            and that commit is on mssb-dtk main. A hand edit to a generated
+#            header, or a sync from unpushed decomp work, fails here.
+#
+#   compile  Every code under "Gecko Codes/" (and the RioModPack bundle) builds
+#            against the committed headers. A decomp update that breaks a mod --
+#            a renamed symbol, a moved struct field -- fails in the same PR that
+#            brings the new headers in.
 #
 #   lists    The manifests in codelists/ are built and published as artifacts:
 #              all-codes         every code in the repo (codelists/all.json)
@@ -29,13 +33,50 @@ permissions:
   contents: read
 
 jobs:
+  headers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read the recorded decomp commit
+        id: decomp
+        run: |
+          set -eu
+          line="$(head -n1 Include/_decomp_version.txt)"
+          case "$line" in
+            *LOCAL-ONLY*)
+              echo "::error file=Include/_decomp_version.txt::The headers were synced with --allow-unpushed. Push the decomp change and re-sync."
+              exit 1 ;;
+          esac
+          echo "commit=${line%% *}" >> "$GITHUB_OUTPUT"
+
+      # Full history, so the sync's own check can confirm the commit is on
+      # origin/main.
+      - name: Checkout the decomp at that commit
+        uses: actions/checkout@v4
+        with:
+          repository: LittleCoaks/mssb-dtk
+          ref: ${{ steps.decomp.outputs.commit }}
+          path: mssb-dtk
+          fetch-depth: 0
+
+      - name: Re-sync and compare
+        run: |
+          python3 SyncFromDecomp.py --decomp mssb-dtk
+          if ! git diff --quiet -- Include || [ -n "$(git status --porcelain --untracked-files=all -- Include)" ]; then
+            echo "::error::Include/ does not match a fresh sync of the recorded decomp commit. Run SyncFromDecomp.py and commit the result; hand-written headers go in Include/Rio/."
+            git status --short -- Include | head -50
+            exit 1
+          fi
+
   compile:
     runs-on: ubuntu-latest
     container:
       image: devkitpro/devkitppc:latest
 
     steps:
-      - name: Checkout (with submodules)
+      - name: Checkout (with CGecko)
         uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -45,9 +86,6 @@ jobs:
 
       - name: Check the claimed-memory ledger
         run: python3 CheckClaimedMemory.py
-
-      - name: Regenerate headers from decomp
-        run: python3 SyncFromDecomp.py
 
       - name: Build every gecko code
         run: python3 CGecko/build_all.py
@@ -66,16 +104,13 @@ jobs:
       image: devkitpro/devkitppc:latest
 
     steps:
-      - name: Checkout (with submodules)
+      - name: Checkout (with CGecko)
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
       - name: Install Python
         run: apt-get update -qq && apt-get install -y --no-install-recommends python3
-
-      - name: Regenerate headers from decomp
-        run: python3 SyncFromDecomp.py
 
       # Fails fast and cheaply when a manifest names something that has been
       # renamed or removed, before spending a build on the rest.

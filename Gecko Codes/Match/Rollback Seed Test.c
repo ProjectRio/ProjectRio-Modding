@@ -8,7 +8,7 @@
 #include "Include/game/UnknownHomes_Game.h"
 
 #include "Include/static/UnknownHomes_Static.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 #define SCRATCH   0x815B4000   // verified-free high MEM1 (2 MB zero run); NOT a game buffer
 #define N_SEED    21
 #define HASH_LO   ((u32)&g_Stats)

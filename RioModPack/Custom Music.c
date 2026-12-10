@@ -204,12 +204,12 @@ CGECKO(CustomMusic,
                 "songs added to the disc can be picked too.");
 void CustomMusic()
 {
-    u16 sc = inningSetting.currentScene;
+    u16 sc = g_MenuControl.currentScene;
     u32 want;
 
     musicInitOnce();
 
-    if (inningSetting.rel != 4)
+    if (g_MenuControl.rel != 4)
     {
         if (g_mmtStarted == MMT_MAGIC)
             mmtStop(1);

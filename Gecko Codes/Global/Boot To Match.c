@@ -7,6 +7,7 @@
 #include "Include/Rio/ForceSwapBoot.h"
 #include "Include/Rio/DupCharModelBind.h"
 #include "Include/menus/yd_step.h"
+#include "Include/menus/stadium_select.h"
 
 // Rosters and per-player arrays are in draft-slot order.
 typedef struct BootMatchSpec
@@ -247,7 +248,7 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
 // check a later, normally-played match would be overwritten too.
 static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
 {
-    if (!c->apply_state || inningSetting.rel != FORCESWAP_REL_GAME)
+    if (!c->apply_state || g_MenuControl.rel != FORCESWAP_REL_GAME)
     {
         tbm_bootPhase = TBM_PHASE_DONE;          // left the boot match (or nothing to apply)
         return;
@@ -270,8 +271,8 @@ static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
         g_Scores.scores[0].total = c->score_away;
         g_Scores.scores[1].total = c->score_home;
 
-        g_Strikes.balls   = c->balls;
-        g_Strikes.strikes = c->strikes;
+        g_BallsStrikesOuts.balls   = c->balls;
+        g_BallsStrikesOuts.strikes = c->strikes;
 
         g_GameLogic.TeamStars[0] = c->stars_p1;
         g_GameLogic.TeamStars[1] = c->stars_p2;
@@ -353,8 +354,8 @@ static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
         return;
     }
 
-    g_Strikes.outs       = c->outs;
-    g_Strikes.storedOuts = c->outs;
+    g_BallsStrikesOuts.outs       = c->outs;
+    g_BallsStrikesOuts.storedOuts = c->outs;
 }
 
 // Per-frame entry: no .address, and no .state because it must run through the
@@ -372,7 +373,7 @@ void TestNewBootMatch()
 
     if (tbm_bootPhase == TBM_PHASE_IDLE)
     {
-        if (inningSetting.rel != FORCESWAP_REL_MENU)
+        if (g_MenuControl.rel != FORCESWAP_REL_MENU)
             return;
         TestBoot_StageMatch(s, c);
         tbm_bootPhase = TBM_PHASE_STAGED;

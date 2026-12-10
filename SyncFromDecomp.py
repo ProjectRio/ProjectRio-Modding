@@ -4,7 +4,19 @@ Generate CGecko-usable game headers from the MSSB decomp repo.
 
     python SyncFromDecomp.py
 
-Decomp is a git submodule at ./Decomp; pass --decomp to point elsewhere.
+Reads the decomp from its checkout in the Rio workspace, ../mssb-dtk next to
+this repo; pass --decomp to point elsewhere.
+
+The output is committed. Include/_decomp_version.txt records the decomp commit
+it came from, and the sync refuses a decomp checkout with uncommitted changes
+or a commit that is not on origin/main, so the committed headers always match
+a decomp commit anyone can fetch. To update: pull mssb-dtk, run this script,
+fix any mod that no longer builds, and commit the headers with the fixes. The
+"Sync decomp headers" workflow does the same daily and opens a PR.
+
+After writing the headers, names the mods use that the decomp renamed are
+followed into the mod sources by address, offset and enum value
+(DecompRenames.py; --no-fix-mods to skip).
 
 Mirrors the decomp's own `include/` layout into `Include/`, so an include line
 reads like it does in the decomp:
@@ -26,7 +38,8 @@ Symbols are matched to addresses **by name** against the decomp's
 Anything unresolved is commented out and listed in the sync report rather than
 silently dropped.
 
-Output is generated -- do not hand-edit, and it is gitignored. Hand-written
+Output is generated and committed -- do not hand-edit (CI re-syncs and
+fails on any difference). Hand-written
 headers (Rio helpers, mid-function hook sites, Project Rio's own variables)
 belong in `Include/Rio/`, which this script never touches.
 """
@@ -34,19 +47,22 @@ import argparse
 import importlib.util
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
+
+import DecompRenames
 
 HERE = Path(__file__).resolve().parent
 OUT_ROOT = HERE / "Include"
 REPORT = OUT_ROOT / "_sync_report.txt"
+VERSION = OUT_ROOT / "_decomp_version.txt"
+DEFAULT_DECOMP = HERE.parent / "mssb-dtk"
 
-# Everything under Include/ that this script owns and will overwrite. Hand-written
-# headers live in Include/Rio/ and are never touched.
-GENERATED_ENTRIES = ("game", "static", "menus", "unused_rel", "Symbols", "Dolphin", "musyx",
-                     "C3", "charPipeline", "PowerPC_EABI_Support", "stl", "text",
-                     "Unknown", "mssbTypes.h", "types.h", "BuildSettings.h",
-                     "header_rep_data.h", "executor.h", "_sync_report.txt")
+# Everything under Include/ is generated except these hand-written entries,
+# which the sync never touches. Clearing the rest means a header the decomp
+# deletes or renames is deleted here too, instead of lingering in git.
+HAND_WRITTEN = {"Rio"}
 
 # Roots to generate from; everything they #include comes along transitively.
 # The SDK trees are included because mods call into them directly (DVDFastOpen,
@@ -613,15 +629,53 @@ PRELUDE = """// ================================================================
 // ==========================================================================
 #pragma once
 #include <stddef.h>   // size_t/wchar_t: the toolchain's widths, not the decomp's
+#include <stdarg.h>   // va_list: the decomp's own stdarg.h headers are not in include/
 #include "CGecko/Common.h"
 """
+
+
+def git(decomp: Path, *args):
+    r = subprocess.run(["git", "-C", str(decomp)] + list(args),
+                       capture_output=True, text=True)
+    return r.returncode, r.stdout.strip()
+
+
+def decomp_version(decomp: Path, allow_unpushed: bool):
+    """The decomp commit to record, after checking it is one anyone can fetch."""
+    rc, commit = git(decomp, "rev-parse", "HEAD")
+    if rc != 0:
+        sys.exit("%s is not a git checkout; cannot record which decomp commit "
+                 "the headers came from" % decomp)
+    _, dirty = git(decomp, "status", "--porcelain", "--untracked-files=no",
+                   "--", "include", "config", "tools")
+    _, unpushed = git(decomp, "rev-list", "--count", "origin/main..HEAD")
+    problems = []
+    if dirty:
+        problems.append("uncommitted changes under include/, config/ or tools/")
+    if unpushed != "0":
+        problems.append("HEAD has %s commit(s) not on origin/main" % unpushed)
+    if problems and not allow_unpushed:
+        sys.exit("refusing to sync from %s: %s.\n"
+                 "The committed headers must match a decomp commit on origin/main. "
+                 "Push the decomp work first (and run `git fetch` there), or pass "
+                 "--allow-unpushed to try it locally without committing the result."
+                 % (decomp, "; ".join(problems)))
+    _, subject = git(decomp, "log", "-1", "--format=%s", "HEAD")
+    return commit, subject, bool(problems)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--decomp", default=str(HERE / "Decomp"))
+    ap.add_argument("--decomp", default=str(DEFAULT_DECOMP),
+                    help="decomp checkout to read (default: %(default)s)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--allow-unpushed", action="store_true",
+                    help="sync from a decomp with local or unpushed changes; the "
+                         "version file is marked so CI rejects a commit of it")
+    ap.add_argument("--no-fix-mods", action="store_true",
+                    help="do not follow decomp renames into the mod sources (see DecompRenames.py)")
+    ap.add_argument("--fix-report", help="write the rename report (markdown) to this file")
     ap.add_argument("--no-layout-asserts", action="store_true",
                     help="do not emit _Static_assert layout guards from the decomp's offset/size comments")
     args = ap.parse_args()
@@ -630,7 +684,9 @@ def main():
 
     decomp = Path(args.decomp).expanduser().resolve()
     if not (decomp / "include").is_dir():
-        sys.exit("no include/ under %s" % decomp)
+        sys.exit("no include/ under %s -- clone https://github.com/LittleCoaks/mssb-dtk "
+                 "into the Rio workspace, or pass --decomp" % decomp)
+    commit, subject, local_only = decomp_version(decomp, args.allow_unpushed)
 
     cvt = load_decomp_module(decomp, "cvt_rel_addr_to_mapped_addr")
     syms = build_symbol_table(decomp, cvt)
@@ -664,11 +720,16 @@ def main():
         print("headers referenced but absent from the decomp (includes commented out): %s"
               % ", ".join(sorted(missing)))
 
-    # Clear only what this script owns, so a header deleted upstream does not
-    # linger. Include/Rio/ and anything else hand-written is left alone.
+    # What the current headers say about each name, so renames can be followed
+    # into the mods once the new headers are written.
+    before = DecompRenames.snapshot(OUT_ROOT)
+
+    # Clear everything generated, so a header deleted upstream does not linger.
+    # Include/Rio/ (HAND_WRITTEN) is left alone.
     if not args.dry_run:
-        for entry in GENERATED_ENTRIES:
-            target = OUT_ROOT / entry
+        for target in (OUT_ROOT.iterdir() if OUT_ROOT.is_dir() else ()):
+            if target.name in HAND_WRITTEN:
+                continue
             if target.is_dir():
                 shutil.rmtree(target, ignore_errors=True)
             elif target.exists():
@@ -718,6 +779,18 @@ def main():
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         print("report          : %s (%d entries)" % (REPORT, len(unresolved)))
+        VERSION.write_text(
+            "%s%s\n# %s\n# Generated by SyncFromDecomp.py from LittleCoaks/mssb-dtk.\n"
+            % (commit, " LOCAL-ONLY" if local_only else "", subject),
+            encoding="utf-8", newline="\n")
+        print("decomp commit   : %s%s" % (commit[:8], " (local only, do not commit)" if local_only else ""))
+
+    if not args.dry_run and not args.no_fix_mods:
+        fixer = DecompRenames.follow_renames(before, OUT_ROOT, HERE)
+        report = fixer.report()
+        print("\nmod sources:\n" + report)
+        if args.fix_report:
+            Path(args.fix_report).write_text(report, encoding="utf-8")
 
 
 if __name__ == "__main__":

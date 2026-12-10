@@ -4,7 +4,7 @@
 // Author: PeacockSlayer, LittleCoaks
 #include "Include/game/UnknownHomes_Game.h"
 
-/* AtBat_ButtonInput1: held buttons, one u16 per port at stride 0x20 */
+/* g_PadInput: held buttons, one u16 per port at stride 0x20 */
 #define HeldButtons(port) VAR_ADDRESS(u16, 0x803C77B8 + (port) * 0x20)
 #define PAD_Z_AND_A 0x0110
 #define MAX_POWER   0xFF

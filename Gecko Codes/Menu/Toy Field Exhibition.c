@@ -31,7 +31,7 @@ void ToyFieldExhibition_PlaySound(void)
 {
     int sound = SOUND_STADIUM_CONFIRM;
 
-    if (g_d_GameSettings.StadiumID + inningSetting.currentScene == 0x12)
+    if (g_d_GameSettings.StadiumID + g_MenuControl.currentScene == 0x12)
         sound = SOUND_TOY_FIELD_CONFIRM;
 
     WRITE_GAME_REG(3, sound);

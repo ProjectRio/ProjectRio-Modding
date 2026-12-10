@@ -23,7 +23,7 @@ void DefaultCompetitiveRules(void)
 {
     READ_GAME_REG(u8*, settings, 3);
 
-    const u8* starred = Static_Stats_Tables.charIsStarred;
+    const u8* starred = &Static_Stats_Tables.charIsStarred[0][0];   // [team][slot], read flat
     bool anyStars = false;
     for (int i = 0; i < ROSTER_SLOTS_BOTH_TEAMS; i++)
         if (starred[i] == 1)

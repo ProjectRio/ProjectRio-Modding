@@ -61,10 +61,10 @@ static int ClosestFielderNotHolding(float x, float z)
 static void AssignFielder(int fielder)
 {
     for (int i = 0; i < (int)LEN(g_Fielders); i++)
-        if (g_Fielders[i].autoMovementFunctionIndex == AUTO_MOVEMENT_GOING_TO_BALL)
-            g_Fielders[i].autoMovementFunctionIndex = AUTO_MOVEMENT_TRACK_HIT_BALL_PHASE2_AI_TEAM;
+        if (g_Fielders[i].autoMovementFunctionIndex == AUTO_MOVEMENT_GO_TO_BALL_HUMAN)
+            g_Fielders[i].autoMovementFunctionIndex = AUTO_MOVEMENT_GO_TO_BALL_PHASE2_AI;
 
-    g_Fielders[fielder].autoMovementFunctionIndex = AUTO_MOVEMENT_GOING_TO_BALL;
+    g_Fielders[fielder].autoMovementFunctionIndex = AUTO_MOVEMENT_GO_TO_BALL_HUMAN;
     g_FieldingLogic.selectedFielder        = fielder;
     g_FieldingLogic.selectedFielder_stored = fielder;
 }
@@ -83,7 +83,7 @@ void ManualFielderSelect(void)
         ResetSelection();
         return;
     }
-    if (g_Strikes.outs < 3
+    if (g_BallsStrikesOuts.outs < 3
         && g_Ball.ballState != BALL_STATE_HIT && g_Ball.ballState != BALL_STATE_LOOSE)
     {
         ResetSelection();

@@ -6,7 +6,7 @@
 // text. Everything about the module, the loader, and the fixes below is in
 // docs/debug_rel.md.
 
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 #include "Include/musyx/musyx.h"
 #include "Include/Unknown/File_0x800b0a14.h"
 #include "Include/Dolphin/OS/OSCache.h"

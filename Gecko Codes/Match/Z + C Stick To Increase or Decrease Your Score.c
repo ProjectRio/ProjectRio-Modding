@@ -17,7 +17,7 @@ typedef struct {
 } RawPad;
 #define g_RawPads ARRAY_1D_ADDRESS(RawPad, 4, 0x802E9F40)
 
-/* AtBat_ButtonInput1: this frame's new presses, one u16 per port at stride 0x20 */
+/* g_PadInput: this frame's new presses, one u16 per port at stride 0x20 */
 #define NewlyPressedButtons(port) VAR_ADDRESS(u16, 0x803C77BA + (port) * 0x20)
 
 #define CSTICK_UP_THRESHOLD   0x90   /* 0x80 is neutral */

@@ -3,7 +3,7 @@
 ###########################################################*/
 // Author: nuche17, LittleCoaks
 
-// ASM: the lockout length is the r0 that running_MainFunction compares next
+// ASM: the lockout length is the r0 that running_main compares next
 // (`cmpw r3, r0`), so the result has to come back in r0 itself.
 ASM(RemoveBaserunnerLockout,
     "lha  0, 6(29)        \n"     /* overwritten instruction: frames until runners unlock */

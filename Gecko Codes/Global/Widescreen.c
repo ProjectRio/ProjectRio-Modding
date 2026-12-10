@@ -42,7 +42,7 @@ void WidescreenProjection()
     READ_GAME_REG(u8*, gx, 5);
 
     // match: scale only the perspective (3D) cameras; the HUD is handled per component by Section 3
-    if (inningSetting.rel == 5 && VAR_ADDRESS(u32, (u32)gx + 0x4D8) != 0)
+    if (g_MenuControl.rel == 5 && VAR_ADDRESS(u32, (u32)gx + 0x4D8) != 0)
         return;
 
     VAR_ADDRESS(float, (u32)gx + 0x4DC) *= WIDESCREEN_X_SCALE;  // m[0][0]
@@ -61,7 +61,7 @@ void WidescreenProjectionV()
     READ_GAME_REG(u8*, gx, 5);
 
     // match: leave the 2D layer stretched -- Section 3 handles the HUD
-    if (inningSetting.rel == 5)
+    if (g_MenuControl.rel == 5)
         return;
 
     // the 2D pipeline's screen-space perspective, and only it (m00 == 4.0 keeps save/restore from compounding)
@@ -97,7 +97,7 @@ void WidescreenPinHud()
     READ_GAME_REG(u8*, obj, 28);
 
     // match only: menu 2D content belongs in the centered 4:3 box
-    if (inningSetting.rel != 5)
+    if (g_MenuControl.rel != 5)
         return;
 
     if (*(obj + 0x70))          // is3D -- only flat HUD objects

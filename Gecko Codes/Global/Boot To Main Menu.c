@@ -45,13 +45,13 @@ CGECKO(BootToMainMenu,
        .notes = "Boots directly to the main menu, skipping the intro and title screen.");
 void BootToMainMenu()
 {
-    if (inningSetting.rel == 0)
+    if (g_MenuControl.rel == 0)
     {
         PatchInstruction(BOOT_TO_MENU_SITE, LI_R3_5);
         g_phase = 0;
     }
 
-    if (inningSetting.rel != 4)
+    if (g_MenuControl.rel != 4)
         return;
 
     if (g_loaded)

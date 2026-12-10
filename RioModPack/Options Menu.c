@@ -22,7 +22,7 @@
 #include "RioModPack/ModOptions.h"
 #include "RioModPack/MusicConfig.h"
 #include "Include/static/UnknownHomes_Static.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 #include "RioModPack/OnlineMenu.h"       // ONLINE_SCREEN_CODE, for the watchdog
 
 // Mutable state lives at claimed-RAM addresses, never in payload statics.

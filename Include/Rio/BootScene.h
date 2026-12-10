@@ -13,7 +13,7 @@
 
 static inline void BootScene_Force(u32 scene)
 {
-    if (inningSetting.rel == BOOT_REL)
+    if (g_MenuControl.rel == BOOT_REL)
         PatchInstruction(BOOT_SCENE_DISPATCH, BOOT_SCENE_LI_R3(scene));
 }
 

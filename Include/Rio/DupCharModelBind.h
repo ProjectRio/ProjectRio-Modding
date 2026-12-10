@@ -10,6 +10,7 @@
 
 #include "CGecko/Common.h"
 #include "Include/Symbols/dol.h"
+#include "Include/HugeAnimStruct.h"
 
 #define DUPBIND_SCRATCH_OBJ 0x80370F1C
 
@@ -29,7 +30,7 @@ void DupLoadBindStore()
     register u32 _fp __asm__("r30");
     u32 r3    = *(volatile u32*)(_fp + 0x8);              // saved r3 = table[r9]
     u32 r8    = *(volatile u32*)(_fp + 0x8 + ((8 - 3) << 2)); // saved r8
-    u32 model = *(u32*)(hugeAnimStruct_ADDR + (r8 << 2) + 11456);  // model[r8]
+    u32 model = *(u32*)(HUGE_ANIM_BYTES + (r8 << 2) + 11456);  // model[r8]
     *(u32*)((r3 ? r3 : DUPBIND_SCRATCH_OBJ) + 24) = model;  // bind; scratch on NULL
 }
 

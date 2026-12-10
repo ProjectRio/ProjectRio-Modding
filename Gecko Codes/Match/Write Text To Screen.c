@@ -11,7 +11,7 @@
 #define TEXT_MAXLEN 96
 #include "Include/Rio/ScreenText.h"
 
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 
 // Per frame, not hooked in the star-gauge HUD: that HUD stops drawing once the ball is in play.
 CGECKO(WriteTextToScreen, .state = MSSB_GAME,
