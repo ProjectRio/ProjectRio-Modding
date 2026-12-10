@@ -31,7 +31,7 @@ static u32 SumMenuState(void)
 static u32 SumTeams(void)
 {
     const u8* charIDs = (const u8*)cursorPositions.roster.rosterCharID;
-    const u8* starred = Static_Stats_Tables.charIsStarred;
+    const u8* starred = &Static_Stats_Tables.charIsStarred[0][0];   // [team][slot], read flat
     u32 sum = 0;
 
     for (int i = 0; i < ROSTER_SLOTS; i++)
