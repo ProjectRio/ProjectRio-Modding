@@ -215,7 +215,7 @@ void DictionaryReplacesMenuMusic()
         if (g_dmmLoading == 0)
         {
             // hand the game a loader task for the Dictionary's audio file set
-            u8* node = (u8*)insertGraphicDrawingFunction(LOADER_TASK_FN, 1);
+            u8* node = (u8*)insertSceneTask(LOADER_TASK_FN, 1);
             if (node == 0)
                 return;                         // pool full, try again next frame
 

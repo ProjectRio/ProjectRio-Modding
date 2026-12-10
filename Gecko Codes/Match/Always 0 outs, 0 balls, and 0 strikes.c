@@ -9,7 +9,7 @@ CGECKO(AlwaysZeroCount,
                 "top of the 1st inning never ends.");
 void AlwaysZeroCount(void)
 {
-    g_Strikes.strikes = 0;
-    g_Strikes.outs = 0;
-    g_Strikes.balls = 0;
+    g_BallsStrikesOuts.strikes = 0;
+    g_BallsStrikesOuts.outs = 0;
+    g_BallsStrikesOuts.balls = 0;
 }

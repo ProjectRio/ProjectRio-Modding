@@ -12,11 +12,7 @@
 // UnknownHomes_Game.h must come BEFORE UnknownHomes_Static.h (its `inningSetting` macro mangles a field name)
 #include "Include/game/UnknownHomes_Game.h"
 #include "Include/static/UnknownHomes_Static.h"
-#include "Include/Unknown/File_0x80065dec.h"
-#include "Include/Unknown/File_0x80069854.h"
-#include "Include/Unknown/File_0x80064754.h"
-#include "Include/Unknown/File_0x800678cc.h"
-#include "Include/Unknown/File_0x80064a04.h"
+#include "Include/Unknown/mb_subfunc.h"
 #include "Include/menus/text_0323C.h"
 #include "Include/musyx/musyx.h"
 #include "Include/Rio/RelTable.h"
@@ -31,7 +27,7 @@
 // guard at the call site is `rel == 4`.
 static inline void ForceSwap_RequestGameRel(void)
 {
-    inningSetting.rel  = FORCESWAP_REL_GAME;
+    g_MenuControl.rel  = FORCESWAP_REL_GAME;
     RelLoader_Finished = 1;
     sndFXStartEx(FORCESWAP_BOOT_SFX, 0x40, 0x3f, 0x0);
 }

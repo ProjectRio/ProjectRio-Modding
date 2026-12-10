@@ -12,8 +12,8 @@
 #define INDEX_PARK_CURSOR        0xA
 
 // The game indexes both by team, so P2's byte is the one after P1's
-#define TeamCursor(team)         aiPosSwapInputs.teamManagement_cursorPos[team]
-#define SuperstarInProgress(team) (&aiPosSwapInputs.inProgress_superStarAPlayer)[team]
+#define TeamCursor(team)         g_TeamManagement.teamManagement_cursorPos[team]
+#define SuperstarInProgress(team) g_TeamManagement.inProgress_superStarAPlayer[team]
 #define SuperstarIndicator(team, slot) inMemRoster[team][slot].stats.UnusedBytes[0]
 
 CGECKO(AutoSuperstar, .address = 0x8005A4F4, .instruction = "lis r3, -0x7FCD",

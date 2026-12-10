@@ -15,7 +15,7 @@ typedef struct { u8 charID; u8 offset; u8 value; } StatEdit;
 
 static inline volatile u8* StatRowBytes(int charID)
 {
-    return (volatile u8*)&Static_Stats_Tables.characterStats[charID];
+    return (volatile u8*)&Static_Stats_Tables.characterStats[charID / 9][charID % 9];
 }
 
 static inline void ApplyStatEdits(const StatEdit* edits, int count)

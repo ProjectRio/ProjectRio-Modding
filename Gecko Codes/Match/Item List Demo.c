@@ -11,7 +11,7 @@
 #include "Include/Rio/ScreenList.h"
 
 #include "Include/static/UnknownHomes_Static.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 // 5 items, 4 rows visible at once -- the 5th only reachable by scrolling.
 static ScreenList s_demoList = { 5, 0, 0, 4 };
 static u16 s_prevButtons = 0;

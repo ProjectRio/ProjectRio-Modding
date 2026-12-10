@@ -15,7 +15,7 @@
 
 #include "Include/game/UnknownHomes_Game.h"
 #include "Include/static/UnknownHomes_Static.h"
-#include "Include/text/text_channel.h"
+#include "Include/text/text.h"
 
 #define TEXT_LEFT   0
 #define TEXT_CENTER 1

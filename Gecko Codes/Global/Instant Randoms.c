@@ -5,9 +5,8 @@
 // Force-swap sequence and the symbols it touches: docs/boot_to_match.md
 #include "Include/Rio/ForceSwapBoot.h"
 #include "Include/Rio/DupCharModelBind.h"
-#include "Include/Unknown/File_0x80042bf0.h"
-#include "Include/Unknown/File_0x800671fc.h"
-#include "Include/Unknown/File_0x800426dc.h"
+#include "Include/Unknown/orderchange.h"
+#include "Include/Unknown/mb_subfunc.h"
 
 #define N_CAPTAINS 12   // mapCaptainCursorPositionToCharID is the capSS grid
 
@@ -32,7 +31,7 @@ CGECKO(InstantRandoms,
                 "characters allowed. Randomizes home/away, superstars, and star skills.");
 void InstantRandoms()
 {
-    if (inningSetting.rel != FORCESWAP_REL_MENU)
+    if (g_MenuControl.rel != FORCESWAP_REL_MENU)
         return;
 
     ForceSwap_RequestGameRel();
@@ -81,10 +80,10 @@ void InstantRandoms()
         {
             for (int slot = 1; slot <= 9; slot++)
             {
-                aiPosSwapInputs.teamManagement_cursorPos[team] = (u8)slot;
+                g_TeamManagement.teamManagement_cursorPos[team] = (u8)slot;
                 transferStatsToInMemRoster(team);
             }
-            aiPosSwapInputs.teamManagement_cursorPos[team] = 0; // park the cursor, as the menu does
+            g_TeamManagement.teamManagement_cursorPos[team] = 0; // park the cursor, as the menu does
         }
     }
 

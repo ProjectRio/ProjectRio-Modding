@@ -7,12 +7,13 @@
 #include "Include/static/UnknownHomes_Static.h"
 #include "Include/Symbols/dol.h"
 #include "Include/Symbols/game.h"
+#include "Include/HugeAnimStruct.h"
 
 #define DesyncChecksum    VAR_ADDRESS(u32, 0x802EBFB8)     /* see ClaimedFreeMemory.h */
 
 // Game state the decomp has not named yet
 #define PickoffAttempt    VAR_ADDRESS(u8, 0x80892857)
-#define GameIsLive        VAR_ADDRESS(u8, hugeAnimStruct_ADDR + 0xE61)
+#define GameIsLive        (HUGE_ANIM_BYTES[0xE61])
 #define IsReplay          VAR_ADDRESS(u8, 0x80872540)      /* g_Camera + 0xAD4 */
 #define OutsDuringPlay    VAR_ADDRESS(u8, animRelated_ADDR + 0xA9)
 #define FinalResult       VAR_ADDRESS(u8, 0x80893BAA)
@@ -22,8 +23,8 @@
 
 static u32 SumMenuState(void)
 {
-    return inningSetting.currentScene
-         + inningSetting.previousScene
+    return g_MenuControl.currentScene
+         + g_MenuControl.previousScene
          + *(u16*)g_d_GameSettings.PlayerPorts;
 }
 
@@ -52,9 +53,9 @@ static u32 SumMatchState(void)
     sum += (u8)g_Batter.rosterID;
     sum += (u8)g_Scores.Inning;
     sum += g_Scores.halfInning;
-    sum += (u8)g_Strikes.balls;
-    sum += (u8)g_Strikes.strikes;
-    sum += (u8)g_Strikes.outs;
+    sum += (u8)g_BallsStrikesOuts.balls;
+    sum += (u8)g_BallsStrikesOuts.strikes;
+    sum += (u8)g_BallsStrikesOuts.outs;
     sum += g_GameLogic.TeamStars[0];
     sum += g_GameLogic.TeamStars[1];
     sum += g_GameLogic.IsStarChance;

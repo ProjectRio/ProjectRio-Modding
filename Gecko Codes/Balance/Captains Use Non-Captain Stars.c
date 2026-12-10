@@ -10,5 +10,5 @@ CGECKO(CaptainsUseNonCaptainStars,
 void CaptainsUseNonCaptainStars(void)
 {
     for (int id = 0; id < NUM_CHOOSABLE_CHARACTERS; id++)
-        Static_Stats_Tables.characterStats[id].stats.CaptainStarHitPitch = CAPTAIN_STAR_TYPE_NONE;
+        Static_Stats_Tables.characterStats[id / 9][id % 9].stats.CaptainStarHitPitch = CAPTAIN_STAR_TYPE_NONE;
 }

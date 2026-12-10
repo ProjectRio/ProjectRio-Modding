@@ -6,7 +6,8 @@
 #include "Include/static/UnknownHomes_Static.h"
 #include "Include/Symbols/dol.h"
 #include "Include/Symbols/menus.h"
-#include "Include/Unknown/File_0x800678cc.h"
+#include "Include/menus/text_744C8.h"
+#include "Include/Unknown/mb_subfunc.h"
 #include "Include/Unknown/File_0x800625a4.h"
 #include "Include/Unknown/File_0x80034e20.h"
 #include "Include/musyx/musyx.h"
@@ -88,7 +89,7 @@ static bool SwapCaptain(int team)
     roster->positionSwapMapping[team][0] = cursor;
     roster->positionSwapMapping[team][slot] = oldMapping;
 
-    const u8* chemistry = (const u8*)&Static_Stats_Tables.characterStats[newCaptain].chemistry;
+    const u8* chemistry = (const u8*)&Static_Stats_Tables.characterStats[newCaptain / 9][newCaptain % 9].chemistry;
     for (int i = 1; i < CAPTAIN_CURSOR_SLOTS; i++)
     {
         u8 charID = roster->rosterCharID[team][i];
@@ -97,7 +98,7 @@ static bool SwapCaptain(int team)
     }
 
     teamLogoDetermination(team);
-    FUNCTION_ADDRESS(void, teamSelectionSetChemStars_ADDR, int, int)(ChemStarsArg, team);
+    teamSelectionSetChemStars((MenuScene*)ChemStarsArg, team);
     updateCharacterSelectProcessCode(team, 0xF);
     return true;
 }

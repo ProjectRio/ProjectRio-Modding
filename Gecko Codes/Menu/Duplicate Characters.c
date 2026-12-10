@@ -105,7 +105,7 @@ void DuplicatesHaveChemistry(void)
         return;
 
     // ChemistryTable is one u8 per CHAR_ID, in id order
-    #define CHEM(me, other) ((u8*)&Static_Stats_Tables.characterStats[me].chemistry)[other]
+    #define CHEM(me, other) ((u8*)&Static_Stats_Tables.characterStats[(me) / 9][(me) % 9].chemistry)[other]
 
     // everyone with a copy of themselves
     for (int id = 0; id < NUM_CHOOSABLE_CHARACTERS; id++)

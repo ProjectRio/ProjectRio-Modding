@@ -6,9 +6,9 @@
 // Gecko Codes/Global/Debug Mode.c). Mechanics: docs/debug_rel.md, docs/rel_loader.md.
 
 #include "Include/game/UnknownHomes_Game.h"
-#include "Include/static/UnknownHomes_Static.h"   // inningSetting.rel: the Rio scene id
+#include "Include/static/UnknownHomes_Static.h"   // g_MenuControl.rel: the Rio scene id
 #include "Include/Unknown/File_0x800b0a14.h"
-#include "Include/text/text_block.h"
+#include "Include/text/text.h"
 #include "Include/Dolphin/stl.h"
 #include "Include/Rio/RelTable.h"
 
@@ -34,7 +34,7 @@ void records_launches_debug(void)
     g_debugArm         = DEBUG_ARMED;
     RelLoader_Finished = 1;           // loader: tear menus.rel down next frame
     removeCurrentDrawingItem();       // and stop running the menu, as stock does
-    inningSetting.rel  = 0;           // keep menu-gated codes out of the slot debug.rel takes
+    g_MenuControl.rel  = 0;           // keep menu-gated codes out of the slot debug.rel takes
 }
 
 // 2. Loader: the only place state 0xA advances to 0xB. Write 8 (reload the
