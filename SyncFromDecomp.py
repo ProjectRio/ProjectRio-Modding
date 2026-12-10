@@ -11,7 +11,12 @@ The output is committed. Include/_decomp_version.txt records the decomp commit
 it came from, and the sync refuses a decomp checkout with uncommitted changes
 or a commit that is not on origin/main, so the committed headers always match
 a decomp commit anyone can fetch. To update: pull mssb-dtk, run this script,
-fix any mod that no longer builds, and commit the headers with the fixes.
+fix any mod that no longer builds, and commit the headers with the fixes. The
+"Sync decomp headers" workflow does the same daily and opens a PR.
+
+After writing the headers, names the mods use that the decomp renamed are
+followed into the mod sources by address, offset and enum value
+(DecompRenames.py; --no-fix-mods to skip).
 
 Mirrors the decomp's own `include/` layout into `Include/`, so an include line
 reads like it does in the decomp:
@@ -45,6 +50,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+import DecompRenames
 
 HERE = Path(__file__).resolve().parent
 OUT_ROOT = HERE / "Include"
@@ -666,6 +673,9 @@ def main():
     ap.add_argument("--allow-unpushed", action="store_true",
                     help="sync from a decomp with local or unpushed changes; the "
                          "version file is marked so CI rejects a commit of it")
+    ap.add_argument("--no-fix-mods", action="store_true",
+                    help="do not follow decomp renames into the mod sources (see DecompRenames.py)")
+    ap.add_argument("--fix-report", help="write the rename report (markdown) to this file")
     ap.add_argument("--no-layout-asserts", action="store_true",
                     help="do not emit _Static_assert layout guards from the decomp's offset/size comments")
     args = ap.parse_args()
@@ -709,6 +719,10 @@ def main():
     if missing:
         print("headers referenced but absent from the decomp (includes commented out): %s"
               % ", ".join(sorted(missing)))
+
+    # What the current headers say about each name, so renames can be followed
+    # into the mods once the new headers are written.
+    before = DecompRenames.snapshot(OUT_ROOT)
 
     # Clear everything generated, so a header deleted upstream does not linger.
     # Include/Rio/ (HAND_WRITTEN) is left alone.
@@ -770,6 +784,13 @@ def main():
             % (commit, " LOCAL-ONLY" if local_only else "", subject),
             encoding="utf-8", newline="\n")
         print("decomp commit   : %s%s" % (commit[:8], " (local only, do not commit)" if local_only else ""))
+
+    if not args.dry_run and not args.no_fix_mods:
+        fixer = DecompRenames.follow_renames(before, OUT_ROOT, HERE)
+        report = fixer.report()
+        print("\nmod sources:\n" + report)
+        if args.fix_report:
+            Path(args.fix_report).write_text(report, encoding="utf-8")
 
 
 if __name__ == "__main__":

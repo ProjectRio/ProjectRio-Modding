@@ -1,0 +1,218 @@
+name: Sync decomp headers
+
+# Keeps Include/ current with mssb-dtk main, one small PR at a time:
+#
+#   guard  Skips the run while the open sync PR carries commits a person pushed
+#          (fixes for code the bot could not repair). Those would be lost if
+#          the bot rebuilt the branch, so the bot waits until that PR merges.
+#
+#   sync   Runs SyncFromDecomp.py against mssb-dtk main. The sync follows
+#          decomp renames into the mods by address, offset and enum value
+#          (DecompRenames.py), then every code is built.
+#
+#   pr     Opens or updates the "decomp-sync" PR with the new headers and the
+#          rename fixes. If everything builds, auto-merge is turned on. If not,
+#          the PR stays a draft listing the codes a person has to fix: push the
+#          fixes to the decomp-sync branch and mark it ready.
+#
+# Needs the DECOMP_SYNC_TOKEN secret: a fine-grained token with Contents and
+# Pull requests read/write on this repo. A PR opened with the default
+# GITHUB_TOKEN does not trigger the Build workflow, so without the secret the
+# PR is still opened but its checks never run and it cannot auto-merge.
+
+on:
+  schedule:
+    - cron: "0 12 * * *" # daily, 12:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-decomp
+  cancel-in-progress: false
+
+env:
+  SYNC_BRANCH: decomp-sync
+  BOT_NAME: decomp-sync[bot]
+  BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - name: Look for commits a person pushed to the open sync PR
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          emails="$(gh pr view "$SYNC_BRANCH" --repo "$GITHUB_REPOSITORY" \
+                      --json state,commits \
+                      -q 'select(.state == "OPEN") | .commits[].authors[].email' 2>/dev/null || true)"
+          if [ -n "$emails" ] && echo "$emails" | grep -qvx "$BOT_EMAIL"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "The open $SYNC_BRANCH PR has commits from a person; leaving it alone until it merges." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  sync:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitppc:latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      build_ok: ${{ steps.build.outputs.ok }}
+      decomp: ${{ steps.diff.outputs.decomp }}
+
+    steps:
+      - name: Checkout (with CGecko)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Full history, so the sync can confirm the commit is on origin/main.
+      - name: Checkout mssb-dtk main
+        uses: actions/checkout@v4
+        with:
+          repository: LittleCoaks/mssb-dtk
+          ref: main
+          path: .mssb-dtk
+          fetch-depth: 0
+
+      - name: Install Python
+        run: apt-get update -qq && apt-get install -y --no-install-recommends python3
+
+      # The container runs as root over a workspace the runner user owns; git
+      # refuses such a checkout unless it is marked safe.
+      - name: Trust the checkouts
+        run: git config --global --add safe.directory '*'
+
+      - name: Sync headers and follow renames into the mods
+        run: python3 SyncFromDecomp.py --decomp .mssb-dtk --fix-report "$RUNNER_TEMP/renames.md"
+
+      # A new decomp commit that changes no header only moves the recorded
+      # commit; that is not worth a PR.
+      - name: Check for changes
+        id: diff
+        run: |
+          set -eu
+          git add -A Include "Gecko Codes" RioModPack
+          echo "decomp=$(head -c 8 Include/_decomp_version.txt)" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet -- . ':!Include/_decomp_version.txt' ':!Include/_sync_report.txt'; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No header changes since the last sync." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --binary > "$RUNNER_TEMP/sync.patch"
+          fi
+
+      - name: Build every code
+        id: build
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          set +e
+          python3 CGecko/build_all.py < /dev/null > "$RUNNER_TEMP/build.log" 2>&1
+          all=$?
+          python3 CGecko/cgecko.py RioModPack/RioModPack.c --no-launch --ini "$RUNNER_TEMP/riomodpack.ini" \
+            < /dev/null > "$RUNNER_TEMP/pack.log" 2>&1
+          pack=$?
+          set -e
+          grep -E "passed .* failed" "$RUNNER_TEMP/build.log" || true
+          if [ $all -eq 0 ] && [ $pack -eq 0 ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
+          {
+            sed -n '/\[FAILED\]/,$p' "$RUNNER_TEMP/build.log" | grep '^  ' | sed 's/^  /- `/; s/$/`/' || true
+            [ $pack -eq 0 ] || echo '- `RioModPack/RioModPack.c`'
+          } > "$RUNNER_TEMP/failed.md"
+
+      - name: Write the PR description
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -eu
+          commit="$(head -n1 Include/_decomp_version.txt)"
+          {
+            echo "Automated sync of \`Include/\` to [mssb-dtk@${commit:0:8}](https://github.com/LittleCoaks/mssb-dtk/commit/$commit)."
+            echo
+            if [ "${{ steps.build.outputs.ok }}" = "true" ]; then
+              echo "Every code and the RioModPack bundle build against the new headers, so this PR merges itself once CI passes."
+            else
+              echo "**Some codes no longer build.** The renames the sync could follow are already applied below; what is left is a real change in the decomp (a struct or array whose layout changed, a symbol that was removed). Fix these on the \`$SYNC_BRANCH\` branch, then mark the PR ready. Until it merges, the daily sync leaves this branch alone."
+              echo
+              echo "### Codes that do not build"
+              echo
+              cat "$RUNNER_TEMP/failed.md"
+            fi
+            echo
+            cat "$RUNNER_TEMP/renames.md"
+          } > "$RUNNER_TEMP/pr-body.md"
+          cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the sync
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: decomp-sync
+          path: |
+            ${{ runner.temp }}/sync.patch
+            ${{ runner.temp }}/pr-body.md
+            ${{ runner.temp }}/build.log
+          if-no-files-found: error
+
+  # Outside the container: the stock runner image has git and the gh CLI.
+  pr:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.DECOMP_SYNC_TOKEN || github.token }}
+      HAS_SYNC_TOKEN: ${{ secrets.DECOMP_SYNC_TOKEN != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the sync
+        uses: actions/download-artifact@v4
+        with:
+          name: decomp-sync
+          path: ${{ runner.temp }}/sync
+
+      - name: Apply it
+        run: git apply --index "$RUNNER_TEMP/sync/sync.patch"
+
+      - name: Open or update the PR
+        id: cpr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.DECOMP_SYNC_TOKEN || github.token }}
+          branch: ${{ env.SYNC_BRANCH }}
+          delete-branch: true
+          author: ${{ env.BOT_NAME }} <${{ env.BOT_EMAIL }}>
+          committer: ${{ env.BOT_NAME }} <${{ env.BOT_EMAIL }}>
+          commit-message: "Sync decomp headers to mssb-dtk ${{ needs.sync.outputs.decomp }}"
+          title: "Sync decomp headers to mssb-dtk ${{ needs.sync.outputs.decomp }}"
+          body-path: ${{ runner.temp }}/sync/pr-body.md
+          draft: ${{ needs.sync.outputs.build_ok == 'true' && 'false' || 'always-true' }}
+
+      - name: Merge when CI passes
+        if: needs.sync.outputs.build_ok == 'true' && steps.cpr.outputs.pull-request-number
+        run: |
+          set -u
+          pr="${{ steps.cpr.outputs.pull-request-number }}"
+          gh pr ready "$pr" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          if ! gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch; then
+            echo "::warning::Could not turn on auto-merge for #$pr. Allow auto-merge in the repo settings and set DECOMP_SYNC_TOKEN; until then, merge it by hand."
+          fi
+
+      - name: Note a missing token
+        if: env.HAS_SYNC_TOKEN != 'true'
+        run: echo "::warning::DECOMP_SYNC_TOKEN is not set, so CI does not run on the sync PR and it cannot auto-merge. See the top of sync-decomp.yml."

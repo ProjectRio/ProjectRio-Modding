@@ -28,8 +28,26 @@ generated from the [MSSB decomp](https://github.com/LittleCoaks/mssb-dtk) by
 `Include/_decomp_version.txt` names the decomp commit they came from. Don't
 edit them by hand: hand-written headers go in `Include/Rio/`.
 
-To bring in newer decomp work, with mssb-dtk cloned next to this repo in the Rio
-workspace (`Rio/mssb-dtk`):
+**Updates happen on their own.** Every day the *Sync decomp headers* workflow
+(`.github/workflows/sync-decomp.yml`) syncs from mssb-dtk `main` and opens or
+updates one `decomp-sync` PR:
+
+- If every code still builds, the PR merges itself once CI passes.
+- If some don't, it stays a draft and lists them. Push fixes to the
+  `decomp-sync` branch and mark it ready; the bot leaves a branch alone once a
+  person has pushed to it.
+
+**Renames are followed into the mods.** A decomp rename keeps the thing in the
+same place: a global keeps its address, a struct field its offset, an enum
+constant its value. After writing the new headers the sync finds every name a
+mod uses that the new headers lack, looks up the same address, offset or value,
+and rewrites the mod to the new name, adding an `#include` when the name now
+lives in another header (`DecompRenames.py`). What it can't follow is a layout
+change, like an array that became two-dimensional or a field that became a
+struct; those are what the draft PR lists.
+
+**To sync yourself,** say to use a symbol you just added to the decomp, with
+mssb-dtk cloned next to this repo in the Rio workspace (`Rio/mssb-dtk`):
 
 ```bash
 git -C ../mssb-dtk pull
@@ -37,11 +55,10 @@ python SyncFromDecomp.py
 python CGecko/build_all.py
 ```
 
-Fix any code the new headers break (a renamed symbol, a moved struct field),
-then commit the headers and the fixes together in one PR. The sync refuses a
-decomp checkout with uncommitted changes or commits that are not on
-`origin/main`, so the headers always match a commit anyone can fetch. CI checks
-that `Include/` matches a fresh sync of the recorded commit.
+Commit the headers and the mod changes together. The sync refuses a decomp
+checkout with uncommitted changes or commits that are not on `origin/main`, so
+the headers always match a commit anyone can fetch. CI checks that `Include/`
+matches a fresh sync of the recorded commit.
 
 ## Tips
 - Check out existing codes here in the Gecko Codes folder to see how other mods are typically written
