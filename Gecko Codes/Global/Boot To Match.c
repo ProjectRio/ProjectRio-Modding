@@ -36,7 +36,7 @@ typedef struct BootStateConfig
     u8 apply_state;        // 0 = fresh match; 1 = jump to the state below
     u8 inning;             // current inning, 1-based; keep <= the spec's `innings`
     u8 bottom_of_inning;   // 0 = top, 1 = bottom
-    u16  score_away;         // total runs (also written to inning 1's box)
+    u16  score_away;         // total runs; must equal the sum of inningRuns_A_H[0]
     u16  score_home;
     u8 balls;              // 0-3
     u8 strikes;            // 0-2
@@ -62,11 +62,21 @@ typedef struct BootStateConfig
     u8 runner_rosterLoc[3];
     u8 runner_charID[3];
 
-    u8 positionSwap[2][9];    // positionSwapMapping, draft-slot order (identity does NOT work)
+    u8 positionSwap[2][9];    // positionSwapMapping: each draft slot's fielding position
 
     // Pitcher stamina per natural batting slot (the inMemRoster index), P1/P2-indexed.
     // TBM_STAMINA_KEEP leaves the game's starting value.
     u16 stamina_P1P2[2][9];
+
+    // Line score, AWAY/HOME order (g_Scores.scores is indexed by half inning, so
+    // row 0 is the true away team even on a bottom-of-inning boot). The game
+    // recomputes each total as the sum of these whenever a run scores, so the
+    // client keeps score_away/home equal to the row sums.
+    u16 inningRuns_A_H[2][18];
+
+    // Team hits shown on the scoreboard (g_Scores.hits[team].total), AWAY/HOME.
+    // Per-inning hits are left alone: only the totals are displayed.
+    u16 hits_A_H[2];
 } BootStateConfig;
 
 // The Rio client patches this blob in place by scanning for `magic`; any layout
@@ -75,7 +85,7 @@ typedef struct BootMatchPayload
 {
     u32            magic;      // BOOT_PAYLOAD_MAGIC ('RIOB')
     BootMatchSpec   spec;       // payload offset 4
-    BootStateConfig config;     // payload offset 90 (spec is 85 B + 1 pad for u16 align)
+    BootStateConfig config;     // payload offset 90 (spec is 85 B + 1 pad for u16 align); 336 B in all
 } BootMatchPayload;
 
 #define BOOT_PAYLOAD_MAGIC 0x52494F42  /* 'RIOB' */
@@ -138,6 +148,9 @@ static const BootMatchPayload boot_payload =
         // placeholder: P1's leadoff is tired, everyone else keeps the starting value
         .stamina_P1P2 = { { 3, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF },
                           { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF } },
+        // placeholder line score: rows sum to score_away (8) / score_home (3)
+        .inningRuns_A_H = { { 2, 0, 6 }, { 1, 2 } },
+        .hits_A_H = { 10, 5 },
     },
 };
 
@@ -171,6 +184,11 @@ static inline u32 tbm_runnerRestoreInstr(int i) { return (i == 0) ? 0xB0650234 :
 #define TBM_OUTS_DELAY_FRAMES 180
 #define TBM_OUTS_BURST_FRAMES 10
 
+// The menu's gameSettings object (decomp symbols.txt: .bss 0x803C5F04, size 0x70), not in the synced headers
+#define GAMESETTINGS_FIRST_BATTER VAR_ADDRESS(u8, 0x803C5F40)
+#define GAMESETTINGS_STAR_SKILLS  VAR_ADDRESS(u8, 0x803C5F41)
+#define GAMESETTINGS_MERCY        VAR_ADDRESS(u8, 0x803C5F43)
+
 
 // Stage the predetermined match and request the swap. Runs once per session:
 // the caller only stages from TBM_PHASE_IDLE.
@@ -198,7 +216,7 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
         }
     }
 
-    ForceSwap_StageRoster();
+    ForceSwap_StageRosterKeepPositions();
 
     g_d_GameSettings.StadiumID = (u8)cursorToStadIDMapping[s->stadiumCursor];
 
@@ -206,6 +224,12 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
     inningSetting.inningCount               = s->innings;
     inningSetting.starSkillsSetting  = s->starSkills;
     inningSetting.runsNeededForMercy          = s->mercy ? 10 : 0; // MSSB mercy = 10 runs; 0/off UNVERIFIED
+
+    // The menu's copies, which the menu fills before setting up a match. Rio's HUD reads these.
+    // A bottom-of-inning boot makes the true home player the in-game away side, so undo that here.
+    GAMESETTINGS_FIRST_BATTER = (c->apply_state && c->bottom_of_inning) ? (u8)(1 - s->firstBatter) : s->firstBatter;
+    GAMESETTINGS_STAR_SKILLS  = s->starSkills;
+    GAMESETTINGS_MERCY        = s->mercy;
 
     setPortOfEachPlayer();
 
@@ -237,10 +261,14 @@ static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
         g_GameLogic.homeTeamBattingInd_fieldingTeam  = c->bottom_of_inning ? 1 : 0;
         g_GameLogic.awayTeamBattingInd_battingTeam = c->bottom_of_inning ? 0 : 1;
 
-        g_Scores.scores[0].total       = c->score_away;
-        g_Scores.scores[0].byInning[0] = c->score_away;  // book all runs in the 1st
-        g_Scores.scores[1].total       = c->score_home;
-        g_Scores.scores[1].byInning[0] = c->score_home;
+        for (int team = 0; team < 2; team++)
+        {
+            for (int i = 0; i < 18; i++)
+                g_Scores.scores[team].byInning[i] = c->inningRuns_A_H[team][i];
+            g_Scores.hits[team].total = c->hits_A_H[team];
+        }
+        g_Scores.scores[0].total = c->score_away;
+        g_Scores.scores[1].total = c->score_home;
 
         g_Strikes.balls   = c->balls;
         g_Strikes.strikes = c->strikes;

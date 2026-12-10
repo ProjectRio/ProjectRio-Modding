@@ -74,16 +74,44 @@ static inline void ForceSwap_ClearTakenGrid(void)
 
 // The conversion chain, once, in loadDemoMatch's order. cursorPositions.roster
 // (charIDs, positionSwapMapping, filled flags) must already be set.
-static inline void ForceSwap_StageRoster(void)
+// unsure_FillRosterPositions is the CPU/demo auto-picker: it discards positionSwapMapping
+// and writes its own picks. keepPositions puts the staged positions back before
+// characterSelectScreen copies them into lineUpInfoStruct, which places the fielders.
+static inline void ForceSwap_StageRosterChain(bool keepPositions)
 {
+    u8 staged[2][9];
+    for (int team = 0; team < 2; team++)
+        for (int i = 0; i < 9; i++)
+            staged[team][i] = cursorPositions.roster.positionSwapMapping[team][i];
+
     copyInfoToInMemRoster();
     teamLogoDetermination(0);
     teamLogoDetermination(1);
     unsure_FillRosterPositions(0);
     unsure_FillRosterPositions(1);
+
+    if (keepPositions)
+    {
+        for (int team = 0; team < 2; team++)
+            for (int i = 0; i < 9; i++)
+                cursorPositions.roster.positionSwapMapping[team][i] = staged[team][i];
+    }
+
     characterSelectScreen(0);
     characterSelectScreen(1);
     setCaptainLocInRoster();
+}
+
+// Automatic positions, as a demo match gets.
+static inline void ForceSwap_StageRoster(void)
+{
+    ForceSwap_StageRosterChain(false);
+}
+
+// The positions staged in positionSwapMapping.
+static inline void ForceSwap_StageRosterKeepPositions(void)
+{
+    ForceSwap_StageRosterChain(true);
 }
 
 #endif
