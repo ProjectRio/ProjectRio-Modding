@@ -138,7 +138,7 @@ jobs:
           set -eu
           commit="$(head -n1 Include/_decomp_version.txt)"
           {
-            echo "Automated sync of \`Include/\` to [mssb-dtk@${commit:0:8}](https://github.com/LittleCoaks/mssb-dtk/commit/$commit)."
+            echo "Automated sync of \`Include/\` to [mssb-dtk@${{ steps.diff.outputs.decomp }}](https://github.com/LittleCoaks/mssb-dtk/commit/$commit)."
             echo
             if [ "${{ steps.build.outputs.ok }}" = "true" ]; then
               echo "Every code and the RioModPack bundle build against the new headers, so this PR merges itself once CI passes."
