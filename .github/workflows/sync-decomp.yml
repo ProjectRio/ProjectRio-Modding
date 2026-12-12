@@ -154,15 +154,22 @@ jobs:
           } > "$RUNNER_TEMP/pr-body.md"
           cat "$RUNNER_TEMP/pr-body.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # Upload one folder, not a list of files: in a container job the runner
+      # only translates the first runner.temp in a multi-line path to the
+      # container's path, so the other files would be left out.
+      - name: Gather the sync
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/sync"
+          cp "$RUNNER_TEMP/sync.patch" "$RUNNER_TEMP/pr-body.md" "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/sync/"
+
       - name: Upload the sync
         if: steps.diff.outputs.changed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: decomp-sync
-          path: |
-            ${{ runner.temp }}/sync.patch
-            ${{ runner.temp }}/pr-body.md
-            ${{ runner.temp }}/build.log
+          path: ${{ runner.temp }}/sync
           if-no-files-found: error
 
   # Outside the container: the stock runner image has git and the gh CLI.
