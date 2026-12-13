@@ -162,8 +162,9 @@ _Static_assert(sizeof(CharStaticIndex) == 0x6, "sizeof(CharStaticIndex) is not 0
 #define scoutMissionTable ARRAY_1D_ADDRESS(ScoutMission, 13, 0x80109420)
 #define starMissionRequirementsTable ARRAY_2D_ADDRESS(StarMissionRequirement, 32, 10, 0x80109AE8)
 #define starMissionDisplayRules ARRAY_2D_ADDRESS(StarMissionDisplayRule, 32, 10, 0x8010A768)
-#define starRankTextIDs ARRAY_1D_ADDRESS(u16, 34, 0x8010B3E8)
-#define starMenuSizes ARRAY_1D_ADDRESS(s16, 12, 0x8010B42C)
+#define starRankTextIDs ARRAY_1D_ADDRESS(s16, 34, 0x8010B3E8)
+#define starMenuSizes ARRAY_1D_ADDRESS(s16, 6, 0x8010B42C)
+#define starRecordMenuSizes ARRAY_1D_ADDRESS(s16, 6, 0x8010B438)
 #define starRankByMissionCount ARRAY_2D_ADDRESS(s16, 5, 11, 0x8010B444)
 
 #endif // !__GAME_CHALLENGE_STAR_MISSION_DATA_H_

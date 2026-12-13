@@ -20,7 +20,7 @@ static inline void updatePitcherStatsOnScoreChange(void) { ((void(*)(void))0x806
 static inline void postPitchStatUpdating(int arg) { ((void(*)(int))0x806B91E8)(arg); }
 static inline void incrementPitchCount(void) { ((void(*)(void))0x806B9BC8)(); }
 static inline void postPitchStatRelated(int arg) { ((void(*)(int))0x806B9C0C)(arg); }
-static inline void fn_3_7AD68(void) { ((void(*)(void))0x806B9DFC)(); }
+static inline void updatePitcherFieldingPositions(void) { ((void(*)(void))0x806B9DFC)(); }
 static inline int fn_3_7AEA8(void) { return ((int(*)(void))0x806B9F3C)(); }
 static inline void fn_3_7AEE8(void) { ((void(*)(void))0x806B9F7C)(); }
 static inline void setRunnerOnBaseIndicators2(void) { ((void(*)(void))0x806B9F80)(); }

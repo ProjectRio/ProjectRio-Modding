@@ -211,8 +211,14 @@ typedef struct CapSelectState {
     /* 0x42 */ u8 modelLoadQueued[4];
     /* 0x46 */ u8 showModelOnLoad[4];
     /* 0x4A */ u8 debugCameraMenu;
-    /* 0x4B */ u8 _4B;
-    /* 0x4C */ u8 _4C[0x54 - 0x4C];
+    /* 0x4B */ u8 debugUnlockMenu;
+    /* 0x4C */ s8 debugUnlockCharacter;
+    /* 0x4D */ E(s8, CHAR_ID) debugStarCharacter;
+    /* 0x4E */ s8 debugStadium;
+    /* 0x4F */ s8 debugDifficulty;
+    /* 0x50 */ s8 debugUnlockPage;
+    /* 0x51 */ s8 debugUnlockCursor;
+    /* 0x52 */ u8 _52[2];
 } CapSelectState; // size: 0x54
 _Static_assert(offsetof(CapSelectState, loadQueueHead) == 0x0, "CapSelectState.loadQueueHead is not at 0x0");
 _Static_assert(offsetof(CapSelectState, loadQueueTail) == 0x1, "CapSelectState.loadQueueTail is not at 0x1");
@@ -240,8 +246,14 @@ _Static_assert(offsetof(CapSelectState, modelAnimSettled) == 0x40, "CapSelectSta
 _Static_assert(offsetof(CapSelectState, modelLoadQueued) == 0x42, "CapSelectState.modelLoadQueued is not at 0x42");
 _Static_assert(offsetof(CapSelectState, showModelOnLoad) == 0x46, "CapSelectState.showModelOnLoad is not at 0x46");
 _Static_assert(offsetof(CapSelectState, debugCameraMenu) == 0x4A, "CapSelectState.debugCameraMenu is not at 0x4A");
-_Static_assert(offsetof(CapSelectState, _4B) == 0x4B, "CapSelectState._4B is not at 0x4B");
-_Static_assert(offsetof(CapSelectState, _4C) == 0x4C, "CapSelectState._4C is not at 0x4C");
+_Static_assert(offsetof(CapSelectState, debugUnlockMenu) == 0x4B, "CapSelectState.debugUnlockMenu is not at 0x4B");
+_Static_assert(offsetof(CapSelectState, debugUnlockCharacter) == 0x4C, "CapSelectState.debugUnlockCharacter is not at 0x4C");
+_Static_assert(offsetof(CapSelectState, debugStarCharacter) == 0x4D, "CapSelectState.debugStarCharacter is not at 0x4D");
+_Static_assert(offsetof(CapSelectState, debugStadium) == 0x4E, "CapSelectState.debugStadium is not at 0x4E");
+_Static_assert(offsetof(CapSelectState, debugDifficulty) == 0x4F, "CapSelectState.debugDifficulty is not at 0x4F");
+_Static_assert(offsetof(CapSelectState, debugUnlockPage) == 0x50, "CapSelectState.debugUnlockPage is not at 0x50");
+_Static_assert(offsetof(CapSelectState, debugUnlockCursor) == 0x51, "CapSelectState.debugUnlockCursor is not at 0x51");
+_Static_assert(offsetof(CapSelectState, _52) == 0x52, "CapSelectState._52 is not at 0x52");
 _Static_assert(sizeof(CapSelectState) == 0x54, "sizeof(CapSelectState) is not 0x54");
 
 /* Typed views for files that declare the blocks as u8[] (text_0323C.c). */

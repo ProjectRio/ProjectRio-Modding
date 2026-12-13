@@ -50,7 +50,7 @@ static inline void callDSInsertListObject(UnkB2B4C* obj, u16 index) { ((void(*)(
 
 static inline void maybeTransformVectorByAnimationMatrix(void* actor, u16 boneIndex, Vec* out) { ((void(*)(void*, u16, Vec*))0x800B2C44)(actor, boneIndex, out); }
 
-static inline void actorBoneRelated(Actor* actor, sBone* bone, MtxPtr parentMtx) { ((void(*)(Actor*, sBone*, MtxPtr))0x800B34B4)(actor, bone, parentMtx); }
+static inline void actorBoneRelated(void* actor, void* bone, void* parentMtx) { ((void(*)(void*, void*, void*))0x800B34B4)(actor, bone, parentMtx); }
 
 static inline void f_BuildBoneSkinOrientationMatrix(sBone* root, MtxPtr out) { ((void(*)(sBone*, MtxPtr))0x800B37A4)(root, out); }
 

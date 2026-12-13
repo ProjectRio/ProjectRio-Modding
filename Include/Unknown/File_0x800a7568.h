@@ -11,51 +11,91 @@
 
 #include "Include/mssbTypes.h"
 #include "Include/Dolphin/dvd.h"
-#include "Include/Dolphin/OS/OSThread.h"
+#include "Include/Dolphin/ar.h"
+#include "Include/Dolphin/os.h"
+
+struct AssetLoadInstructions;
 
 typedef void (*DriveStatusHandler)(void);
 
-/* Disk-loader state. dtk's 0x708-byte lbl_803C6CF8 label spans several
- * objects; the loader addresses all of them through this one base, so only
- * the fields in use are named. */
+/* Disk-loader state, one 0x728-byte common object (lbl_803C6CF8). movie.c
+ * reads the fields at 0x708 and 0x710 directly; dtk used to label them as
+ * separate objects. Only the fields in use are named. */
 typedef struct {
     /* 0x000 */ OSThread readThread;
     /* 0x318 */ OSThread thread2;
-    /* 0x630 */ u8 _630[0x6CC - 0x630];
+    /* 0x630 */ OSSemaphore aramSem;
+    /* 0x63C */ ARQRequest aramReq[4];
+    /* 0x6BC */ u8* aramBufEnd;
+    /* 0x6C0 */ u32 aramAddr;
+    /* 0x6C4 */ u32 aramBase;
+    /* 0x6C8 */ u8 aramReqIndex;
     /* 0x6CC */ DriveStatusHandler* driveStatusHandlers; // indexed by DVDGetDriveStatus() + 1
-    /* 0x6D0 */ u8 _6D0[0x6D8 - 0x6D0];
-    /* 0x6D8 */ u8 _6D8;
+    /* 0x6D0 */ u32 timeoutReset;
+    /* 0x6D4 */ u32 timeout;
+    /* 0x6D8 */ u8 timeoutOn;
     /* 0x6D9 */ u8 _6D9[0x6DC - 0x6D9];
     /* 0x6DC */ DVDFileInfo* fileInfo;
-    /* 0x6E0 */ u8 _6E0[0x6FC - 0x6E0];
+    /* 0x6E0 */ u32 diskSize;
+    /* 0x6E4 */ u32 diskOffset;
+    /* 0x6E8 */ u32 readOffset;
+    /* 0x6EC */ u32 readSize;
+    /* 0x6F0 */ s32 remaining;
+    /* 0x6F4 */ s32 chunk;
+    /* 0x6F8 */ u8* bufStart;
     /* 0x6FC */ void* pendingBlock;
-    /* 0x700 */ u8 _700[0x714 - 0x700];
+    /* 0x700 */ u8* bufEnd;
+    /* 0x704 */ u8* writePtr;
+    /* 0x708 */ u8* readPtr;
+    /* 0x70C */ s32 streamSize;
+    /* 0x710 */ s32 streamDone;
     /* 0x714 */ union {
-        u16 cancelRequested;
+        volatile u16 cancelRequested;
+        volatile u8 flags[2];
         volatile s8 bytes[2]; // [1] is 1 once a cancel callback has run
     } cancel;
     /* 0x716 */ u8 _716;
     /* 0x717 */ u8 loadType;
     /* 0x718 */ s32 entryNum; // DVD entry number used by DVDFastOpen
-    /* 0x71C */ u8 _71C[0x722 - 0x71C];
-    /* 0x722 */ u8 unk722;
+    /* 0x71C */ struct AssetLoadInstructions* instr;
+    /* 0x720 */ s16 compressionConstants;
+    /* 0x722 */ u8 driveStatus;
+    /* 0x723 */ u8 streamEnd;
 } LoadState;
 _Static_assert(offsetof(LoadState, readThread) == 0x0, "LoadState.readThread is not at 0x0");
 _Static_assert(offsetof(LoadState, thread2) == 0x318, "LoadState.thread2 is not at 0x318");
-_Static_assert(offsetof(LoadState, _630) == 0x630, "LoadState._630 is not at 0x630");
+_Static_assert(offsetof(LoadState, aramSem) == 0x630, "LoadState.aramSem is not at 0x630");
+_Static_assert(offsetof(LoadState, aramReq) == 0x63C, "LoadState.aramReq is not at 0x63C");
+_Static_assert(offsetof(LoadState, aramBufEnd) == 0x6BC, "LoadState.aramBufEnd is not at 0x6BC");
+_Static_assert(offsetof(LoadState, aramAddr) == 0x6C0, "LoadState.aramAddr is not at 0x6C0");
+_Static_assert(offsetof(LoadState, aramBase) == 0x6C4, "LoadState.aramBase is not at 0x6C4");
+_Static_assert(offsetof(LoadState, aramReqIndex) == 0x6C8, "LoadState.aramReqIndex is not at 0x6C8");
 _Static_assert(offsetof(LoadState, driveStatusHandlers) == 0x6CC, "LoadState.driveStatusHandlers is not at 0x6CC");
-_Static_assert(offsetof(LoadState, _6D0) == 0x6D0, "LoadState._6D0 is not at 0x6D0");
-_Static_assert(offsetof(LoadState, _6D8) == 0x6D8, "LoadState._6D8 is not at 0x6D8");
+_Static_assert(offsetof(LoadState, timeoutReset) == 0x6D0, "LoadState.timeoutReset is not at 0x6D0");
+_Static_assert(offsetof(LoadState, timeout) == 0x6D4, "LoadState.timeout is not at 0x6D4");
+_Static_assert(offsetof(LoadState, timeoutOn) == 0x6D8, "LoadState.timeoutOn is not at 0x6D8");
 _Static_assert(offsetof(LoadState, _6D9) == 0x6D9, "LoadState._6D9 is not at 0x6D9");
 _Static_assert(offsetof(LoadState, fileInfo) == 0x6DC, "LoadState.fileInfo is not at 0x6DC");
-_Static_assert(offsetof(LoadState, _6E0) == 0x6E0, "LoadState._6E0 is not at 0x6E0");
+_Static_assert(offsetof(LoadState, diskSize) == 0x6E0, "LoadState.diskSize is not at 0x6E0");
+_Static_assert(offsetof(LoadState, diskOffset) == 0x6E4, "LoadState.diskOffset is not at 0x6E4");
+_Static_assert(offsetof(LoadState, readOffset) == 0x6E8, "LoadState.readOffset is not at 0x6E8");
+_Static_assert(offsetof(LoadState, readSize) == 0x6EC, "LoadState.readSize is not at 0x6EC");
+_Static_assert(offsetof(LoadState, remaining) == 0x6F0, "LoadState.remaining is not at 0x6F0");
+_Static_assert(offsetof(LoadState, chunk) == 0x6F4, "LoadState.chunk is not at 0x6F4");
+_Static_assert(offsetof(LoadState, bufStart) == 0x6F8, "LoadState.bufStart is not at 0x6F8");
 _Static_assert(offsetof(LoadState, pendingBlock) == 0x6FC, "LoadState.pendingBlock is not at 0x6FC");
-_Static_assert(offsetof(LoadState, _700) == 0x700, "LoadState._700 is not at 0x700");
+_Static_assert(offsetof(LoadState, bufEnd) == 0x700, "LoadState.bufEnd is not at 0x700");
+_Static_assert(offsetof(LoadState, writePtr) == 0x704, "LoadState.writePtr is not at 0x704");
+_Static_assert(offsetof(LoadState, readPtr) == 0x708, "LoadState.readPtr is not at 0x708");
+_Static_assert(offsetof(LoadState, streamSize) == 0x70C, "LoadState.streamSize is not at 0x70C");
+_Static_assert(offsetof(LoadState, streamDone) == 0x710, "LoadState.streamDone is not at 0x710");
 _Static_assert(offsetof(LoadState, _716) == 0x716, "LoadState._716 is not at 0x716");
 _Static_assert(offsetof(LoadState, loadType) == 0x717, "LoadState.loadType is not at 0x717");
 _Static_assert(offsetof(LoadState, entryNum) == 0x718, "LoadState.entryNum is not at 0x718");
-_Static_assert(offsetof(LoadState, _71C) == 0x71C, "LoadState._71C is not at 0x71C");
-_Static_assert(offsetof(LoadState, unk722) == 0x722, "LoadState.unk722 is not at 0x722");
+_Static_assert(offsetof(LoadState, instr) == 0x71C, "LoadState.instr is not at 0x71C");
+_Static_assert(offsetof(LoadState, compressionConstants) == 0x720, "LoadState.compressionConstants is not at 0x720");
+_Static_assert(offsetof(LoadState, driveStatus) == 0x722, "LoadState.driveStatus is not at 0x722");
+_Static_assert(offsetof(LoadState, streamEnd) == 0x723, "LoadState.streamEnd is not at 0x723");
 
 #define lbl_803C6CF8 VAR_ADDRESS(LoadState, 0x803C6CF8)
 

@@ -25,7 +25,7 @@ _Static_assert(sizeof(MatchFileDescriptor) == 0x10, "sizeof(MatchFileDescriptor)
 
 #define sequencedSongsFileDescriptor VAR_ADDRESS(MatchFileDescriptor*, 0x807B5360)
 #define lbl_3_data_3D70 VAR_ADDRESS(MatchFileDescriptor, 0x807B5370)
-#define CommonUIFiles_inGame ARRAY_1D_ADDRESS(MatchFileDescriptor, 0x43, 0x807B5380)
+#define CommonUIFiles_inGame ARRAY_1D_ADDRESS(MatchFileDescriptor, 0x3E, 0x807B5380)
 
 static inline void QueueTextToDisplay(int arg0) { ((void(*)(int))0x806989AC)(arg0); }
 static inline void initializeSomethingDuringTransition(void) { ((void(*)(void))0x80698B24)(); }

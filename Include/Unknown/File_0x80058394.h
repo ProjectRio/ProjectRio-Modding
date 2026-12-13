@@ -13,5 +13,8 @@
 #include "Include/Unknown/File_0x80034e20.h"
 
 static inline void zMenuLoadGraphics(MenuScene* scene) { ((void(*)(MenuScene*))0x80058394)(scene); }
+static inline void fn_80058644(MenuScene* scene) { ((void(*)(MenuScene*))0x80058644)(scene); }
+static inline void fn_80058B20(MenuScene* scene, u8 port) { ((void(*)(MenuScene*, u8))0x80058B20)(scene, port); }
+static inline void fn_80058E0C(MenuScene* scene, u8 port) { ((void(*)(MenuScene*, u8))0x80058E0C)(scene, port); }
 
 #endif // !__UNKNOWN_FILE_0X80058394_H_

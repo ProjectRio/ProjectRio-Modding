@@ -28,9 +28,8 @@ typedef struct SYNTH_VOICELIST {
   u8 next;  // offset 0x1, size 0x1
   u16 user; // offset 0x2, size 0x2
 } SYNTH_VOICELIST;
-// [unresolved] extern SYNTH_VOICELIST voicePrioSortVoices[64];
-// [unresolved] extern u8 voicePrioSortVoicesRoot[256];
-// [unresolved] extern SYNTH_VOICELIST voicePrioSortVoices[64];
+#define voicePrioSortVoices ARRAY_1D_ADDRESS(SYNTH_VOICELIST, 64, 0x8031C3C8)
+#define voicePrioSortVoicesRoot ARRAY_1D_ADDRESS(u8, 256, 0x8031C4C8)
 
 typedef struct SYNTH_ROOTLIST {
   // total size: 0x4
@@ -38,7 +37,7 @@ typedef struct SYNTH_ROOTLIST {
   u16 prev; // offset 0x2, size 0x2
 } SYNTH_ROOTLIST;
 
-// [unresolved] extern SYNTH_ROOTLIST voicePrioSortRootList[256];
+#define voicePrioSortRootList ARRAY_1D_ADDRESS(SYNTH_ROOTLIST, 256, 0x8031C5C8)
 
 typedef struct synthInfo {
   u32 mixFrq;
@@ -179,8 +178,15 @@ typedef struct _PBADPCMLOOP {
   u16 loop_yn2;        // offset 0x4, size 0x2
 } _PBADPCMLOOP;
 
+typedef struct _PBLPF {
+  u16 enabled;
+  s16 yn1;
+  u16 a0;
+  u16 b1;
+} _PBLPF;
+
 typedef struct _PB {
-  // total size: 0xBC
+  // total size: 0xC4
   u16 nextHi;             // offset 0x0, size 0x2
   u16 nextLo;             // offset 0x2, size 0x2
   u16 currHi;             // offset 0x4, size 0x2
@@ -200,7 +206,8 @@ typedef struct _PB {
   _PBADPCM adpcm;         // offset 0x7E, size 0x28
   _PBSRC src;             // offset 0xA6, size 0xE
   _PBADPCMLOOP adpcmLoop; // offset 0xB4, size 0x6
-  u16 streamLoopCnt;      // offset 0xBA, size 0x2
+  _PBLPF lpf;             // offset 0xBA, size 0x8
+  u16 streamLoopCnt;      // offset 0xC2, size 0x2
 } _PB;
 
 typedef struct SAMPLE_INFO {
@@ -347,8 +354,9 @@ typedef struct DSPvoice {
   u16 srcCoefSelect;
   u16 itdShiftL;
   u16 itdShiftR;
-  u32 FILLER;
-  u8 FILLER2[2];
+  u8 filterSwitch; // offset 0xD4
+  u16 filterCoefA; // offset 0xD6
+  u16 filterCoefB; // offset 0xD8
   u8 singleOffset;
   struct {
     u32 posHi;
@@ -810,11 +818,14 @@ typedef struct DSPstudioinfo {
 #define dspVoice VAR_ADDRESS(DSPvoice*, 0x803CC370)
 typedef s32 (*SND_COMPARE)(void*, void*);
 
+#pragma pack(push, 1)
 typedef struct CHANNEL_DEFAULTS {
   // total size: 0x9
-  u8 pbRange;  // offset 0x0, size 0x1
-  u8 unk01[8]; // offset 0x1, size 0x8
+  u8 pbRange;              // offset 0x0, size 0x1
+  u32 lpfLowerFrqBoundary; // offset 0x1, size 0x4
+  u32 lpfUpperFrqBoundary; // offset 0x5, size 0x4
 } CHANNEL_DEFAULTS;
+#pragma pack(pop)
 
 typedef struct FX_TAB {
   // total size: 0xA
@@ -836,10 +847,11 @@ typedef struct FX_DATA {
 } FX_DATA;
 
 typedef struct FX_GROUP {
-  // total size: 0x8
+  // total size: 0xC
   u16 gid;       // offset 0x0, size 0x2
   u16 fxNum;     // offset 0x2, size 0x2
-  FX_TAB* fxTab; // offset 0x4, size 0x4
+  u16 refCount;  // offset 0x4, size 0x2
+  FX_TAB* fxTab; // offset 0x8, size 0x4
 } FX_GROUP;
 
 typedef struct PAGE {
@@ -904,7 +916,7 @@ static inline u32 dataRemoveCurve(u16 sid) { return ((u32(*)(u16))0x800C9CA0)(si
 static inline s32 dataGetSample(u16 sid, SAMPLE_INFO* newsmp) { return ((s32(*)(u16, SAMPLE_INFO*))0x800CABFC)(sid, newsmp); }
 static inline void* dataGetCurve(u16 cid) { return ((void*(*)(u16))0x800CAD3C)(cid); }
 static inline u32 dataAddSampleReference(u16 sid, void* aramWrite) { return ((u32(*)(u16, void*))0x800CA160)(sid, aramWrite); }
-static inline u32 dataRemoveSampleReference(u16 sid) { return ((u32(*)(u16))0x800CA238)(sid); }
+static inline u32 dataRemoveSampleReference(u16 sid, void* aramWrite) { return ((u32(*)(u16, void*))0x800CA238)(sid, aramWrite); }
 static inline u32 dataInsertKeymap(u16 cid, void* keymapdata) { return ((u32(*)(u16, void*))0x800C9324)(cid, keymapdata); }
 static inline u32 dataRemoveKeymap(u16 sid) { return ((u32(*)(u16))0x800C9514)(sid); }
 static inline u32 dataInsertLayer(u16 cid, void* layerdata, u16 size) { return ((u32(*)(u16, void*, u16))0x800C9690)(cid, layerdata, size); }
@@ -978,6 +990,7 @@ static inline void voiceKill(u32 vi) { ((void(*)(u32))0x800D1304)(vi); }
 #define synthRealTime VAR_ADDRESS(u64, 0x803CC288)
 static inline u32 synthGetTicksPerSecond(SYNTH_VOICE* svoice) { return ((u32(*)(SYNTH_VOICE*))0x800C4AF8)(svoice); }
 static inline void synthKillVoicesByMacroReferences(u16* ref) { ((void(*)(u16*))0x800D16A4)(ref); }
+static inline void synthKillVoicesBySampleReferences(u16* ref) { ((void(*)(u16*))0x800D1800)(ref); }
 static inline void synthExit(void) { ((void(*)(void))0x800C7F3C)(); }
 static inline u16 sndRand(void) { return ((u16(*)(void))0x800DC44C)(); }
 static inline s16 sndSin(u16 angle) { return ((s16(*)(u16))0x800DC468)(angle); }
@@ -1088,7 +1101,7 @@ typedef struct STREAM_INFO {
   u32 bytes;
   u32 last;
   SNDADPCMinfo adpcmInfo;
-  volatile SND_VOICEID voice;
+  SND_VOICEID voice;
   u32 user;
   u32 frq;
   u8 prio;
@@ -1110,9 +1123,9 @@ typedef struct STREAM_INFO {
   u32 nextStreamHandle;
 #endif
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(1, 5, 4)
-  /* Unidentified trailing word: the original's streamInfo[] stride is 0x68,
-     which is 4 bytes past the last known field (studio at 0x60). */
-  u32 unk_64;
+  u8 filterSwitch;
+  u16 filterCoefA;
+  u16 filterCoefB;
 #endif
 } STREAM_INFO;
 
@@ -1191,7 +1204,7 @@ static inline void aramUploadData(void* mram, u32 aram, u32 len, u32 highPrio, v
 static inline void* aramStoreData(void* src, u32 len, void* aramWrite) { return ((void*(*)(void*, u32, void*))0x800DDD68)(src, len, aramWrite); }
 static inline void aramRemoveData(void* aram, u32 len, void* aramWrite) { ((void(*)(void*, u32, void*))0x800DE18C)(aram, len, aramWrite); }
 // [unresolved] u8 aramAllocateStreamBuffer(u32 len);
-u32 macStart(u16 macid, u8 priority, u8 maxVoices, u16 allocId, u8 key, u8 vol, u8 panning, u8 midi,
+u32 macStart(u16 macid, u8 priority, u8 maxVoices, u32 allocId, u8 key, u8 vol, u8 panning, u8 midi,
              u8 midiSet, u8 section, u16 step, u16 trackid, u8 new_vid, u8 vGroup, u8 studio,
              u32 itd);
 static inline void macHandle(u32 deltaTime) { ((void(*)(u32))0x800CF3D8)(deltaTime); }

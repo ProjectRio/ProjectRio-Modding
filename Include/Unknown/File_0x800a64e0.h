@@ -12,14 +12,16 @@
 #include "Include/types.h"
 #include "Include/Dolphin/os.h"
 
-typedef struct 
-{
+typedef struct AssetLoadInstructions {
     u32 compressionConstants;
 
-    struct {
-        u8 compressionFlag:2;
-        u8 unused:2;
-        u32 originalDiskSize:28;
+    union {
+        u32 flagsAndSize;
+        struct {
+            u8 compressionFlag:2;
+            u8 unused:2;
+            u32 originalDiskSize:28;
+        };
     };
     u32 diskLocation;
     u32 compressedSize;
@@ -54,7 +56,7 @@ typedef struct
     u8 BitsInBuffer;          // 0x361
     u8 LookBackSize;          // 0x362
     u8 RepetitionSize;        // 0x363
-    u8 error;                 // 0x364
+    s8 error;                 // 0x364
     s8 compressedFlag;        // 0x365
     u8 ShouldWriteDataFlag;   // 0x366
 } DataVars;

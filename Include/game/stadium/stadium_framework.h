@@ -387,7 +387,7 @@ static inline void fn_3_38E8(void (*func)(Mtx view, int flag, u32 pass)) { ((voi
 static inline void fn_800B2BFC(StadiumModelNode* root, u16 a, u16 b) { ((void(*)(StadiumModelNode*, u16, u16))0x800B2BFC)(root, a, b); }
 static inline void fn_800B3F20(StadiumModelNode* root) { ((void(*)(StadiumModelNode*))0x800B3F20)(root); }
 static inline void fn_800B313C(StadiumModelNode* root) { ((void(*)(StadiumModelNode*))0x800B313C)(root); }
-static inline int fn_800B3C04(int arg, StadiumModelNode* root, Mtx m) { return ((int(*)(int, StadiumModelNode*, Mtx))0x800B3C04)(arg, root, m); }
+static inline int fn_800B3C04(s32 slot, StadiumModelNode* node, Mtx camera) { return ((int(*)(s32, StadiumModelNode*, Mtx))0x800B3C04)(slot, node, camera); }
 static inline void fn_800117CC(Mtx a, Mtx b, Mtx out) { ((void(*)(Mtx, Mtx, Mtx))0x800117CC)(a, b, out); }
 static inline void fn_800116DC(StadiumModel* model, Mtx m, u16 idx) { ((void(*)(StadiumModel*, Mtx, u16))0x800116DC)(model, m, idx); }
 static inline void fn_80024DB0(u8* state) { ((void(*)(u8*))0x80024DB0)(state); }

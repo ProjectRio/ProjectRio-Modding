@@ -412,7 +412,10 @@ PowerPC_EABI_Support/Runtime/global_destructor_chain.h func  __register_atexit
 PowerPC_EABI_Support/Runtime/global_destructor_chain.h func  __register_global_object
 PowerPC_EABI_Support/Runtime/runtime.h   func  __copy
 Unknown/File_0x800a6304.h                func  fn_800A64AC
-Unknown/movie.h                          data  data_803C6780
+Unknown/movie.h                          data  lbl_803C78C4
+Unknown/movie.h                          data  lbl_803C7994
+Unknown/movie.h                          data  lbl_803C79D4
+Unknown/movie.h                          data  lbl_803C7A00
 charPipeline/fileCache.h                 data  DOCacheInitialized
 charPipeline/fileCache.h                 data  DODisplayCache
 charPipeline/fileCache.h                 func  CSHInitDisplayCache
@@ -448,6 +451,8 @@ game/UnknownHomes_Game.h                 layout MiniGameStruct
 game/UnknownHomes_Game.h                 layout SomeStarDashStruct
 game/UnknownHomes_Game.h                 layout UnkStarDashFloatStruct
 game/stadium/stadium_framework.h         func  void
+menus/records_work.h                     data  lbl_2_bss_1A8240
+menus/records_work.h                     data  lbl_2_bss_1A824C
 menus/rep_0DE0.h                         data  lbl_2_bss_1A81D4
 menus/rep_0DE0.h                         data  lbl_2_bss_33FBF0
 menus/rep_0DE0.h                         data  lbl_2_bss_33FBF5
@@ -479,10 +484,6 @@ musyx/musyx.h                            func  sndGetPlayBackInfo
 musyx/musyx.h                            func  sndIsIdle
 musyx/musyx.h                            func  sndIsInstalled
 musyx/musyx.h                            func  sndSetMaxVoices
-musyx/musyx_priv.h                       data  voicePrioSortRootList
-musyx/musyx_priv.h                       data  voicePrioSortVoices
-musyx/musyx_priv.h                       data  voicePrioSortVoices
-musyx/musyx_priv.h                       data  voicePrioSortVoicesRoot
 musyx/musyx_priv.h                       func  aramAllocateStreamBuffer
 musyx/musyx_priv.h                       func  aramFreeStreamBuffer
 musyx/musyx_priv.h                       func  hwActivateStudio
@@ -507,7 +508,6 @@ musyx/synth.h                            func  synthActivateStudio
 musyx/synth.h                            func  synthDeactivateStudio
 musyx/synth.h                            func  synthPauseVolume
 musyx/synth.h                            func  voiceBlock
-musyx/synth.h                            func  voiceRemovePriority
 stl/fdlibm.h                             data  _LIB_VERSION
 stl/fdlibm.h                             data  signgam
 stl/fdlibm.h                             func  __P

@@ -14,13 +14,13 @@
 
 static inline void fn_2_14574(controllerInputStruct* input) { ((void(*)(controllerInputStruct*))0x80653608)(input); }
 static inline void checkForNewPlayer(void) { ((void(*)(void))0x80653824)(); }
-static inline void fn_2_14BB8(int port, int state) { ((void(*)(int, int))0x80653C4C)(port, state); }
+static inline void fn_2_14BB8(u8 port, int state) { ((void(*)(u8, int))0x80653C4C)(port, state); }
 static inline void captainSelect_handleCursor(u8 port, controllerInputStruct* input) { ((void(*)(u8, controllerInputStruct*))0x80653D34)(port, input); }
 static inline void captainSelect_randomizeCaptainForSlot(int slot) { ((void(*)(int))0x8065404C)(slot); }
 static inline void fn_2_150D0(u8 idx) { ((void(*)(u8))0x80654164)(idx); }
-static inline BOOL loadNewCaptainModelOnCapSelectScreen(int currentCharId, int newCharId, int port, int arg3) { return ((BOOL(*)(int, int, int, int))0x80654198)(currentCharId, newCharId, port, arg3); }
-static inline void captainSelect_BPress(int idx) { ((void(*)(int))0x80654250)(idx); }
-static inline void captainSelect_APress(int idx) { ((void(*)(int))0x806546A0)(idx); }
+static inline BOOL loadNewCaptainModelOnCapSelectScreen(int currentCharId, int newCharId, u8 port, int showModel) { return ((BOOL(*)(int, int, u8, int))0x80654198)(currentCharId, newCharId, port, showModel); }
+static inline void captainSelect_BPress(u8 port) { ((void(*)(u8))0x80654250)(port); }
+static inline void captainSelect_APress(u8 port) { ((void(*)(u8))0x806546A0)(port); }
 static inline void fn_2_15A90(int* value, u8 port, int max) { ((void(*)(int*, u8, int))0x80654B24)(value, port, max); }
 static inline void captainSelectScreenInputs(int port, u16 currentHeldInput, u16 newInput, u16 processedInput) { ((void(*)(int, u16, u16, u16))0x80654B90)(port, currentHeldInput, newInput, processedInput); }
 static inline void captainSelect_handleInputs(int port) { ((void(*)(int))0x80654F14)(port); }

@@ -24,7 +24,7 @@ typedef enum _P2_CPU_CODE {
 } P2_CPU_CODE;
 
 typedef struct _GameInitVariables {
-    /*0x00*/ int _00;
+    /*0x00*/ u32 _00;
     /*0x04*/ u16 FrameCountWhileNotAtMainMenu;
     /*0x06*/ u8 _06; // 1 Menu,2 InGame/Minigame/Practice/etc
     /*0x07*/ E(u8, GAME_TYPE) GameModeSelected;
@@ -39,7 +39,7 @@ typedef struct _GameInitVariables {
     /*0x11*/ bool minigamesEnabled;
     /*0x12*/ u8 _12;
     /*0x13*/ u8 _13;
-    artificial_padding(0x13, 0x1A, u8);
+    /*0x14*/ u8 _14[6]; // minigame code reads these as (&_13)[mode]
     /*0x1A*/ u8 characterUnlocked[6]; // indexed like unlockableCharacter_noDupeNoGapCharID
     /*0x20*/ s16 _20[4][2];
     /*0x30*/ s16 challengeMinigame_baseCoinsEarned;
@@ -77,6 +77,7 @@ _Static_assert(offsetof(GameInitVariables, p2_CPU_match_code) == 0x10, "GameInit
 _Static_assert(offsetof(GameInitVariables, minigamesEnabled) == 0x11, "GameInitVariables.minigamesEnabled is not at 0x11");
 _Static_assert(offsetof(GameInitVariables, _12) == 0x12, "GameInitVariables._12 is not at 0x12");
 _Static_assert(offsetof(GameInitVariables, _13) == 0x13, "GameInitVariables._13 is not at 0x13");
+_Static_assert(offsetof(GameInitVariables, _14) == 0x14, "GameInitVariables._14 is not at 0x14");
 _Static_assert(offsetof(GameInitVariables, characterUnlocked) == 0x1A, "GameInitVariables.characterUnlocked is not at 0x1A");
 _Static_assert(offsetof(GameInitVariables, _20) == 0x20, "GameInitVariables._20 is not at 0x20");
 _Static_assert(offsetof(GameInitVariables, challengeMinigame_baseCoinsEarned) == 0x30, "GameInitVariables.challengeMinigame_baseCoinsEarned is not at 0x30");
@@ -182,40 +183,92 @@ static inline int loadAndAnimateCharacter(int a0, int a1) { return ((int(*)(int,
 static inline f32 LinearInterpolateToNewRange(f32 value, f32 prevMin, f32 prevMax, f32 nextMin, f32 nextMax) { return ((f32(*)(f32, f32, f32, f32, f32))0x80024BB4)(value, prevMin, prevMax, nextMin, nextMax); }
 #endif
 
-/* g_PadInput: the pad state readControllers fills each frame, 0x20 bytes per port.
- * Per port: +0x00 held buttons, +0x02 newly pressed buttons, +0x04 repeat buttons
- * (rep_7BF0.c passes the three to menuInput), +0x10/+0x11 stick X/Y and
- * +0x14/+0x15 triggers L/R (UpdateControllerInputs). Only the fields read
- * directly are declared; other code indexes it by port * 0x20. */
+/* g_PadInput: the pad state readControllers fills each frame, one 0x20-byte
+ * PadInput per port (0x80 bytes) from PADRead. rep_7BF0.c passes hold/trg/rep
+ * to menuInput; UpdateControllerInputs reads the stick and trigger bytes. */
+typedef struct PadInput {
+    /* 0x00 */ E(u16, INPUT_BUTTON) hold;
+    /* 0x02 */ E(u16, INPUT_BUTTON) trg;  // newly pressed
+    /* 0x04 */ E(u16, INPUT_BUTTON) rep;  // auto-repeat
+    /* 0x06 */ E(u16, INPUT_BUTTON) prev;
+    /* 0x08 */ s8 err;          // PADStatus.err from the last PADRead
+    /* 0x09 */ u8 rumbleState;  // 0: idle, 1: start requested, 2: running
+    /* 0x0A */ u8 rumbleTimer;  // frames left while running
+    /* 0x0B */ u8 rumbleStop;   // 0: stop hard at once; else the rumble ends with PADControlMotor(rumbleStop & ~PAD_MOTOR_RUMBLE)
+    /* 0x0C */ s8 repeatDelay;  // frames until auto-repeat starts; <0 once repeating
+    /* 0x0D */ s8 repeatTimer;  // frames until the next auto-repeat
+    /* 0x0E */ u8 _0E[0x10 - 0x0E];
+    /* 0x10 */ s8 stickX;
+    /* 0x11 */ s8 stickY;
+    /* 0x12 */ s8 substickX;
+    /* 0x13 */ s8 substickY;
+    /* 0x14 */ u8 triggerL;
+    /* 0x15 */ u8 triggerR;
+    /* 0x16 */ u8 analogA;
+    /* 0x17 */ u8 analogB;
+    /* 0x18 */ u32 stickButtons; // stick directions as button bits, before the shift
+    /* 0x1C */ u8 _1C[0x20 - 0x1C];
+} PadInput; // size: 0x20
+_Static_assert(offsetof(PadInput, hold) == 0x0, "PadInput.hold is not at 0x0");
+_Static_assert(offsetof(PadInput, trg) == 0x2, "PadInput.trg is not at 0x2");
+_Static_assert(offsetof(PadInput, rep) == 0x4, "PadInput.rep is not at 0x4");
+_Static_assert(offsetof(PadInput, prev) == 0x6, "PadInput.prev is not at 0x6");
+_Static_assert(offsetof(PadInput, err) == 0x8, "PadInput.err is not at 0x8");
+_Static_assert(offsetof(PadInput, rumbleState) == 0x9, "PadInput.rumbleState is not at 0x9");
+_Static_assert(offsetof(PadInput, rumbleTimer) == 0xA, "PadInput.rumbleTimer is not at 0xA");
+_Static_assert(offsetof(PadInput, rumbleStop) == 0xB, "PadInput.rumbleStop is not at 0xB");
+_Static_assert(offsetof(PadInput, repeatDelay) == 0xC, "PadInput.repeatDelay is not at 0xC");
+_Static_assert(offsetof(PadInput, repeatTimer) == 0xD, "PadInput.repeatTimer is not at 0xD");
+_Static_assert(offsetof(PadInput, _0E) == 0xE, "PadInput._0E is not at 0xE");
+_Static_assert(offsetof(PadInput, stickX) == 0x10, "PadInput.stickX is not at 0x10");
+_Static_assert(offsetof(PadInput, stickY) == 0x11, "PadInput.stickY is not at 0x11");
+_Static_assert(offsetof(PadInput, substickX) == 0x12, "PadInput.substickX is not at 0x12");
+_Static_assert(offsetof(PadInput, substickY) == 0x13, "PadInput.substickY is not at 0x13");
+_Static_assert(offsetof(PadInput, triggerL) == 0x14, "PadInput.triggerL is not at 0x14");
+_Static_assert(offsetof(PadInput, triggerR) == 0x15, "PadInput.triggerR is not at 0x15");
+_Static_assert(offsetof(PadInput, analogA) == 0x16, "PadInput.analogA is not at 0x16");
+_Static_assert(offsetof(PadInput, analogB) == 0x17, "PadInput.analogB is not at 0x17");
+_Static_assert(offsetof(PadInput, stickButtons) == 0x18, "PadInput.stickButtons is not at 0x18");
+_Static_assert(offsetof(PadInput, _1C) == 0x1C, "PadInput._1C is not at 0x1C");
+_Static_assert(sizeof(PadInput) == 0x20, "sizeof(PadInput) is not 0x20");
+#define g_PadInput ARRAY_1D_ADDRESS(PadInput, 4, 0x803C77B8)
+
+/* Whole-buffer view of g_PadInput that some units cast a port's address to;
+ * only the fields read directly are declared. */
 typedef struct {
-    /* 0x00 */ u16 _00; // controller 1 held
-    /* 0x02 */ u16 _02; // controller 1 newly pressed
-    artificial_padding(2, 0x22, u16);
-    /* 0x22 */ u16 _22; // controller 2 newly pressed
-    artificial_padding(0x22, 0x42, u16);
-    /* 0x42 */ u16 _42; // controller 3 newly pressed
-    artificial_padding(0x42, 0x62, u16);
-    /* 0x62 */ u16 _62; // controller 4 newly pressed
-    artificial_padding(0x62, 0x70, u16);
-    /* 0x70 */ s8 _70; // controller 4 stickX
-    /* 0x71 */ s8 _71; // controller 4 stickY
-    /* 0x72 */ s8 _72; // controller 4 substickX
-    /* 0x73 */ s8 _73; // controller 4 substickY
-    /* 0x74 */ u8 _74; // controller 4 triggerL
-    /* 0x75 */ u8 _75; // controller 4 triggerR
+    /* 0x00 */ E(u16, INPUT_BUTTON) hold;
+    /* 0x02 */ E(u16, INPUT_BUTTON) trg;
+    /* 0x04 */ E(u16, INPUT_BUTTON) rep;
+    /* 0x06 */ E(u16, INPUT_BUTTON) prev;
+    /* 0x08 */ u8 _08[0x20 - 0x08];
+} PadInputPort; // size: 0x20
+_Static_assert(offsetof(PadInputPort, hold) == 0x0, "PadInputPort.hold is not at 0x0");
+_Static_assert(offsetof(PadInputPort, trg) == 0x2, "PadInputPort.trg is not at 0x2");
+_Static_assert(offsetof(PadInputPort, rep) == 0x4, "PadInputPort.rep is not at 0x4");
+_Static_assert(offsetof(PadInputPort, prev) == 0x6, "PadInputPort.prev is not at 0x6");
+_Static_assert(offsetof(PadInputPort, _08) == 0x8, "PadInputPort._08 is not at 0x8");
+_Static_assert(sizeof(PadInputPort) == 0x20, "sizeof(PadInputPort) is not 0x20");
+
+typedef union {
+    struct {
+        /* 0x00 */ u16 _00; // controller 1 held
+        /* 0x02 */ u16 _02; // controller 1 newly pressed
+        artificial_padding(2, 0x22, u16);
+        /* 0x22 */ u16 _22; // controller 2 newly pressed
+        artificial_padding(0x22, 0x42, u16);
+        /* 0x42 */ u16 _42; // controller 3 newly pressed
+        artificial_padding(0x42, 0x62, u16);
+        /* 0x62 */ u16 _62; // controller 4 newly pressed
+        artificial_padding(0x62, 0x70, u16);
+        /* 0x70 */ s8 _70; // controller 4 stickX
+        /* 0x71 */ s8 _71; // controller 4 stickY
+        /* 0x72 */ s8 _72; // controller 4 substickX
+        /* 0x73 */ s8 _73; // controller 4 substickY
+        /* 0x74 */ u8 _74; // controller 4 triggerL
+        /* 0x75 */ u8 _75; // controller 4 triggerR
+    };
+    PadInputPort pads[4];
 } PadInputBuffer;
-_Static_assert(offsetof(PadInputBuffer, _00) == 0x0, "PadInputBuffer._00 is not at 0x0");
-_Static_assert(offsetof(PadInputBuffer, _02) == 0x2, "PadInputBuffer._02 is not at 0x2");
-_Static_assert(offsetof(PadInputBuffer, _22) == 0x22, "PadInputBuffer._22 is not at 0x22");
-_Static_assert(offsetof(PadInputBuffer, _42) == 0x42, "PadInputBuffer._42 is not at 0x42");
-_Static_assert(offsetof(PadInputBuffer, _62) == 0x62, "PadInputBuffer._62 is not at 0x62");
-_Static_assert(offsetof(PadInputBuffer, _70) == 0x70, "PadInputBuffer._70 is not at 0x70");
-_Static_assert(offsetof(PadInputBuffer, _71) == 0x71, "PadInputBuffer._71 is not at 0x71");
-_Static_assert(offsetof(PadInputBuffer, _72) == 0x72, "PadInputBuffer._72 is not at 0x72");
-_Static_assert(offsetof(PadInputBuffer, _73) == 0x73, "PadInputBuffer._73 is not at 0x73");
-_Static_assert(offsetof(PadInputBuffer, _74) == 0x74, "PadInputBuffer._74 is not at 0x74");
-_Static_assert(offsetof(PadInputBuffer, _75) == 0x75, "PadInputBuffer._75 is not at 0x75");
-#define g_PadInput VAR_ADDRESS(PadInputBuffer, 0x803C77B8)
 
 /* ---- Static_Stats_Tables (0x8034E9A0, 0x5240 bytes) ------------------------
  * Layouts from the Ghidra type export (Static_MSSB_Data); only the members
@@ -453,13 +506,13 @@ _Static_assert(sizeof(Static_MSSB_Data) == 0x48C0, "sizeof(Static_MSSB_Data) is 
 #define PitcherStats_P1_P2 ARRAY_2D_ADDRESS(StatisticsPitcher, 2, 9, 0x803535C8)
 #define BatterStats_P1_P2 ARRAY_2D_ADDRESS(StatisticsBatter, 2, 9, 0x803537E4)
 
-typedef struct {
-    /* 0x00 */ u16 total;
-    /* 0x02 */ u16 byInning[18];
+typedef union {
+    struct {
+        /* 0x00 */ u16 total;
+        /* 0x02 */ u16 byInning[18];
+    };
+    u16 all[19];
 } StatsScreenScore; // size: 0x26
-_Static_assert(offsetof(StatsScreenScore, total) == 0x0, "StatsScreenScore.total is not at 0x0");
-_Static_assert(offsetof(StatsScreenScore, byInning) == 0x2, "StatsScreenScore.byInning is not at 0x2");
-_Static_assert(sizeof(StatsScreenScore) == 0x26, "sizeof(StatsScreenScore) is not 0x26");
 
 // Copies of g_Scores kept for the stats screens (0x80353A90).
 typedef struct {
@@ -767,9 +820,10 @@ typedef struct {
     /* 0xCF63 */ E(u8, BOOL) zMenuPageLoaded[2];
     /* 0xCF65 */ E(u8, BOOL) zMenuActive[2];        // window open or still animating closed
     /* 0xCF67 */ E(u8, Z_MENU_PAGE) zMenuPage[2];
-    /* 0xCF69 */ u8 _CF69[0xCF6B - 0xCF69];
-    /* 0xCF6B */ u8 unkCF6B;                        // set when unkCF70 is dismissed with A/B
-    /* 0xCF6C */ u8 _CF6C[0xCF70 - 0xCF6C];
+    /* 0xCF69 */ u8 unkCF69;                        // fn_8006CEBC sets this and unkCF6A once
+    /* 0xCF6A */ u8 unkCF6A;
+    /* 0xCF6B */ u8 unkCF6B;                        // set when unkCF70 is dismissed with A/B; fn_8006CEBC then unloads its scene
+    /* 0xCF6C */ u8 unkCF6C[4];                     // fn_8006CF6C's text_initializeNewChannel handles
     /* 0xCF70 */ u8 unkCF70;                        // challenge: set on resuming saved teams; blocks input until A/B
     /* 0xCF71 */ E(u8, BOOL) starMenuOpen;          // Y in challenge mode
     /* 0xCF72 */ E(u8, BOOL) starMenuActive;        // cleared once the close step finishes
@@ -834,9 +888,10 @@ _Static_assert(offsetof(TeamManagementState_s, zMenuOpen) == 0xCF61, "TeamManage
 _Static_assert(offsetof(TeamManagementState_s, zMenuPageLoaded) == 0xCF63, "TeamManagementState_s.zMenuPageLoaded is not at 0xCF63");
 _Static_assert(offsetof(TeamManagementState_s, zMenuActive) == 0xCF65, "TeamManagementState_s.zMenuActive is not at 0xCF65");
 _Static_assert(offsetof(TeamManagementState_s, zMenuPage) == 0xCF67, "TeamManagementState_s.zMenuPage is not at 0xCF67");
-_Static_assert(offsetof(TeamManagementState_s, _CF69) == 0xCF69, "TeamManagementState_s._CF69 is not at 0xCF69");
+_Static_assert(offsetof(TeamManagementState_s, unkCF69) == 0xCF69, "TeamManagementState_s.unkCF69 is not at 0xCF69");
+_Static_assert(offsetof(TeamManagementState_s, unkCF6A) == 0xCF6A, "TeamManagementState_s.unkCF6A is not at 0xCF6A");
 _Static_assert(offsetof(TeamManagementState_s, unkCF6B) == 0xCF6B, "TeamManagementState_s.unkCF6B is not at 0xCF6B");
-_Static_assert(offsetof(TeamManagementState_s, _CF6C) == 0xCF6C, "TeamManagementState_s._CF6C is not at 0xCF6C");
+_Static_assert(offsetof(TeamManagementState_s, unkCF6C) == 0xCF6C, "TeamManagementState_s.unkCF6C is not at 0xCF6C");
 _Static_assert(offsetof(TeamManagementState_s, unkCF70) == 0xCF70, "TeamManagementState_s.unkCF70 is not at 0xCF70");
 _Static_assert(offsetof(TeamManagementState_s, starMenuOpen) == 0xCF71, "TeamManagementState_s.starMenuOpen is not at 0xCF71");
 _Static_assert(offsetof(TeamManagementState_s, starMenuActive) == 0xCF72, "TeamManagementState_s.starMenuActive is not at 0xCF72");

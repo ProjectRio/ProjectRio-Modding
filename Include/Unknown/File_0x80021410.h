@@ -13,7 +13,8 @@
 #include "Include/musyx/musyx.h"
 
 typedef struct {
-    /* 0x000 */ void* files[0xC4 / 4];
+    /* 0x000 */ u8 _000[4];
+    /* 0x004 */ void* files[48]; // one per audioFileTable entry
     /* 0x0C4 */ SND_AUX_REVERBHI reverb;
     /* 0x2A4 */ SND_AUX_CHORUS chorus;
     /* 0x340 */ u8 _340[0x390 - 0x340];
@@ -26,7 +27,8 @@ typedef struct {
     /* 0x398 */ E(u8, BOOL) enableMusic; // 0 stops menu music and crowd sequences
     /* 0x399 */ u8 _399[0x39C - 0x399];
 } AudioFileDescriptors; // size: 0x39C
-_Static_assert(offsetof(AudioFileDescriptors, files) == 0x0, "AudioFileDescriptors.files is not at 0x0");
+_Static_assert(offsetof(AudioFileDescriptors, _000) == 0x0, "AudioFileDescriptors._000 is not at 0x0");
+_Static_assert(offsetof(AudioFileDescriptors, files) == 0x4, "AudioFileDescriptors.files is not at 0x4");
 _Static_assert(offsetof(AudioFileDescriptors, reverb) == 0xC4, "AudioFileDescriptors.reverb is not at 0xC4");
 _Static_assert(offsetof(AudioFileDescriptors, chorus) == 0x2A4, "AudioFileDescriptors.chorus is not at 0x2A4");
 _Static_assert(offsetof(AudioFileDescriptors, _340) == 0x340, "AudioFileDescriptors._340 is not at 0x340");

@@ -27,8 +27,8 @@ typedef struct Vec2f {
 _Static_assert(offsetof(Vec2f, x) == 0x0, "Vec2f.x is not at 0x0");
 _Static_assert(offsetof(Vec2f, y) == 0x4, "Vec2f.y is not at 0x4");
 
-static inline void interpolatePointsUnknown(s32 index, InterpPoint* points, BOOL hasPrev, BOOL hasNext) { ((void(*)(s32, InterpPoint*, BOOL, BOOL))0x80009E94)(index, points, hasPrev, hasNext); }
-static inline void BezierInterpolate(Vec2f* out, const Vec2f* p0, const Vec2f* p1, const Vec2f* p2, const Vec2f* p3, f32 t) { ((void(*)(Vec2f*, const Vec2f*, const Vec2f*, const Vec2f*, const Vec2f*, f32))0x8000A00C)(out, p0, p1, p2, p3, t); }
+static inline void interpolatePointsUnknown(s32 index, InterpPoint* points, u32 hasPrev, u32 hasNext) { ((void(*)(s32, InterpPoint*, u32, u32))0x80009E94)(index, points, hasPrev, hasNext); }
+static inline void BezierInterpolate(Vec2f* out, Vec2f* p0, Vec2f* p1, Vec2f* p2, Vec2f* p3, f32 t) { ((void(*)(Vec2f*, Vec2f*, Vec2f*, Vec2f*, Vec2f*, f32))0x8000A00C)(out, p0, p1, p2, p3, t); }
 static inline u32 fn_8000A094(u32 value) { return ((u32(*)(u32))0x8000A094)(value); }
 
 #endif // !__UNKNOWN_FILE_0X80009E94_H_

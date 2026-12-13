@@ -11,6 +11,6 @@
 
 #include "Include/mssbTypes.h"
 
-static inline s32 charGrid_moveCursor(s32 port, s32 unused, s32 flags2, s32 flags3, s32 mode) { return ((s32(*)(s32, s32, s32, s32, s32))0x80050760)(port, unused, flags2, flags3, mode); }
+static inline s32 charGrid_moveCursor(s32 port, u16 held, u16 pressed, u16 repeat, s32 mode) { return ((s32(*)(s32, u16, u16, u16, s32))0x80050760)(port, held, pressed, repeat, mode); }
 
 #endif // !__UNKNOWN_FILE_0X80050760_H_

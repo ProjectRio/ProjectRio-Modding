@@ -28,7 +28,7 @@ typedef struct {
     /*0x17*/ u8 _17;
     /*0x18*/ u8 textureFile;
     /*0x19*/ u8 textureStage;     // 0 idle, 1 loading, 2 ready
-    /*0x1A*/ u8 _1A;
+    /*0x1A*/ u8 textureAlpha;     // alpha of the loaded texture, faded in by fn_8001FE00
     /*0x1B*/ u8 textureFileLast;  // 0xFF = none
 } SceneChangeState; // the object at lbl_8037169C
 _Static_assert(offsetof(SceneChangeState, texture) == 0x0, "SceneChangeState.texture is not at 0x0");
@@ -47,7 +47,7 @@ _Static_assert(offsetof(SceneChangeState, overlayActive) == 0x16, "SceneChangeSt
 _Static_assert(offsetof(SceneChangeState, _17) == 0x17, "SceneChangeState._17 is not at 0x17");
 _Static_assert(offsetof(SceneChangeState, textureFile) == 0x18, "SceneChangeState.textureFile is not at 0x18");
 _Static_assert(offsetof(SceneChangeState, textureStage) == 0x19, "SceneChangeState.textureStage is not at 0x19");
-_Static_assert(offsetof(SceneChangeState, _1A) == 0x1A, "SceneChangeState._1A is not at 0x1A");
+_Static_assert(offsetof(SceneChangeState, textureAlpha) == 0x1A, "SceneChangeState.textureAlpha is not at 0x1A");
 _Static_assert(offsetof(SceneChangeState, textureFileLast) == 0x1B, "SceneChangeState.textureFileLast is not at 0x1B");
 
 static inline void changeScene(u8 scene, u16 arg1) { ((void(*)(u8, u16))0x800204CC)(scene, arg1); }

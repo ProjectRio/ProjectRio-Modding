@@ -55,6 +55,25 @@ _Static_assert(offsetof(TextureBody, unk1C) == 0x1C, "TextureBody.unk1C is not a
 _Static_assert(offsetof(TextureBody, unk1E) == 0x1E, "TextureBody.unk1E is not at 0x1E");
 _Static_assert(sizeof(TextureBody) == 0x20, "sizeof(TextureBody) is not 0x20");
 
+/* Ring buffer of points. Pushes write at head; reads walk from head (newest)
+ * back towards tail (oldest). */
+typedef struct VecRing {
+    /* 0x00 */ Vec* buffer;
+    /* 0x04 */ s32 capacity;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ s32 head;
+    /* 0x10 */ s32 tail;
+    /* 0x14 */ s32 cursor;
+    /* 0x18 */ s32 advance; // 0 until the first push, so it lands on index 0
+} VecRing;
+_Static_assert(offsetof(VecRing, buffer) == 0x0, "VecRing.buffer is not at 0x0");
+_Static_assert(offsetof(VecRing, capacity) == 0x4, "VecRing.capacity is not at 0x4");
+_Static_assert(offsetof(VecRing, count) == 0x8, "VecRing.count is not at 0x8");
+_Static_assert(offsetof(VecRing, head) == 0xC, "VecRing.head is not at 0xC");
+_Static_assert(offsetof(VecRing, tail) == 0x10, "VecRing.tail is not at 0x10");
+_Static_assert(offsetof(VecRing, cursor) == 0x14, "VecRing.cursor is not at 0x14");
+_Static_assert(offsetof(VecRing, advance) == 0x18, "VecRing.advance is not at 0x18");
+
 typedef struct {
     /*0x000*/ u8 _000[0x252];
     /*0x252*/ s8 _252;
@@ -72,6 +91,12 @@ _Static_assert(offsetof(fn_80024C6C_s, _25A) == 0x25A, "fn_80024C6C_s._25A is no
 _Static_assert(offsetof(fn_80024C6C_s, _274) == 0x274, "fn_80024C6C_s._274 is not at 0x274");
 
 #define nullTex VAR_ADDRESS(TextureBody, 0x800F7700)
+
+static inline BOOL fn_80023D4C(VecRing* ring, Vec* out) { return ((BOOL(*)(VecRing*, Vec*))0x80023D4C)(ring, out); }
+static inline BOOL fn_80023D98(VecRing* ring, Vec* out) { return ((BOOL(*)(VecRing*, Vec*))0x80023D98)(ring, out); }
+static inline BOOL fn_80023DFC(VecRing* ring, Vec* out) { return ((BOOL(*)(VecRing*, Vec*))0x80023DFC)(ring, out); }
+static inline void fn_80023E48(VecRing* ring, Vec* point) { ((void(*)(VecRing*, Vec*))0x80023E48)(ring, point); }
+static inline void fn_80023EEC(VecRing* ring, Vec* buffer, s32 capacity) { ((void(*)(VecRing*, Vec*, s32))0x80023EEC)(ring, buffer, capacity); }
 
 static inline void gOz_GXSetTexture(GXTevMode mode, int texCoordFrac, BOOL useNormals) { ((void(*)(GXTevMode, int, BOOL))0x80024184)(mode, texCoordFrac, useNormals); }
 static inline void fn_80024390(Mtx44 mtx, f32* projection, GXProjectionType type) { ((void(*)(Mtx44, f32*, GXProjectionType))0x80024390)(mtx, projection, type); }

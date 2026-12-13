@@ -164,83 +164,6 @@ _Static_assert(offsetof(RelocFile, seqs) == 0x8, "RelocFile.seqs is not at 0x8")
 _Static_assert(offsetof(RelocFile, entries) == 0xC, "RelocFile.entries is not at 0xC");
 _Static_assert(offsetof(RelocFile, _10) == 0x10, "RelocFile._10 is not at 0x10");
 
-typedef struct ActRelatedHeader {
-    /*0x00*/ u32 count0;
-    /*0x04*/ u32 ptr04;
-    /*0x08*/ u32 ptr08;
-    /*0x0C*/ u32 count2;
-} ActRelatedHeader;
-_Static_assert(offsetof(ActRelatedHeader, count0) == 0x0, "ActRelatedHeader.count0 is not at 0x0");
-_Static_assert(offsetof(ActRelatedHeader, ptr04) == 0x4, "ActRelatedHeader.ptr04 is not at 0x4");
-_Static_assert(offsetof(ActRelatedHeader, ptr08) == 0x8, "ActRelatedHeader.ptr08 is not at 0x8");
-_Static_assert(offsetof(ActRelatedHeader, count2) == 0xC, "ActRelatedHeader.count2 is not at 0xC");
-
-typedef struct ActRelatedDesc {
-    /*0x00*/ u16 h00;
-    /*0x02*/ u16 h02;
-    /*0x04*/ u32 ptr04;
-} ActRelatedDesc;
-_Static_assert(offsetof(ActRelatedDesc, h00) == 0x0, "ActRelatedDesc.h00 is not at 0x0");
-_Static_assert(offsetof(ActRelatedDesc, h02) == 0x2, "ActRelatedDesc.h02 is not at 0x2");
-_Static_assert(offsetof(ActRelatedDesc, ptr04) == 0x4, "ActRelatedDesc.ptr04 is not at 0x4");
-
-typedef union ActRelatedWord18 {
-    u32 w;
-    struct {
-        u16 hi;
-        u16 lo;
-    } h;
-} ActRelatedWord18;
-
-typedef struct ActRelatedCtl {
-    /*0x00*/ f32 f00;
-    /*0x04*/ f32 f04;
-    /*0x08*/ s16 s08;
-    /*0x0A*/ u16 s0A;
-    /*0x0C*/ u16 s0C;
-    /*0x0E*/ s16 s0E;
-    /*0x10*/ u8 b10;
-    /*0x11*/ u8 flagHi : 1;
-    /*0x11*/ u8 flagMid : 2;
-    /*0x11*/ u8 flagLow : 2;
-    /*0x11*/ u8 flagTail : 3;
-    /*0x12*/ u8 _12[2];
-    /*0x14*/ u32 w14;
-    /*0x18*/ ActRelatedWord18 w18;
-    /*0x1C*/ u32 w1C;
-} ActRelatedCtl; // size 0x20
-_Static_assert(offsetof(ActRelatedCtl, f00) == 0x0, "ActRelatedCtl.f00 is not at 0x0");
-_Static_assert(offsetof(ActRelatedCtl, f04) == 0x4, "ActRelatedCtl.f04 is not at 0x4");
-_Static_assert(offsetof(ActRelatedCtl, s08) == 0x8, "ActRelatedCtl.s08 is not at 0x8");
-_Static_assert(offsetof(ActRelatedCtl, s0A) == 0xA, "ActRelatedCtl.s0A is not at 0xA");
-_Static_assert(offsetof(ActRelatedCtl, s0C) == 0xC, "ActRelatedCtl.s0C is not at 0xC");
-_Static_assert(offsetof(ActRelatedCtl, s0E) == 0xE, "ActRelatedCtl.s0E is not at 0xE");
-_Static_assert(offsetof(ActRelatedCtl, b10) == 0x10, "ActRelatedCtl.b10 is not at 0x10");
-_Static_assert(offsetof(ActRelatedCtl, _12) == 0x12, "ActRelatedCtl._12 is not at 0x12");
-_Static_assert(offsetof(ActRelatedCtl, w14) == 0x14, "ActRelatedCtl.w14 is not at 0x14");
-_Static_assert(offsetof(ActRelatedCtl, w18) == 0x18, "ActRelatedCtl.w18 is not at 0x18");
-_Static_assert(offsetof(ActRelatedCtl, w1C) == 0x1C, "ActRelatedCtl.w1C is not at 0x1C");
-_Static_assert(sizeof(ActRelatedCtl) == 0x20, "sizeof(ActRelatedCtl) is not 0x20");
-
-typedef struct ActRelatedEffect {
-    /*0x00*/ ActRelatedHeader* header;
-    /*0x04*/ u32* arr1;
-    /*0x08*/ u32* arr2;
-    /*0x0C*/ ActRelatedCtl ctl;
-    /*0x2C*/ void* file;
-    /*0x30*/ u8* seqTables[10];
-    /*0x58*/ s8 cur;
-    /*0x59*/ u8 flag59;
-} ActRelatedEffect;
-_Static_assert(offsetof(ActRelatedEffect, header) == 0x0, "ActRelatedEffect.header is not at 0x0");
-_Static_assert(offsetof(ActRelatedEffect, arr1) == 0x4, "ActRelatedEffect.arr1 is not at 0x4");
-_Static_assert(offsetof(ActRelatedEffect, arr2) == 0x8, "ActRelatedEffect.arr2 is not at 0x8");
-_Static_assert(offsetof(ActRelatedEffect, ctl) == 0xC, "ActRelatedEffect.ctl is not at 0xC");
-_Static_assert(offsetof(ActRelatedEffect, file) == 0x2C, "ActRelatedEffect.file is not at 0x2C");
-_Static_assert(offsetof(ActRelatedEffect, seqTables) == 0x30, "ActRelatedEffect.seqTables is not at 0x30");
-_Static_assert(offsetof(ActRelatedEffect, cur) == 0x58, "ActRelatedEffect.cur is not at 0x58");
-_Static_assert(offsetof(ActRelatedEffect, flag59) == 0x59, "ActRelatedEffect.flag59 is not at 0x59");
-
 /* One keyframe of an ActRelatedDesc track: 12-bit time, flags, blend weight
  * (0..255) and the key data slot to use. */
 typedef struct ActRelatedKey {
@@ -254,6 +177,82 @@ typedef struct ActRelatedKey {
 } ActRelatedKey;
 _Static_assert(offsetof(ActRelatedKey, weight) == 0x2, "ActRelatedKey.weight is not at 0x2");
 _Static_assert(offsetof(ActRelatedKey, slot) == 0x3, "ActRelatedKey.slot is not at 0x3");
+
+typedef struct EffectTrack {
+    /*0x00*/ u16 duration;
+    /*0x02*/ u16 keyCount;
+    /*0x04*/ ActRelatedKey keys[1];
+} EffectTrack;
+_Static_assert(offsetof(EffectTrack, duration) == 0x0, "EffectTrack.duration is not at 0x0");
+_Static_assert(offsetof(EffectTrack, keyCount) == 0x2, "EffectTrack.keyCount is not at 0x2");
+_Static_assert(offsetof(EffectTrack, keys) == 0x4, "EffectTrack.keys is not at 0x4");
+
+typedef struct ActRelatedHeader {
+    /*0x00*/ u32 trackCount;
+    /*0x04*/ EffectTrack** tracks;
+    /*0x08*/ s8** categories;
+    /*0x0C*/ u32 categoryCount;
+} ActRelatedHeader;
+_Static_assert(offsetof(ActRelatedHeader, trackCount) == 0x0, "ActRelatedHeader.trackCount is not at 0x0");
+_Static_assert(offsetof(ActRelatedHeader, tracks) == 0x4, "ActRelatedHeader.tracks is not at 0x4");
+_Static_assert(offsetof(ActRelatedHeader, categories) == 0x8, "ActRelatedHeader.categories is not at 0x8");
+_Static_assert(offsetof(ActRelatedHeader, categoryCount) == 0xC, "ActRelatedHeader.categoryCount is not at 0xC");
+
+typedef struct ActRelatedDesc {
+    /*0x00*/ u16 duration;
+    /*0x02*/ u16 keyCount;
+    /*0x04*/ ActRelatedKey* keys;
+} ActRelatedDesc;
+_Static_assert(offsetof(ActRelatedDesc, duration) == 0x0, "ActRelatedDesc.duration is not at 0x0");
+_Static_assert(offsetof(ActRelatedDesc, keyCount) == 0x2, "ActRelatedDesc.keyCount is not at 0x2");
+_Static_assert(offsetof(ActRelatedDesc, keys) == 0x4, "ActRelatedDesc.keys is not at 0x4");
+
+typedef struct ActRelatedCtl {
+    /*0x00*/ f32 f00;
+    /*0x04*/ f32 f04;
+    /*0x08*/ s16 s08;
+    /*0x0A*/ u16 s0A;
+    /*0x0C*/ u16 s0C;
+    /*0x0E*/ s16 s0E;
+    /*0x10*/ u8 b10;
+    /*0x11*/ u8 active : 1;
+    /*0x11*/ u8 flagMid : 2;
+    /*0x11*/ u8 flagLow : 2;
+    /*0x11*/ u8 flagTail : 3;
+    /*0x12*/ u8 _12[2];
+    /*0x14*/ u32 w14;
+    /*0x18*/ ActRelatedDesc track;
+} ActRelatedCtl; // size 0x20
+_Static_assert(offsetof(ActRelatedCtl, f00) == 0x0, "ActRelatedCtl.f00 is not at 0x0");
+_Static_assert(offsetof(ActRelatedCtl, f04) == 0x4, "ActRelatedCtl.f04 is not at 0x4");
+_Static_assert(offsetof(ActRelatedCtl, s08) == 0x8, "ActRelatedCtl.s08 is not at 0x8");
+_Static_assert(offsetof(ActRelatedCtl, s0A) == 0xA, "ActRelatedCtl.s0A is not at 0xA");
+_Static_assert(offsetof(ActRelatedCtl, s0C) == 0xC, "ActRelatedCtl.s0C is not at 0xC");
+_Static_assert(offsetof(ActRelatedCtl, s0E) == 0xE, "ActRelatedCtl.s0E is not at 0xE");
+_Static_assert(offsetof(ActRelatedCtl, b10) == 0x10, "ActRelatedCtl.b10 is not at 0x10");
+_Static_assert(offsetof(ActRelatedCtl, _12) == 0x12, "ActRelatedCtl._12 is not at 0x12");
+_Static_assert(offsetof(ActRelatedCtl, w14) == 0x14, "ActRelatedCtl.w14 is not at 0x14");
+_Static_assert(offsetof(ActRelatedCtl, track) == 0x18, "ActRelatedCtl.track is not at 0x18");
+_Static_assert(sizeof(ActRelatedCtl) == 0x20, "sizeof(ActRelatedCtl) is not 0x20");
+
+typedef struct ActRelatedEffect {
+    /*0x00*/ ActRelatedHeader* header;
+    /*0x04*/ EffectTrack** tracks;
+    /*0x08*/ s8** categories;
+    /*0x0C*/ ActRelatedCtl ctl;
+    /*0x2C*/ void* file;
+    /*0x30*/ s8* seqTables[10];
+    /*0x58*/ s8 cur;
+    /*0x59*/ u8 enabled;
+} ActRelatedEffect;
+_Static_assert(offsetof(ActRelatedEffect, header) == 0x0, "ActRelatedEffect.header is not at 0x0");
+_Static_assert(offsetof(ActRelatedEffect, tracks) == 0x4, "ActRelatedEffect.tracks is not at 0x4");
+_Static_assert(offsetof(ActRelatedEffect, categories) == 0x8, "ActRelatedEffect.categories is not at 0x8");
+_Static_assert(offsetof(ActRelatedEffect, ctl) == 0xC, "ActRelatedEffect.ctl is not at 0xC");
+_Static_assert(offsetof(ActRelatedEffect, file) == 0x2C, "ActRelatedEffect.file is not at 0x2C");
+_Static_assert(offsetof(ActRelatedEffect, seqTables) == 0x30, "ActRelatedEffect.seqTables is not at 0x30");
+_Static_assert(offsetof(ActRelatedEffect, cur) == 0x58, "ActRelatedEffect.cur is not at 0x58");
+_Static_assert(offsetof(ActRelatedEffect, enabled) == 0x59, "ActRelatedEffect.enabled is not at 0x59");
 
 /* A run of elements [start, start + count) in a morph target buffer; a list
  * ends at count == 0. */

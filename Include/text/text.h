@@ -12,25 +12,85 @@
 #include "Include/mssbTypes.h"
 #include "Include/Dolphin/mtx.h"
 
-// A renderable object owned by the graphics system; the text engine
-// stores per-channel state in it and reads its glyph string at +0xC.
-// This is the text-record view of the 0xC0-byte UIRecord pool entry
-// (Unknown/File_0x80034e20.h): +0x00 is the parent record pointer, +0x54
-// the record flags (bit 2 = text record), +0x67 the draw layer.
+#define TEXT_BLOCK_COUNT 30
+
+// ScreenText.state
+#define TEXT_STATE_FREE 0
+#define TEXT_STATE_HIDDEN 1
+#define TEXT_STATE_SHOWN 2
+
+// ScreenText.style: the font to draw with
+#define TEXT_STYLE_LARGE 0
+#define TEXT_STYLE_SMALL 1
+#define TEXT_STYLE_SMALL_2 2 // same size as TEXT_STYLE_SMALL, other texture page
+#define TEXT_STYLE_LARGE_2 3 // set only by TEXT_CODE_LARGE_FONT_2
+
+// ScreenText.justify
+#define TEXT_JUSTIFY_LEFT 0
+#define TEXT_JUSTIFY_CENTER 1
+#define TEXT_JUSTIFY_RIGHT 2
+
+// ScreenText.verticalAlign
+#define TEXT_ALIGN_TOP 0
+#define TEXT_ALIGN_MIDDLE 1
+#define TEXT_ALIGN_LAST_LINE 2 // the first line is drawn where the last one would be
+
+// ScreenText.maxLettersToDraw
+#define TEXT_LETTERS_UNLIMITED (-1)
+#define TEXT_LETTERS_DONE 10000 // the whole string has been typed out
+
+// Glyph string codes. With TEXT_CONTROL_FLAG set, the low 14 bits are a TextControlCode. Otherwise the
+// code is a glyph: an index into glyphRemapTable, or the font cell itself with TEXT_GLYPH_DIRECT_FLAG.
+#define TEXT_CONTROL_FLAG 0x4000
+#define TEXT_CONTROL_MASK 0x3FFF
+#define TEXT_GLYPH_DIRECT_FLAG 0x8000
+#define TEXT_GLYPH_MASK 0x7FFF
+
+typedef enum _TextControlCode {
+    TEXT_CODE_END = 0,
+    TEXT_CODE_NEWLINE = 1,
+    TEXT_CODE_HALF_SPACE = 2,
+    TEXT_CODE_SPACE = 3,
+    TEXT_CODE_COLOR = 5,            // 10 colours; the first is the block's own
+    TEXT_CODE_NUMBER = 0xF,         // ScreenText.insertedValues[0..3]
+    TEXT_CODE_SUBSTRING = 0x19,     // ScreenText.substringIndices[0..3], from bank 0 string 0x3E
+    TEXT_CODE_SUBSTRING_2 = 0x23,   // handled as TEXT_CODE_SUBSTRING + 10, so it reads past the array
+    TEXT_CODE_ICON = 0x2D,          // 9 textures
+    TEXT_CODE_LARGE_FONT_2 = 0x37,
+    TEXT_CODE_RESET_FONT = 0x38,
+    TEXT_CODE_ALT_FONT_ON = 0x39,
+    TEXT_CODE_ALT_FONT_OFF = 0x3A,
+    TEXT_CODE_LETTER_DELAY = 0x42,  // 9 speeds, in steps of 10
+    TEXT_CODE_SOUND = 0x4B,         // 40 sounds, played in Challenge mode
+    TEXT_CODE_SOUND_LAST = 0x72
+} TextControlCode;
+
+// A menu record (UIRecord, Unknown/File_0x80034e20.h) that shows a channel's text: the text engine
+// reads its layout element, colour and matrix.
 typedef struct TextGraphicsObject {
-    /* 0x00 */ u32 unk0;        // UIRecord.parent; nonzero when the object carries text
-    /* 0x04 */ u8 unk4[0x8];
-    /* 0x0C */ u16 text[0x24];  // glyph string handed to the ScreenText block
-    /* 0x54 */ u32 flags;
-    /* 0x58 */ u8 unk58[0xF];
-    /* 0x67 */ u8 unk67;        // UIRecord.layer
+    /* 0x00 */ struct TextGraphicsObject* parent; // NULL = top level
+    /* 0x04 */ u8 _04[0x8];
+    /* 0x0C */ Mtx mtx;
+    /* 0x3C */ u8 _3C[0x18];
+    /* 0x54 */ u32 flags; // UI_FLAG_x
+    /* 0x58 */ u32 rgba;
+    /* 0x5C */ u32 frame; // 16.16 fixed
+    /* 0x60 */ u32 rate;
+    /* 0x64 */ u16 elementIndex;
+    /* 0x66 */ u8 textureSlot;
+    /* 0x67 */ u8 layer;
 } TextGraphicsObject;
-_Static_assert(offsetof(TextGraphicsObject, unk0) == 0x0, "TextGraphicsObject.unk0 is not at 0x0");
-_Static_assert(offsetof(TextGraphicsObject, unk4) == 0x4, "TextGraphicsObject.unk4 is not at 0x4");
-_Static_assert(offsetof(TextGraphicsObject, text) == 0xC, "TextGraphicsObject.text is not at 0xC");
+_Static_assert(offsetof(TextGraphicsObject, parent) == 0x0, "TextGraphicsObject.parent is not at 0x0");
+_Static_assert(offsetof(TextGraphicsObject, _04) == 0x4, "TextGraphicsObject._04 is not at 0x4");
+_Static_assert(offsetof(TextGraphicsObject, mtx) == 0xC, "TextGraphicsObject.mtx is not at 0xC");
+_Static_assert(offsetof(TextGraphicsObject, _3C) == 0x3C, "TextGraphicsObject._3C is not at 0x3C");
 _Static_assert(offsetof(TextGraphicsObject, flags) == 0x54, "TextGraphicsObject.flags is not at 0x54");
-_Static_assert(offsetof(TextGraphicsObject, unk58) == 0x58, "TextGraphicsObject.unk58 is not at 0x58");
-_Static_assert(offsetof(TextGraphicsObject, unk67) == 0x67, "TextGraphicsObject.unk67 is not at 0x67");
+_Static_assert(offsetof(TextGraphicsObject, rgba) == 0x58, "TextGraphicsObject.rgba is not at 0x58");
+_Static_assert(offsetof(TextGraphicsObject, frame) == 0x5C, "TextGraphicsObject.frame is not at 0x5C");
+_Static_assert(offsetof(TextGraphicsObject, rate) == 0x60, "TextGraphicsObject.rate is not at 0x60");
+_Static_assert(offsetof(TextGraphicsObject, elementIndex) == 0x64, "TextGraphicsObject.elementIndex is not at 0x64");
+_Static_assert(offsetof(TextGraphicsObject, textureSlot) == 0x66, "TextGraphicsObject.textureSlot is not at 0x66");
+_Static_assert(offsetof(TextGraphicsObject, layer) == 0x67, "TextGraphicsObject.layer is not at 0x67");
 
 // graphicsRelatedArray (0x80371C30): 8 bytes per handle. A scene node's
 // records are entries [node->firstHandle .. +handleCount); unk4 is the
@@ -46,76 +106,72 @@ _Static_assert(sizeof(GraphicsArrayEntry) == 0x8, "sizeof(GraphicsArrayEntry) is
 // A bank of glyph-string pointers (the game's text data); blocks can only
 // point at strings from these banks or at a channel's own graphics text.
 typedef struct TextBank {
-    /* 0x0 */ u32 unk0;
+    /* 0x0 */ u16 count;           // number of strings; fn_800111B4 turns their file offsets into pointers
+    /* 0x2 */ u16 unk2;
     /* 0x4 */ u16* strings[1];
 } TextBank;
-_Static_assert(offsetof(TextBank, unk0) == 0x0, "TextBank.unk0 is not at 0x0");
+_Static_assert(offsetof(TextBank, count) == 0x0, "TextBank.count is not at 0x0");
+_Static_assert(offsetof(TextBank, unk2) == 0x2, "TextBank.unk2 is not at 0x2");
 _Static_assert(offsetof(TextBank, strings) == 0x4, "TextBank.strings is not at 0x4");
 
 typedef struct ScreenText {
-    /* 0x00 */ u16* text;               // override glyph string (set per-channel)
+    /* 0x00 */ MtxPtr mtx;              // matrix of the channel's record, if that has a parent
     /* 0x04 */ u16* bankText;           // glyph string taken from a TextBank
     /* 0x08 */ u32 color;               // RGBA
-    /* 0x0C */ u32 unkC;
+    /* 0x0C */ u32 shadowColor;         // 0 = no shadow
     /* 0x10 */ u16 x;
     /* 0x12 */ u16 y;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u16 insertedValues[4];   // values spliced in by control codes 0x400F-0x4012
-    /* 0x20 */ s16 unk20;
-    /* 0x22 */ s16 unk22;
-    /* 0x24 */ s16 unk24;
-    /* 0x26 */ s16 unk26;
-    /* 0x28 */ s16 maxLettersToDraw;    // -1 = show all
-    /* 0x2A */ u8 state;                // 0 = free, 2 = active
+    /* 0x14 */ s16 shadowX;             // shadow's offset from the text
+    /* 0x16 */ s16 shadowY;
+    /* 0x18 */ s16 insertedValues[4];   // numbers drawn by TEXT_CODE_NUMBER
+    /* 0x20 */ s16 substringIndices[4]; // bank 0 strings spliced in by TEXT_CODE_SUBSTRING
+    /* 0x28 */ s16 maxLettersToDraw;    // TEXT_LETTERS_x
+    /* 0x2A */ u8 state;                // TEXT_STATE_x
     /* 0x2B */ u8 drawGroup;
-    /* 0x2C */ u8 style;                // font size: 0 = large, 1/2 = small
-    /* 0x2D */ u8 unk2D;
-    /* 0x2E */ u8 lineSpacing;
-    /* 0x2F */ u8 justify;              // 0 = left, 1 = center, 2 = right
-    /* 0x30 */ u8 verticalAlign;
-    /* 0x31 */ u8 unk31;
-    /* 0x32 */ u8 unk32;
+    /* 0x2C */ u8 style;                // TEXT_STYLE_x
+    /* 0x2D */ s8 letterSpacing;
+    /* 0x2E */ s8 lineSpacing;
+    /* 0x2F */ u8 justify;              // TEXT_JUSTIFY_x
+    /* 0x30 */ u8 verticalAlign;        // TEXT_ALIGN_x
+    /* 0x31 */ u8 letterDelay;          // frames between letters while the text types out
+    /* 0x32 */ u8 letterTimer;          // counts up to letterDelay
     /* 0x33 */ u8 unk33;
-    /* 0x34 */ u8 unk34;
-    /* 0x35 */ u8 unk35;
-    /* 0x36 */ u8 unk36;
+    /* 0x34 */ u8 unk34;                // set once the whole string has been drawn
+    /* 0x35 */ u8 unk35;                // set once the string's TEXT_CODE_SOUND has played
+    /* 0x36 */ u8 useAltFont;           // BOOL, set by TEXT_CODE_ALT_FONT_ON
     /* 0x37 */ u8 unk37;
 } ScreenText; // size 0x38
-_Static_assert(offsetof(ScreenText, text) == 0x0, "ScreenText.text is not at 0x0");
+_Static_assert(offsetof(ScreenText, mtx) == 0x0, "ScreenText.mtx is not at 0x0");
 _Static_assert(offsetof(ScreenText, bankText) == 0x4, "ScreenText.bankText is not at 0x4");
 _Static_assert(offsetof(ScreenText, color) == 0x8, "ScreenText.color is not at 0x8");
-_Static_assert(offsetof(ScreenText, unkC) == 0xC, "ScreenText.unkC is not at 0xC");
+_Static_assert(offsetof(ScreenText, shadowColor) == 0xC, "ScreenText.shadowColor is not at 0xC");
 _Static_assert(offsetof(ScreenText, x) == 0x10, "ScreenText.x is not at 0x10");
 _Static_assert(offsetof(ScreenText, y) == 0x12, "ScreenText.y is not at 0x12");
-_Static_assert(offsetof(ScreenText, unk14) == 0x14, "ScreenText.unk14 is not at 0x14");
-_Static_assert(offsetof(ScreenText, unk16) == 0x16, "ScreenText.unk16 is not at 0x16");
+_Static_assert(offsetof(ScreenText, shadowX) == 0x14, "ScreenText.shadowX is not at 0x14");
+_Static_assert(offsetof(ScreenText, shadowY) == 0x16, "ScreenText.shadowY is not at 0x16");
 _Static_assert(offsetof(ScreenText, insertedValues) == 0x18, "ScreenText.insertedValues is not at 0x18");
-_Static_assert(offsetof(ScreenText, unk20) == 0x20, "ScreenText.unk20 is not at 0x20");
-_Static_assert(offsetof(ScreenText, unk22) == 0x22, "ScreenText.unk22 is not at 0x22");
-_Static_assert(offsetof(ScreenText, unk24) == 0x24, "ScreenText.unk24 is not at 0x24");
-_Static_assert(offsetof(ScreenText, unk26) == 0x26, "ScreenText.unk26 is not at 0x26");
+_Static_assert(offsetof(ScreenText, substringIndices) == 0x20, "ScreenText.substringIndices is not at 0x20");
 _Static_assert(offsetof(ScreenText, maxLettersToDraw) == 0x28, "ScreenText.maxLettersToDraw is not at 0x28");
 _Static_assert(offsetof(ScreenText, state) == 0x2A, "ScreenText.state is not at 0x2A");
 _Static_assert(offsetof(ScreenText, drawGroup) == 0x2B, "ScreenText.drawGroup is not at 0x2B");
 _Static_assert(offsetof(ScreenText, style) == 0x2C, "ScreenText.style is not at 0x2C");
-_Static_assert(offsetof(ScreenText, unk2D) == 0x2D, "ScreenText.unk2D is not at 0x2D");
+_Static_assert(offsetof(ScreenText, letterSpacing) == 0x2D, "ScreenText.letterSpacing is not at 0x2D");
 _Static_assert(offsetof(ScreenText, lineSpacing) == 0x2E, "ScreenText.lineSpacing is not at 0x2E");
 _Static_assert(offsetof(ScreenText, justify) == 0x2F, "ScreenText.justify is not at 0x2F");
 _Static_assert(offsetof(ScreenText, verticalAlign) == 0x30, "ScreenText.verticalAlign is not at 0x30");
-_Static_assert(offsetof(ScreenText, unk31) == 0x31, "ScreenText.unk31 is not at 0x31");
-_Static_assert(offsetof(ScreenText, unk32) == 0x32, "ScreenText.unk32 is not at 0x32");
+_Static_assert(offsetof(ScreenText, letterDelay) == 0x31, "ScreenText.letterDelay is not at 0x31");
+_Static_assert(offsetof(ScreenText, letterTimer) == 0x32, "ScreenText.letterTimer is not at 0x32");
 _Static_assert(offsetof(ScreenText, unk33) == 0x33, "ScreenText.unk33 is not at 0x33");
 _Static_assert(offsetof(ScreenText, unk34) == 0x34, "ScreenText.unk34 is not at 0x34");
 _Static_assert(offsetof(ScreenText, unk35) == 0x35, "ScreenText.unk35 is not at 0x35");
-_Static_assert(offsetof(ScreenText, unk36) == 0x36, "ScreenText.unk36 is not at 0x36");
+_Static_assert(offsetof(ScreenText, useAltFont) == 0x36, "ScreenText.useAltFont is not at 0x36");
 _Static_assert(offsetof(ScreenText, unk37) == 0x37, "ScreenText.unk37 is not at 0x37");
 _Static_assert(sizeof(ScreenText) == 0x38, "sizeof(ScreenText) is not 0x38");
 
 typedef struct TextChannel {
     /* 0x0 */ TextGraphicsObject* graphics;
     /* 0x4 */ u16 blockIndex;
-    /* 0x6 */ u16 unk6;
+    /* 0x6 */ u16 unk6; // passed to fn_8000CEF0 with the element
 } TextChannel; // size 0x8
 _Static_assert(offsetof(TextChannel, graphics) == 0x0, "TextChannel.graphics is not at 0x0");
 _Static_assert(offsetof(TextChannel, blockIndex) == 0x4, "TextChannel.blockIndex is not at 0x4");
@@ -126,9 +182,11 @@ _Static_assert(sizeof(TextChannel) == 0x8, "sizeof(TextChannel) is not 0x8");
 // linker object (screenTextArray, 0x80366B18, size 0x800), so both are
 // addressed through this single containing struct.
 typedef struct ScreenTextPool {
-    /* 0x000 */ ScreenText blocks[30];
-    /* 0x690 */ TextChannel channels[30];
-    /* 0x780 */ u8 unk780[0x18];
+    /* 0x000 */ ScreenText blocks[TEXT_BLOCK_COUNT];
+    /* 0x690 */ TextChannel channels[TEXT_BLOCK_COUNT];
+    /* 0x780 */ u8* unk780;         // file whose first four words are offsets to unk784's textures
+    /* 0x784 */ u8* unk784[4];
+    /* 0x794 */ u8* unk794;
     /* 0x798 */ TextBank* textBanks[21]; // [0..6] string banks; [7] is overwritten at init with bank 0's strings base; [8..20] font-page textures
     /* 0x7EC */ u16* digitGlyphs;   // cached bank 0 string 1: digit glyph codes 0-9, [10] = minus sign
     /* 0x7F0 */ u16* unk7F0;        // cached bank 0 string 2
@@ -142,6 +200,8 @@ typedef struct ScreenTextPool {
 _Static_assert(offsetof(ScreenTextPool, blocks) == 0x0, "ScreenTextPool.blocks is not at 0x0");
 _Static_assert(offsetof(ScreenTextPool, channels) == 0x690, "ScreenTextPool.channels is not at 0x690");
 _Static_assert(offsetof(ScreenTextPool, unk780) == 0x780, "ScreenTextPool.unk780 is not at 0x780");
+_Static_assert(offsetof(ScreenTextPool, unk784) == 0x784, "ScreenTextPool.unk784 is not at 0x784");
+_Static_assert(offsetof(ScreenTextPool, unk794) == 0x794, "ScreenTextPool.unk794 is not at 0x794");
 _Static_assert(offsetof(ScreenTextPool, textBanks) == 0x798, "ScreenTextPool.textBanks is not at 0x798");
 _Static_assert(offsetof(ScreenTextPool, digitGlyphs) == 0x7EC, "ScreenTextPool.digitGlyphs is not at 0x7EC");
 _Static_assert(offsetof(ScreenTextPool, unk7F0) == 0x7F0, "ScreenTextPool.unk7F0 is not at 0x7F0");
@@ -153,14 +213,8 @@ _Static_assert(offsetof(ScreenTextPool, skipFlags) == 0x7FE, "ScreenTextPool.ski
 _Static_assert(offsetof(ScreenTextPool, pad7FF) == 0x7FF, "ScreenTextPool.pad7FF is not at 0x7FF");
 _Static_assert(sizeof(ScreenTextPool) == 0x800, "sizeof(ScreenTextPool) is not 0x800");
 
-typedef struct UnkText988Arg {
-    /* 0x00 */ u8 unk0[0x14];
-    /* 0x14 */ u16 unk14;
-    /* 0x16 */ u16 unk16;
-} UnkText988Arg;
-_Static_assert(offsetof(UnkText988Arg, unk0) == 0x0, "UnkText988Arg.unk0 is not at 0x0");
-_Static_assert(offsetof(UnkText988Arg, unk14) == 0x14, "UnkText988Arg.unk14 is not at 0x14");
-_Static_assert(offsetof(UnkText988Arg, unk16) == 0x16, "UnkText988Arg.unk16 is not at 0x16");
+// The scene node's view of its records (Unknown/File_0x80034e20.h).
+typedef struct MenuScene UnkText988Arg;
 
 #define screenTextArray VAR_ADDRESS(ScreenTextPool, 0x80366B18)
 #define graphicsRelatedArray VAR_ADDRESS(GraphicsArrayEntry*, 0x80371C30)

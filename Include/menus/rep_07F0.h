@@ -11,5 +11,18 @@
 
 #include "Include/mssbTypes.h"
 
+static inline void fn_2_37460(void) { ((void(*)(void))0x806764F4)(); }
+static inline void fn_2_37630(void) { ((void(*)(void))0x806766C4)(); }
+static inline void fn_2_379D0(void) { ((void(*)(void))0x80676A64)(); }
+static inline void fn_2_37D70(void) { ((void(*)(void))0x80676E04)(); }
+static inline void fn_2_37D74(void) { ((void(*)(void))0x80676E08)(); }
+static inline void fn_2_37D78(void) { ((void(*)(void))0x80676E0C)(); }
+static inline void fn_2_37D7C(void) { ((void(*)(void))0x80676E10)(); }
+static inline void fn_2_37D80(void) { ((void(*)(void))0x80676E14)(); }
+static inline void fn_2_37D84(void) { ((void(*)(void))0x80676E18)(); }
+static inline void fn_2_37D88(void) { ((void(*)(void))0x80676E1C)(); }
+static inline void fn_2_37D8C(void) { ((void(*)(void))0x80676E20)(); }
+static inline void fn_2_37D90(void) { ((void(*)(void))0x80676E24)(); }
+static inline void fn_2_37D94(void) { ((void(*)(void))0x80676E28)(); }
 
 #endif // !__MENUS_REP_07F0_H_

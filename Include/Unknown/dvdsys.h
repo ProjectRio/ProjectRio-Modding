@@ -13,6 +13,6 @@
 
 static inline void manageFileReadingProcess(void) { ((void(*)(void))0x800A6900)(); }
 
-static inline void* ARAMTransfer(void* file, s32 arg1, s32 arg2, s32 arg3) { return ((void*(*)(void*, s32, s32, s32))0x800A70DC)(file, arg1, arg2, arg3); }
+static inline void* ARAMTransfer(void* file, s32 destination, s32 mode, s32 aram) { return ((void*(*)(void*, s32, s32, s32))0x800A70DC)(file, destination, mode, aram); }
 
 #endif // !__UNKNOWN_DVDSYS_H_

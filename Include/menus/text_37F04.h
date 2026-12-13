@@ -11,6 +11,7 @@
 
 #include "Include/mssbTypes.h"
 
+static inline void fn_2_37D98(void) { ((void(*)(void))0x80676E2C)(); }
 static inline void fn_2_37F04(void) { ((void(*)(void))0x80676F98)(); }
 static inline void fn_2_380B0(void) { ((void(*)(void))0x80677144)(); }
 static inline void fn_2_381A8(void) { ((void(*)(void))0x8067723C)(); }
@@ -25,6 +26,5 @@ static inline void fn_2_38F48(void) { ((void(*)(void))0x80677FDC)(); }
 static inline void fn_2_391B4(void) { ((void(*)(void))0x80678248)(); }
 static inline void fn_2_39408(void) { ((void(*)(void))0x8067849C)(); }
 static inline void fn_2_397AC(void) { ((void(*)(void))0x80678840)(); }
-static inline void fn_2_399C0(void) { ((void(*)(void))0x80678A54)(); }
 
 #endif // !__MENUS_TEXT_37F04_H_

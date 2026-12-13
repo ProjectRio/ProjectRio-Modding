@@ -18,7 +18,7 @@ static inline void DrawNullSprite(void* vtx, s32 count) { ((void(*)(void*, s32))
 
 static inline void renderSprite(void* vtx, void* tex, u16 sMax, u16 tMax) { ((void(*)(void*, void*, u16, u16))0x800B1314)(vtx, tex, sMax, tMax); }
 
-static inline void DrawSprite_TexObj(void* vtx, void* texObj, s32 arg2) { ((void(*)(void*, void*, s32))0x800B1350)(vtx, texObj, arg2); }
+static inline void DrawSprite_TexObj(void* vtx, void* texObj) { ((void(*)(void*, void*))0x800B1350)(vtx, texObj); }
 
 static inline void DrawSprite(u32 flags, void* vtx, s32 count, void* texObj, u16 arg4, u16 arg5) { ((void(*)(u32, void*, s32, void*, u16, u16))0x800B1500)(flags, vtx, count, texObj, arg4, arg5); }
 

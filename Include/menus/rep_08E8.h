@@ -33,10 +33,7 @@ static inline void fn_2_489DC(void) { ((void(*)(void))0x80687A70)(); }
 static inline void fn_2_48A1C(void) { ((void(*)(void))0x80687AB0)(); }
 static inline void fn_2_48BE0(void) { ((void(*)(void))0x80687C74)(); }
 static inline void fn_2_48D08(void) { ((void(*)(void))0x80687D9C)(); }
-#ifndef CGECKO_FN_fn_2_48D54
-#define CGECKO_FN_fn_2_48D54
 static inline void fn_2_48D54(void) { ((void(*)(void))0x80687DE8)(); }
-#endif
 static inline void fn_2_48DB4(void) { ((void(*)(void))0x80687E48)(); }
 static inline void fn_2_4906C(void) { ((void(*)(void))0x80688100)(); }
 static inline u16 * fn_2_4917C(void* output, s32 value, s32 flags, s32 width, s32 unused) { return ((u16 *(*)(void*, s32, s32, s32, s32))0x80688210)(output, value, flags, width, unused); }
@@ -50,10 +47,7 @@ static inline u16 * fn_2_4A094(u16* dst, u16* src) { return ((u16 *(*)(u16*, u16
 static inline s32 fn_2_4A0C4(u16* a, u16* b) { return ((s32(*)(u16*, u16*))0x80689158)(a, b); }
 static inline s16 fn_2_4A150(s16 angle) { return ((s16(*)(s16))0x806891E4)(angle); }
 static inline f32 fn_2_4A18C(f32 angle) { return ((f32(*)(f32))0x80689220)(angle); }
-#ifndef CGECKO_FN_fn_2_4A1E8
-#define CGECKO_FN_fn_2_4A1E8
 static inline f32 fn_2_4A1E8(f32 x, f32 y) { return ((f32(*)(f32, f32))0x8068927C)(x, y); }
-#endif
 static inline s16 fn_2_4A234(f32 x, f32 y) { return ((s16(*)(f32, f32))0x806892C8)(x, y); }
 static inline s32 fn_2_4A2C4(f32 angle) { return ((s32(*)(f32))0x80689358)(angle); }
 static inline s16 fn_2_4A310(s16 a, s16 b) { return ((s16(*)(s16, s16))0x806893A4)(a, b); }
