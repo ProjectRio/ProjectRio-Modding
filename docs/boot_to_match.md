@@ -47,8 +47,9 @@ re-enters (returning to the menu re-boots). The order is `loadDemoMatch`'s
    star-swing toggle. The boot also writes the menu's own copies in
    `gameSettings` (`0x803C5F04`): +0x3C first batter, +0x3D star skills and
    +0x3F mercy (0 or 1). The menu normally fills these before the match, and
-   Rio's HUD file reads them. +0x3C gets the true first batter, so a
-   bottom-of-inning boot writes `1 - firstBatter`.
+   Rio's HUD file reads them. Boot To Match writes the true away player to
+   both `home_AwaySetting` and +0x3C, so a bottom-of-inning boot writes
+   `1 - firstBatter` (see "Starting in the bottom half" below).
 9. Superstars: the team-management menu stars a character by parking
    `aiPosSwapInputs.teamManagement_cursorPos[team]` on its slot (1-indexed) and
    calling `transferStatsToInMemRoster(team)`. The boot drives that primitive
@@ -114,9 +115,9 @@ Rosters and per-player arrays are in the game's native draft-slot order
 | captainOrderLoc[2] | captain's slot in the batting order, 0-8                 |
 | logo[2]            | team logo id, 0-0x2F                                     |
 | stadiumCursor      | stadium-select *cursor* index, mapped through the game's own `cursorToStadIDMapping`: 0=Mario 1=Bowser 2=Wario 3=Yoshi 4=Peach 5=DK. Toy Field is not on this table; a Toy Field boot needs the `selectRandomStadium` toy-field patch instead. Written to `g_d_GameSettings.StadiumID` (`0x800E8705`). |
-| firstBatter        | 0 = P1 bats first, 1 = P2. This is who bats when the match *starts*; the game makes that team the in-game away side. For a bottom-of-inning boot this must be the true home player (they bat when play resumes), paired with swapped `logo[]` slots so the scoreboard rows stay true. |
+| firstBatter        | Who bats when play resumes: 0 = P1, 1 = P2. On a bottom-of-inning boot this is the true home player. The code stages the true away player (`1 - firstBatter` on a bottom boot) as `home_AwaySetting` and starts play in the bottom half; see "Starting in the bottom half". `logo[]` stays P1/P2. |
 | starSkills, innings, mercy | mercy writes `runsNeededForMercy = 10` (MSSB mercy = 10 runs); 0/off handling is unverified |
-| isCpuMatch         | 1 = P1 vs CPU. Unverified in the force-swap flow; the tested path is two humans. |
+| isCpuMatch         | 1 = P1 vs CPU (P2 is the CPU). Who pitches and bats was checked with Bullpen for top and bottom boots with the human away and home, through a half change. |
 | p2Port             | physical port of the second human, 2-4 (1-based)         |
 
 ### BootStateConfig
@@ -129,7 +130,7 @@ that load, so the gate is self-limiting.
 | ------------------ | -------------------------------------------------------- |
 | apply_state        | 0 = fresh match, 1 = jump to the state below             |
 | inning             | 1-based; keep <= the spec's `innings` (a value past regulation boots into extras and the loader never stages that BGM) |
-| bottom_of_inning   | 0 top, 1 bottom; also sets `homeTeamBattingInd_fieldingTeam` / `awayTeamBattingInd_battingTeam` |
+| bottom_of_inning   | 0 top, 1 bottom; also sets `homeTeamBattingInd_fieldingTeam` / `awayTeamBattingInd_battingTeam` and `teamBatting` / `teamFielding` (see "Starting in the bottom half") |
 | score_away/home    | run totals (`g_Scores.scores[0/1].total`, `0x808928A4` / `0x808928CA`). Must equal the row sums of `inningRuns_A_H`: the game recomputes each total as the sum of its 18 innings (capped at 99) whenever a run scores. |
 | balls, strikes, outs, stars_p1/p2, star_chance | as named                     |
 | apply_order        | 0 = leave the game's default order alone                 |
@@ -156,6 +157,45 @@ in position order during staging would land them on the wrong players.
 `g_Scores` (`GameScoresControlsStruct`, `0x808928A0`) is bound by address
 because this code touches a game-REL object while bound to the menu REL's
 symbols; `Include/Symbols` refuses to bind both (they share an arena slot).
+
+### Starting in the bottom half
+
+The game keeps two indexes for "who is batting", and a match only works if they
+agree:
+
+- `g_GameLogic.homeTeamBattingInd_fieldingTeam` (despite the name, the batting
+  *side*: 0 away, 1 home) indexes the per-side tables:
+  `battingOrderAndPositionMapping`, `g_Scores.scores` and the control flags
+  `pitcherAIInd` / `batterAIInd` / `teamAIInd` / `autoFielding` /
+  `autoRunningInd`. `awayTeamBattingInd_battingTeam` is its opposite, the
+  fielding side.
+- `g_GameLogic.teamBatting` / `teamFielding` are the batting *player* (0 = P1,
+  1 = P2) and index the rosters (`inMemRoster`, `TeamStars`, the controller).
+
+Side = player ^ `homeTeamInd`, and `homeTeamInd` = `home_AwaySetting` = the
+away player. A match always starts with the away player batting, so both
+indexes start at "away". At each half `switchHalfInning` flips both.
+
+Each at bat latches who controls the pitch from the side tables:
+`g_Pitcher.AIInd = pitcherAIInd[awayTeamBattingInd_battingTeam]` (pitcher.c)
+and `g_Batter.aiControlledInd = batterAIInd[homeTeamBattingInd_fieldingTeam]`
+(batter.c). `match_main` fills those tables from `home_AwaySetting` when the
+match loads.
+
+The 2.3.0 code staged the first batter (the true home player) as
+`home_AwaySetting` and flipped only the side index to "home". The players at
+the plate were right, but `homeTeamInd` named the wrong side, so the control
+flags were on the wrong teams in the first half and every half after. In a CPU
+match with the human away, the CPU pitched for the human and then the CPU's
+pitcher waited for input; with the human home, the CPU's pitcher waited on
+controller 2 and then the CPU pitched for the human.
+
+The fix does what the game's own Bowser Jr. challenge match does to start in
+the bottom of the ninth (`startChallengeModeMatch`): stage the true away player
+as `home_AwaySetting` and flip the half, the side and the player together.
+`TestBoot_ApplyGameState` writes the side from `bottom_of_inning` and
+`teamBatting = firstBatter` on every load frame. On a top-half boot these are
+the values the game sets anyway.
 
 ### Runners on base
 
