@@ -23,7 +23,7 @@
 #pragma once
 #include "CGecko/Common.h"
 
-/* ---- functions (565) ---- */
+/* ---- functions (563) ---- */
 #define __check_pad3_ADDR                                    0x80003100  // size 0x40
 #define __set_debug_bba_ADDR                                 0x80003140  // size 0xC
 #define __get_debug_bba_ADDR                                 0x8000314C  // size 0x8
@@ -429,7 +429,6 @@
 #define mcardCalcBlocks_ADDR                                 0x800ACC6C  // size 0x68
 #define mcardStopProbe_ADDR                                  0x800ACCD4  // size 0x14
 #define mcardStartProbe_ADDR                                 0x800ACCE8  // size 0x5C
-#define mcardInit_ADDR                                       0x800ACD44  // size 0x20
 #define mcardSetResult_ADDR                                  0x800ACD64  // size 0x1B0
 #define CTRLBuildMatrix_Flip_ADDR                            0x800B8BF0  // size 0x330
 #define Custom_SetState_ADDR                                 0x800BA848  // size 0x12E4
@@ -515,7 +514,6 @@
 #define voiceAllocateFind_ADDR                               0x800D0778  // size 0x388
 #define synthInitAllocationAids_ADDR                         0x800D0E4C  // size 0x2A0
 #define synthKillAllVoices_ADDR                              0x800D15FC  // size 0xA8
-#define synthKillVoicesBySampleReferences_ADDR               0x800D1800  // size 0x15C
 #define adsrConvertTimeCents_ADDR                            0x800D1CFC  // size 0x58
 #define salChangeADSRState_ADDR                              0x800D1D54  // size 0x26C
 #define adsrSetup_ADDR                                       0x800D1FC0  // size 0x28
@@ -590,7 +588,7 @@
 #define do_src1_ADDR                                         0x800DF594  // size 0x198
 #define do_src2_ADDR                                         0x800DF72C  // size 0x1EC
 
-/* ---- data / variables (428) ---- */
+/* ---- data / variables (454) ---- */
 #define __init_cpp_exceptions_reference_ADDR       0x800E6340  // size 0x4
 #define __destroy_global_chain_reference_ADDR      0x800E6360  // size 0x4
 #define __fini_cpp_exceptions_reference_ADDR       0x800E6364  // size 0x4
@@ -600,6 +598,8 @@
 #define Vec_YPos_ADDR                              0x800E6714  // size 0xC
 #define noReturnValue_ADDR                         0x800E6930  // size 0x20
 #define ClampRegion_ADDR                           0x800E6A10  // size 0x10
+#define inpColdMIDIDefaults_ADDR                   0x800E8098  // size 0x86
+#define inpWarmMIDIDefaults_ADDR                   0x800E8120  // size 0x86
 #define itdOffTab_ADDR                             0x800E81D8  // size 0x100
 #define ballScaleFactors_ADDR                      0x800E84B0  // size 0x9C
 #define superstarStatBonus_ADDR                    0x800E86F0  // size 0xC
@@ -783,6 +783,7 @@
 #define Ecb_ADDR                                   0x802E9CC0  // size 0xC0
 #define Packet_ADDR                                0x802E9D80  // size 0x80
 #define TypeTime_ADDR                              0x802E9EA0  // size 0x20
+#define texCoords_ADDR                             0x802ECFC0  // size 0x150
 #define mcardSerialNo_ADDR                         0x802EF2C0  // size 0x10
 #define mcardFileName_ADDR                         0x802EF2D0  // size 0x20
 #define mcardComment_ADDR                          0x802EF2F0  // size 0x40
@@ -790,6 +791,7 @@
 #define mcardWorkArea_ADDR                         0x802EF3A0  // size 0xA000
 #define synthTicksPerSecond_ADDR                   0x8030E388  // size 0x240
 #define synthMasterFader_ADDR                      0x8030E7DC  // size 0x600
+#define synthJobTable_ADDR                         0x8030EE1C  // size 0x180
 #define streamInfo_ADDR                            0x8030F970  // size 0x1A00
 #define dataKeymapTab_ADDR                         0x80311370  // size 0x800
 #define dataLayerTab_ADDR                          0x80311B70  // size 0xC00
@@ -801,13 +803,21 @@
 #define voiceList_ADDR                             0x8031C9C8  // size 0x100
 #define synth_last_fxstarted_ADDR                  0x8031CAC8  // size 0x40
 #define synth_last_started_ADDR                    0x8031CB08  // size 0x80
+#define tmp_em_ADDR                                0x8031E3D0  // size 0x50
+#define startGroup_ADDR                            0x8031E420  // size 0x400
+#define runList_ADDR                               0x8031E820  // size 0x600
+#define startList_ADDR                             0x8031EE20  // size 0x800
 #define inpGlobalMIDIDirtyFlags_ADDR               0x8031F620  // size 0x200
+#define midi_ctrl_ADDR                             0x8031F820  // size 0x4300
+#define inpChannelDefaults_ADDR                    0x80323B20  // size 0x480
+#define fx_ctrl_ADDR                               0x80323FA0  // size 0x2180
+#define inpFXChannelDefaults_ADDR                  0x80326120  // size 0x240
 #define midi_lastNote_ADDR                         0x80326360  // size 0x80
 #define fx_lastNote_ADDR                           0x803263E0  // size 0x40
 #define aramQueueLo_ADDR                           0x80326430  // size 0x284
 #define aramQueueHi_ADDR                           0x803266B4  // size 0x284
-#define aramStreamBuffers_ADDR                     0x80326938  // size 0x408
-#define dsp_task_ADDR                              0x80326D40  // size 0x60
+#define aramStreamBuffers_ADDR                     0x80326938  // size 0x400
+#define dsp_task_ADDR                              0x80326D40  // size 0x50
 #define dram_image_ADDR                            0x80326DA0  // size 0x2000
 #define jukeboxWork_ADDR                           0x8034E478  // size 0x500
 #define menuNumber_ADDR                            0x8034E978  // size 0x28
@@ -818,7 +828,6 @@
 #define cardCheck_ADDR                             0x803C50E8  // size 0x5C
 #define framesUntilCursorMovable_ADDR              0x803C663C  // size 0x74
 #define gameSetUpStep_ADDR                         0x803C66B0  // size 0x64
-#define currentReadPtr_ADDR                        0x803C7400  // size 0x8
 #define mcardState_ADDR                            0x803C7838  // size 0x60
 #define unlockableCharacter_noDupeNoGapCharID_ADDR 0x803CB748  // size 0x8
 #define handAttachBoneIDs_ADDR                     0x803CB7B4  // size 0x8
@@ -905,12 +914,11 @@
 #define ResetRequired_ADDR                         0x803CBEC0  // size 0x4
 #define FirstTimeInBootrom_ADDR                    0x803CBEC4  // size 0x4
 #define DVDInitialized_ADDR                        0x803CBEC8  // size 0x4
-#define FatalFunc_ADDR                             0x803CBED0  // size 0x8
+#define FatalFunc_ADDR                             0x803CBED0  // size 0x4
 #define bb2_ADDR                                   0x803CBEDC  // size 0x4
 #define idTmp_ADDR                                 0x803CBEE0  // size 0x4
 #define IsInitialized_ADDR                         0x803CBEE8  // size 0x4
 #define flushFlag_ADDR                             0x803CBEF0  // size 0x4
-#define retraceQueue_ADDR                          0x803CBEF4  // size 0x8
 #define PreCB_ADDR                                 0x803CBEFC  // size 0x4
 #define PostCB_ADDR                                0x803CBF00  // size 0x4
 #define PositionCallback_ADDR                      0x803CBF04  // size 0x4
@@ -971,6 +979,7 @@
 #define synthJobTableIndex_ADDR                    0x803CC249  // size 0x1
 #define synthMasterFaderPauseActiveFlags_ADDR      0x803CC26C  // size 0x4
 #define synthMasterFaderActiveFlags_ADDR           0x803CC270  // size 0x4
+#define nextPublicID_ADDR                          0x803CC290  // size 0x4
 #define streamCallDelay_ADDR                       0x803CC29C  // size 0x1
 #define streamCallCnt_ADDR                         0x803CC29D  // size 0x1
 #define dataFXGroupNum_ADDR                        0x803CC2D8  // size 0x2
@@ -978,7 +987,8 @@
 #define dataLayerNum_ADDR                          0x803CC2DC  // size 0x2
 #define dataKeymapNum_ADDR                         0x803CC2DE  // size 0x2
 #define dataCurveNum_ADDR                          0x803CC2E0  // size 0x2
-#define dataSmpDirNum_ADDR                         0x803CC2E8  // size 0x8
+#define dataLatestSDir_ADDR                        0x803CC2E4  // size 0x4
+#define dataSmpSDirNum_ADDR                        0x803CC2E8  // size 0x2
 #define macRealTime_ADDR                           0x803CC2F8  // size 0x8
 #define macTimeQueueRoot_ADDR                      0x803CC300  // size 0x4
 #define macActiveMacroRoot_ADDR                    0x803CC304  // size 0x4
@@ -989,6 +999,20 @@
 #define dspHrtfHistoryBuffer_ADDR                  0x803CC364  // size 0x4
 #define dspSurround_ADDR                           0x803CC368  // size 0x4
 #define dspITDBuffer_ADDR                          0x803CC36C  // size 0x4
+#define s3dFilterCallback_ADDR                     0x803CC378  // size 0x4
+#define runListCount_ADDR                          0x803CC37C  // size 0x1
+#define startListCount_ADDR                        0x803CC37D  // size 0x1
+#define startGroupCount_ADDR                       0x803CC37E  // size 0x1
+#define s3dSumListeners_ADDR                       0x803CC37F  // size 0x1
+#define s3dUseMaxVoices_ADDR                       0x803CC380  // size 0x1
+#define snd_max_studios_ADDR                       0x803CC381  // size 0x1
+#define snd_base_studio_ADDR                       0x803CC382  // size 0x1
+#define snd_used_studios_ADDR                      0x803CC384  // size 0x4
+#define s3dListenerRoot_ADDR                       0x803CC388  // size 0x4
+#define s3dEmitterRoot_ADDR                        0x803CC38C  // size 0x4
+#define s3dCallCnt_ADDR                            0x803CC390  // size 0x1
+#define inpDefaultLPFUpperFrq_ADDR                 0x803CC398  // size 0x4
+#define inpDefaultLPFLowerFrq_ADDR                 0x803CC39C  // size 0x4
 #define salTimeOffset_ADDR                         0x803CC3A0  // size 0x1
 #define salAuxFrame_ADDR                           0x803CC3A3  // size 0x1
 #define salFrame_ADDR                              0x803CC3A4  // size 0x1

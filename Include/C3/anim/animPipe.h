@@ -10,9 +10,10 @@
 #define _C3_ANIM_ANIMPIPE_H_
 
 #include "Include/mssbTypes.h"
+#include "Include/Dolphin/mtx.h"
 #include "Include/C3/anim.h"
 
-static inline void Squad(f32* q0, f32 t, f32* a, f32* b, f32* q1, f32* out) { ((void(*)(f32*, f32, f32*, f32*, f32*, f32*))0x800B516C)(q0, t, a, b, q1, out); }
+static inline void Squad(Quaternion* q0, Quaternion* a, Quaternion* b, Quaternion* q1, Quaternion* out, f32 t) { ((void(*)(Quaternion*, Quaternion*, Quaternion*, Quaternion*, Quaternion*, f32))0x800B516C)(q0, a, b, q1, out, t); }
 
 static inline void GetData(u8 type, void* src, f32* dst, f32 scale, u8 count) { ((void(*)(u8, void*, f32*, f32, u8))0x800B560C)(type, src, dst, scale, count); }
 

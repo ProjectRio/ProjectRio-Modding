@@ -48,7 +48,7 @@
 #define animateScoreBoard_ADDR                            0x807AD280  // size 0x110
 #define animateScoreBoardCheck_ADDR                       0x807AD3CC  // size 0x6C
 
-/* ---- data / variables (573) ---- */
+/* ---- data / variables (596) ---- */
 #define repHeaderData_ADDR                                0x807AD450  // size 0x50
 #define constToDouble_ADDR                                0x807ADA40  // size 0x8
 #define reallyLargeConst_ADDR                             0x807ADA48  // size 0x4
@@ -338,6 +338,7 @@
 #define minigameChallengeOpponentPools_ADDR               0x807C9F4C  // size 0x2C
 #define minigameChallengeAIStrength_ADDR                  0x807C9F78  // size 0x8
 #define toyFieldFielderStartCoords_ADDR                   0x807C9F84  // size 0x18
+#define toyFieldScoreTable_ADDR                           0x807CA1B8  // size 0x90
 #define minigameTuningConstants_ADDR                      0x807CA248  // size 0x14
 #define jumptable_3_data_18C5C_ADDR                       0x807CA25C  // size 0x24
 #define jumptable_3_data_18C80_ADDR                       0x807CA280  // size 0x2C
@@ -350,6 +351,15 @@
 #define resultsFielderRowOffsets_ADDR                     0x807CA4C4  // size 0xC
 #define parkPlantData_ADDR                                0x807CA4D0  // size 0x134
 #define enumObjTypeInFile_ARRAY_807ca604_ADDR             0x807CA604  // size 0x14
+#define toyFieldColors_ADDR                               0x807CA624  // size 0x6C
+#define toyFieldLayout2P_ADDR                             0x807CA690  // size 0x140
+#define toyFieldLayout3P_ADDR                             0x807CA7D0  // size 0x140
+#define toyFieldLayout4P_ADDR                             0x807CA910  // size 0x140
+#define toyFieldLayoutAllHits_ADDR                        0x807CAA50  // size 0x140
+#define toyFieldHomeTypes2P_ADDR                          0x807CAB90  // size 0x20
+#define toyFieldHomeTypes3P_ADDR                          0x807CABB0  // size 0x20
+#define toyFieldHomeTypes4P_ADDR                          0x807CABD0  // size 0x20
+#define toyFieldHomeTypesAllHits_ADDR                     0x807CABF0  // size 0x20
 #define enumObjTypeInFile_ARRAY_807cac10_ADDR             0x807CAC10  // size 0x2F
 #define jumptable_3_data_1B7D8_ADDR                       0x807CCDD8  // size 0x20
 #define jumptable_3_data_1B7F8_ADDR                       0x807CCDF8  // size 0x24
@@ -588,7 +598,20 @@
 #define cleanupFunction_ADDR                              0x8086AA20  // size 0x10
 #define startScreenShake_ADDR                             0x8086AE61  // size 0x1
 #define thwompScreenShakeTimeRemaining_ADDR               0x8086AE6C  // size 0x4
+#define ambientEmitter_ADDR                               0x8086BEE4  // size 0x4
+#define ambientTimerB_ADDR                                0x8086BEE8  // size 0x4
+#define ambientTimerA_ADDR                                0x8086BEEC  // size 0x4
+#define ambientActive_ADDR                                0x8086BEF0  // size 0x1
 #define plantAnimationPointers_ADDR                       0x8086BEF8  // size 0x38
+#define hitAll_ADDR                                       0x8086BF32  // size 0x1
+#define lastResult_ADDR                                   0x8086BF5B  // size 0x1
+#define prevResult_ADDR                                   0x8086BF5C  // size 0x1
+#define resultFrames_ADDR                                 0x8086BF64  // size 0x4
+#define placedPropCount_ADDR                              0x8086BF8C  // size 0x1
+#define firstHomeObj_ADDR                                 0x8086BF8D  // size 0x1
+#define layoutIndex_ADDR                                  0x8086BF8E  // size 0x1
+#define homeTypes_ADDR                                    0x8086BF90  // size 0x4
+#define toyPlacements_ADDR                                0x8086BF94  // size 0x4
 #define bezierFactors_ADDR                                0x8086C324  // size 0x1C
 #define bezierControlPoints_ADDR                          0x8086C340  // size 0x2FC
 #define sD_cameraShakeFrames_ADDR                         0x8086C7E2  // size 0x2

@@ -71,7 +71,7 @@ static inline void __SOME_ASSERT_DERP() { __SOME_ASSERT_DERP2() != 0; }
 #ifdef _DEBUG
 #define MUSY_DEBUG OSReport
 #else
-#define MUSY_DEBUG
+#define MUSY_DEBUG(...)
 #endif
 #endif
 

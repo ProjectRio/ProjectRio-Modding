@@ -9,7 +9,7 @@
 #ifndef __UNKNOWN_SPANI_DEFAULT_H_
 #define __UNKNOWN_SPANI_DEFAULT_H_
 
-// spani_default.c (main.dol .text 0x80034BCC-0x80036C88) was split as eight
+// spani_default.c (main.dol .text 0x80034BCC-0x80037054) was split as eight
 // address-named units; their headers are kept and gathered here.
 #include "Include/Unknown/File_0x80034cec.h"
 #include "Include/Unknown/File_0x80034e20.h"

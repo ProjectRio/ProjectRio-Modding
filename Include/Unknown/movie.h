@@ -143,10 +143,9 @@ typedef struct MovieDecoder {
     u32 unk18C;
     u32 unk190;
     u8 pad194[0x4];
-    OSTime unk198;
+    OSTime unk198; // start of the movie, or the last audio mix if the audio drives the clock
     OSTime unk1A0;
-    u32 unk1A8;
-    u32 unk1AC;
+    u64 unk1A8; // audio bytes mixed so far (2 x s16 per sample)
     u16 unk1B0;
     u16 unk1B2;
     s16 unk1B4;
@@ -159,8 +158,8 @@ typedef struct MovieDecoder {
     u8 pad1BD[0x0];
 } MovieDecoder;
 
-#define lbl_803C79D4 VAR_ADDRESS(MovieRing, 0x803C79D4)
-#define lbl_803C7A00 VAR_ADDRESS(MovieRingB, 0x803C7A00)
+// [unresolved] extern MovieRing lbl_803C79D4;
+// [unresolved] extern MovieRingB lbl_803C7A00;
 
 // Small-data and bss globals used by this unit (scalars so MWCC uses sda21).
 #define lbl_803CC17C VAR_ADDRESS(u8, 0x803CC17C)
@@ -207,9 +206,8 @@ typedef struct MovieDecoder {
 #define lbl_803CC178 VAR_ADDRESS(void*, 0x803CC178)
 #define lbl_803CC18C VAR_ADDRESS(AIDCallback, 0x803CC18C)
 #define lbl_802F93A0 VAR_ADDRESS(u8*, 0x802F93A0)
-#define lbl_803C78C4 ARRAY_1D_ADDRESS(u8, 0xD0, 0x803C78C4)
-#define lbl_803C7994 ARRAY_1D_ADDRESS(u8, 0x40, 0x803C7994)
-// [unresolved] extern u8 data_803C6780[];
+// [unresolved] extern u8 lbl_803C78C4[0xD0];
+// [unresolved] extern u8 lbl_803C7994[0x40];
 #define lbl_803CCEEC VAR_ADDRESS(f32, 0x803CCEEC)
 #define lbl_803CCEF0 VAR_ADDRESS(f32, 0x803CCEF0)
 #define lbl_803CCEF4 VAR_ADDRESS(f32, 0x803CCEF4)

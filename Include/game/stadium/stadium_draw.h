@@ -30,26 +30,26 @@ _Static_assert(offsetof(GameFrameCounters, _11) == 0x11, "GameFrameCounters._11 
 
 #define FrameCountOfEntireGame VAR_ADDRESS(GameFrameCounters, 0x807B1828)
 
-void fn_3_3904(s16 x, s16 y, int textIndex, const GXColor* foreground,
+void drawStadiumAtlasText(s16 x, s16 y, int textIndex, const GXColor* foreground,
                   const GXColor* background, u8 alternate);
-void fn_3_3BE8(void* textureRecord, s16 left, s16 top, s16 right, s16 bottom,
+void drawStadiumTextureRectFixed(void* textureRecord, s16 left, s16 top, s16 right, s16 bottom,
                   s16 textureX, s16 textureY, s16 textureWidth, s16 textureHeight);
-void fn_3_3EE8(void* textureRecord, s16 left, s16 top, s16 right, s16 bottom,
+void drawStadiumTextureRect(void* textureRecord, s16 left, s16 top, s16 right, s16 bottom,
                   s16 textureX, s16 textureY, s16 textureWidth, s16 textureHeight);
 void fn_3_42CC(GXTexObj* texture, s16 left, s16 top, s16 right, s16 bottom,
                   s16 textureX, s16 textureY, s16 textureWidth, s16 textureHeight,
                   GXColor foreground, GXColor background, u8 alternate);
 static inline void fn_3_4984(void) { ((void(*)(void))0x80643A18)(); }
 static inline void inningScoreDisplayRelated(u8 stadium) { ((void(*)(u8))0x80643ACC)(stadium); }
-void fn_3_4F90(GXTexObj* texture, s16 x, s16 y, s16 value, u8 digitSlots,
+void drawStadiumScoreDigits(GXTexObj* texture, s16 x, s16 y, s16 value, u8 digitSlots,
                   GXColor foreground, GXColor background, u8 outline);
 static inline void fn_3_53E0(const u16* encoded, s16* column, s16* row, s16* width, s16* height, s16* page) { ((void(*)(const u16*, s16*, s16*, s16*, s16*, s16*))0x80644474)(encoded, column, row, width, height, page); }
-static inline void fn_3_5518(void) { ((void(*)(void))0x806445AC)(); }
+static inline void updateStadiumScoreboardTexture(void) { ((void(*)(void))0x806445AC)(); }
 static inline void drawStadiumObjects(void) { ((void(*)(void))0x80644710)(); }
 static inline void drawStadium(void) { ((void(*)(void))0x80644C40)(); }
 static inline void fn_3_5BCC(void* context) { ((void(*)(void*))0x80644C60)(context); }
 static inline void fn_3_5BF0(void) { ((void(*)(void))0x80644C84)(); }
-static inline void fn_3_5C68(void* context) { ((void(*)(void*))0x80644CFC)(context); }
+static inline void updateStadiumCrowdTextures(void* context) { ((void(*)(void*))0x80644CFC)(context); }
 static inline void* setFanObjPtr(void) { return ((void*(*)(void))0x80642668)(); }
 static inline void CTRLBuildMatrixRelated(void* object) { ((void(*)(void*))0x806426CC)(object); }
 static inline void fn_3_35F0(void) { ((void(*)(void))0x80642684)(); }

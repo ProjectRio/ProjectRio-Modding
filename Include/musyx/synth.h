@@ -47,7 +47,7 @@ void hwSetAUXProcessingCallbacks(u8 studio, SND_AUX_CALLBACK auxA, void* userA,
 // [unresolved] u32 voiceBlock(u8 prio);
 static inline MSTEP* dataGetMacro(u16 mid) { return ((MSTEP*(*)(u16))0x800CAB60)(mid); }
 
-static inline u32 voiceAllocate(u8 priority, u8 maxVoices, u16 allocId, u8 fxFlag) { return ((u32(*)(u8, u8, u16, u8))0x800D0B00)(priority, maxVoices, allocId, fxFlag); }
+static inline u32 voiceAllocate(u8 priority, u8 maxVoices, u32 allocId, u8 fxFlag) { return ((u32(*)(u8, u8, u32, u8))0x800D0B00)(priority, maxVoices, allocId, fxFlag); }
 
 #if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 3)
 static inline int voiceAllocatePeek(u8 priority, u8 maxVoices, u32 allocId, u8 fxFlag, u32 * currentAllocId) { return ((int(*)(u8, u8, u32, u8, u32 *))0x800D0C10)(priority, maxVoices, allocId, fxFlag, currentAllocId); }
@@ -60,7 +60,6 @@ static inline u8 synthFXGetMaxVoices(u16 fid) { return ((u8(*)(u16))0x800C6EE4)(
 // [unresolved] void synthPauseVolume(u8 volume, u16 time, u8 vGroup);
 static inline bool32 dataRemoveFX(u16 gid) { return ((bool32(*)(u16))0x800CA414)(gid); }
 static inline void voiceUnblock(u32 voice) { ((void(*)(u32))0x800D10EC)(voice); }
-// [unresolved] void voiceRemovePriority(const SYNTH_VOICE* svoice);
 #ifdef __cplusplus
 }
 #endif

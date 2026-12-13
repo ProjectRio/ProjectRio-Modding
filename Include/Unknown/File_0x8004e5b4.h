@@ -19,15 +19,39 @@
 typedef struct CharSelectState {
     /* 0x00 */ u8 unk0[0x18];
     /* 0x18 */ s16 cursorPos[4];                    // per-port grid slot, -1 = none
-    /* 0x20 */ u8 unk20[0x8];
+    /* 0x20 */ E(s16, CHAR_ID) selectedCharID[4];
     /* 0x28 */ s8 slotTeam[CHAR_SELECT_GRID_SLOTS]; // owning team per grid slot, -1 = free
-    /* 0x4C */ u8 unk4C[0x48];
+    /* 0x4C */ s8 slotUnavailable[CHAR_SELECT_GRID_SLOTS];
+    /* 0x70 */ u8 _70[4];
+    /* 0x74 */ u8 markerVariant[4];
+    /* 0x78 */ u8 cursorTimer[4];
+    /* 0x7C */ u8 _7C[3];
+    /* 0x7F */ s8 randomTimer[4];
+    /* 0x83 */ u8 variantIndex[9];
+    /* 0x8C */ u8 captainPage;
+    /* 0x8D */ u8 activePort;
+    /* 0x8E */ u8 _8E;
+    /* 0x8F */ u8 _8F;
+    /* 0x90 */ u8 _90;
+    /* 0x91 */ u8 _91[3];
 } CharSelectState; // size 0x94
 _Static_assert(offsetof(CharSelectState, unk0) == 0x0, "CharSelectState.unk0 is not at 0x0");
 _Static_assert(offsetof(CharSelectState, cursorPos) == 0x18, "CharSelectState.cursorPos is not at 0x18");
-_Static_assert(offsetof(CharSelectState, unk20) == 0x20, "CharSelectState.unk20 is not at 0x20");
+_Static_assert(offsetof(CharSelectState, selectedCharID) == 0x20, "CharSelectState.selectedCharID is not at 0x20");
 _Static_assert(offsetof(CharSelectState, slotTeam) == 0x28, "CharSelectState.slotTeam is not at 0x28");
-_Static_assert(offsetof(CharSelectState, unk4C) == 0x4C, "CharSelectState.unk4C is not at 0x4C");
+_Static_assert(offsetof(CharSelectState, slotUnavailable) == 0x4C, "CharSelectState.slotUnavailable is not at 0x4C");
+_Static_assert(offsetof(CharSelectState, _70) == 0x70, "CharSelectState._70 is not at 0x70");
+_Static_assert(offsetof(CharSelectState, markerVariant) == 0x74, "CharSelectState.markerVariant is not at 0x74");
+_Static_assert(offsetof(CharSelectState, cursorTimer) == 0x78, "CharSelectState.cursorTimer is not at 0x78");
+_Static_assert(offsetof(CharSelectState, _7C) == 0x7C, "CharSelectState._7C is not at 0x7C");
+_Static_assert(offsetof(CharSelectState, randomTimer) == 0x7F, "CharSelectState.randomTimer is not at 0x7F");
+_Static_assert(offsetof(CharSelectState, variantIndex) == 0x83, "CharSelectState.variantIndex is not at 0x83");
+_Static_assert(offsetof(CharSelectState, captainPage) == 0x8C, "CharSelectState.captainPage is not at 0x8C");
+_Static_assert(offsetof(CharSelectState, activePort) == 0x8D, "CharSelectState.activePort is not at 0x8D");
+_Static_assert(offsetof(CharSelectState, _8E) == 0x8E, "CharSelectState._8E is not at 0x8E");
+_Static_assert(offsetof(CharSelectState, _8F) == 0x8F, "CharSelectState._8F is not at 0x8F");
+_Static_assert(offsetof(CharSelectState, _90) == 0x90, "CharSelectState._90 is not at 0x90");
+_Static_assert(offsetof(CharSelectState, _91) == 0x91, "CharSelectState._91 is not at 0x91");
 _Static_assert(sizeof(CharSelectState) == 0x94, "sizeof(CharSelectState) is not 0x94");
 
 #define charSelectStruct VAR_ADDRESS(CharSelectState, 0x803C6028)

@@ -53,19 +53,5 @@ static inline void fn_2_372AC(TextScene* scene, TextHandleRec* rec) { ((void(*)(
 static inline void fn_2_3735C(TextScene* scene, TextHandleRec* rec) { ((void(*)(TextScene*, TextHandleRec*))0x806763F0)(scene, rec); }
 static inline void fn_2_37430(TextScene* scene, TextHandleRec* rec) { ((void(*)(TextScene*, TextHandleRec*))0x806764C4)(scene, rec); }
 static inline void fn_2_3745C(void) { ((void(*)(void))0x806764F0)(); }
-static inline void fn_2_37460(void) { ((void(*)(void))0x806764F4)(); }
-static inline void fn_2_37630(void) { ((void(*)(void))0x806766C4)(); }
-static inline void fn_2_379D0(void) { ((void(*)(void))0x80676A64)(); }
-static inline void fn_2_37D70(void) { ((void(*)(void))0x80676E04)(); }
-static inline void fn_2_37D74(void) { ((void(*)(void))0x80676E08)(); }
-static inline void fn_2_37D78(void) { ((void(*)(void))0x80676E0C)(); }
-static inline void fn_2_37D7C(void) { ((void(*)(void))0x80676E10)(); }
-static inline void fn_2_37D80(void) { ((void(*)(void))0x80676E14)(); }
-static inline void fn_2_37D84(void) { ((void(*)(void))0x80676E18)(); }
-static inline void fn_2_37D88(void) { ((void(*)(void))0x80676E1C)(); }
-static inline void fn_2_37D8C(void) { ((void(*)(void))0x80676E20)(); }
-static inline void fn_2_37D90(void) { ((void(*)(void))0x80676E24)(); }
-static inline void fn_2_37D94(void) { ((void(*)(void))0x80676E28)(); }
-static inline void fn_2_37D98(void) { ((void(*)(void))0x80676E2C)(); }
 
 #endif // !__MENUS_TEXT_35EC0_H_

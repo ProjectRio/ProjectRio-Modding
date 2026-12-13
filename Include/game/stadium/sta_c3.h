@@ -19,7 +19,7 @@ static inline void fn_3_E1FA8(StadiumObject* obj) { ((void(*)(StadiumObject*))0x
 static inline void fn_3_E2034(struct _YoshiPlantObj* plant) { ((void(*)(struct _YoshiPlantObj*))0x807210C8)(plant); }
 static inline void fn_3_E2118(int idx) { ((void(*)(int))0x807211AC)(idx); }
 static inline void fn_3_E22A4(struct _YoshiPlantObj* plant) { ((void(*)(struct _YoshiPlantObj*))0x80721338)(plant); }
-static inline void fn_3_E2324(struct _YoshiPlantObj* plant) { ((void(*)(struct _YoshiPlantObj*))0x807213B8)(plant); }
+static inline void checkPlantFielderKnockout(struct _YoshiPlantObj* plant) { ((void(*)(struct _YoshiPlantObj*))0x807213B8)(plant); }
 static inline void fn_3_E25D0(struct _YoshiPlantObj* plant, u32 anim) { ((void(*)(struct _YoshiPlantObj*, u32))0x80721664)(plant, anim); }
 static inline void advancePlantInteractionPhase(struct _YoshiPlantObj* plant) { ((void(*)(struct _YoshiPlantObj*))0x80721700)(plant); }
 E(u8, BOOL) fn_3_E28DC(struct _YoshiPlantObj* plant);
@@ -42,7 +42,7 @@ static inline void fn_3_E48D0(struct _YoshiPlantObj* plant) { ((void(*)(struct _
 static inline void fn_3_E4A38(Mtx m, StadiumMeshData* mesh) { ((void(*)(Mtx, StadiumMeshData*))0x80723ACC)(m, mesh); }
 static inline TriangleGroup* fn_3_E4BE8(int offset, Mtx m) { return ((TriangleGroup*(*)(int, Mtx))0x80723C7C)(offset, m); }
 static inline void processYoshiParkPlantBoundingBoxes(s32* idx, s32* count) { ((void(*)(s32*, s32*))0x80723D44)(idx, count); }
-static inline void fn_3_E4EF4(void) { ((void(*)(void))0x80723F88)(); }
+static inline void initYoshiParkCollisionBoxes(void) { ((void(*)(void))0x80723F88)(); }
 static inline void loadYoshiPark(void** files) { ((void(*)(void**))0x80724058)(files); }
 static inline void parkPlantsTevSetup(void) { ((void(*)(void))0x80720CF4)(); }
 static inline void drawParkPlants(void) { ((void(*)(void))0x80720D94)(); }

@@ -125,7 +125,7 @@ typedef struct SND_FMATRIX {
 } SND_FMATRIX;
 
 typedef struct SND_PARAMETER {
-  u8 ctrl;
+  u16 ctrl;
   union {
     u8 value7;
     u16 value14;
@@ -192,7 +192,9 @@ typedef struct SND_DOOR {
 typedef struct SND_LISTENER {
   struct SND_LISTENER* next;
   struct SND_LISTENER* prev;
+#if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 3)
   SND_ROOM* room;
+#endif
 
   u32 flags;
   SND_FVECTOR pos;
@@ -206,6 +208,9 @@ typedef struct SND_LISTENER {
   f32 surroundDisBack;
   f32 soundSpeed;
   f32 vol;
+#if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 3)
+  f32 scale;
+#endif
 } SND_LISTENER;
 
 #define SND_LISTENER_DEFAULT 0x00000000
@@ -214,8 +219,9 @@ typedef struct SND_LISTENER {
 typedef struct SND_EMITTER {
   struct SND_EMITTER* next;
   struct SND_EMITTER* prev;
+#if MUSY_VERSION < MUSY_VERSION_CHECK(2, 0, 3)
   SND_ROOM* room;
-
+#endif
   SND_PARAMETER_INFO* paraInfo;
 
   u32 flags;
@@ -235,7 +241,9 @@ typedef struct SND_EMITTER {
 
   u16 VolLevelCnt;
   f32 fade;
-
+#if MUSY_VERSION >= MUSY_VERSION_CHECK(2, 0, 3)
+  u8 _4C[4];
+#endif
 } SND_EMITTER;
 
 #define SND_EMITTER_DEFAULTKEY 0xFF

@@ -16,7 +16,7 @@ static inline void toyfield_offScreenCharacterImage_loadFn(void) { ((void(*)(voi
 static inline void minigame_pointsTally(void) { ((void(*)(void))0x807281B0)(); }
 static inline void fn_3_EA454(void) { ((void(*)(void))0x807294E8)(); }
 static inline void fn_3_EA8FC(void) { ((void(*)(void))0x80729990)(); }
-static inline void fn_3_EAEF4(void) { ((void(*)(void))0x80729F88)(); }
+static inline void toyField_updateScoreHud(void) { ((void(*)(void))0x80729F88)(); }
 static inline u32 fn_3_EB684(void) { return ((u32(*)(void))0x8072A718)(); }
 static inline void fn_3_EB6E0(void) { ((void(*)(void))0x8072A774)(); }
 static inline u32 fn_3_EBFD4(void) { return ((u32(*)(void))0x8072B068)(); }

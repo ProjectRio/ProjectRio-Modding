@@ -28,11 +28,11 @@ typedef struct DrawingSceneStruct {
     /* 0x10 */ s16 state;
     /* 0x12 */ u16 priority;
     /* 0x14 */ f32 unk_14;      // menu scenes: u16 firstHandle, u16 handleCount
-    /* 0x18 */ u64 unk_18;
-    /* 0x20 */ u64 unk_20;
-    /* 0x28 */ u64 unk_28;
-    /* 0x30 */ u64 unk_30;
-    /* 0x38 */ u64 unk_38;
+    /* 0x18 */ u32 unk_18[2];
+    /* 0x20 */ u32 unk_20[2];
+    /* 0x28 */ u32 unk_28[2];
+    /* 0x30 */ u32 unk_30[2];
+    /* 0x38 */ u32 unk_38[2];
 } DrawingSceneStruct; // size 0x40
 _Static_assert(offsetof(DrawingSceneStruct, prev) == 0x4, "DrawingSceneStruct.prev is not at 0x4");
 _Static_assert(offsetof(DrawingSceneStruct, next) == 0x8, "DrawingSceneStruct.next is not at 0x8");

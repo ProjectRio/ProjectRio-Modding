@@ -24,7 +24,7 @@ static inline void mainMenuRelated(void) { ((void(*)(void))0x80640FC4)(); }
 static inline void mainMenuScreen(void) { ((void(*)(void))0x80641874)(); }
 static inline void fn_2_2BB8(void) { ((void(*)(void))0x80641C4C)(); }
 static inline void fn_2_2D1C(void) { ((void(*)(void))0x80641DB0)(); }
-static inline void loadDemoMatch(u8 arg0, int arg1, int arg2) { ((void(*)(u8, int, int))0x80642054)(arg0, arg1, arg2); }
+static inline void loadDemoMatch(u8 mode, BOOL finish, BOOL rebuild) { ((void(*)(u8, BOOL, BOOL))0x80642054)(mode, finish, rebuild); }
 static inline void fn_2_3204(void) { ((void(*)(void))0x80642298)(); }
 
 #endif // !__MENUS_MAIN_MENU_H_

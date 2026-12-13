@@ -11,17 +11,22 @@
 
 #include "Include/mssbTypes.h"
 
+typedef struct {
+    E(u8, BB_BARREL_STATE) state;
+    E(u8, BB_BARREL_COLOUR) colour;
+} BB_SimBarrel;
+
 static inline void bB_clearAIControlled(void) { ((void(*)(void))0x8076CBE8)(); }
 static inline void bB_AI(void) { ((void(*)(void))0x8076CC14)(); }
 static inline BOOL bB_areAllBarrelsNeutral(void) { return ((BOOL(*)(void))0x8076CE1C)(); }
 static inline void bB_AI_setSwingVariables(void) { ((void(*)(void))0x8076CE60)(); }
 static inline int bB_AI_compareCandidates(const void* a, const void* b) { return ((int(*)(const void*, const void*))0x8076D118)(a, b); }
 static inline void bB_scoreEachBarrelChoice(s8* barrelsCleared, s16* scores, u8 chainBonusInd) { ((void(*)(s8*, s16*, u8))0x8076D210)(barrelsCleared, scores, chainBonusInd); }
-static inline u8 bB_countConnectedBarrels(u8* barrels, s8 barrelIndex, u8 colour) { return ((u8(*)(u8*, s8, u8))0x8076D418)(barrels, barrelIndex, colour); }
+static inline u8 bB_countConnectedBarrels(BB_SimBarrel* barrels, s8 barrelIndex, u8 colour) { return ((u8(*)(BB_SimBarrel*, s8, u8))0x8076D418)(barrels, barrelIndex, colour); }
 static inline void fn_3_12E808(void) { ((void(*)(void))0x8076D89C)(); }
 static inline void unused_BarrelBatterRelated(void) { ((void(*)(void))0x8076D8D0)(); }
 static inline void bB_chooseBombBarrel_dropNewBarrels(void) { ((void(*)(void))0x8076D990)(); }
-static inline void fn_3_12EB10(void) { ((void(*)(void))0x8076DBA4)(); }
+static inline void bB_collapseBlownUpBarrels(void) { ((void(*)(void))0x8076DBA4)(); }
 E(u8, BOOL) fn_3_12ED80(void);
 static inline void fn_3_12EE68(int barrelIndex) { ((void(*)(int))0x8076DEFC)(barrelIndex); }
 static inline void bB_likelyReplaceBlownUpBarrels(int barrelIndex) { ((void(*)(int))0x8076E038)(barrelIndex); }

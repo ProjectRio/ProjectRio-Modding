@@ -12,6 +12,6 @@
 #include "Include/mssbTypes.h"
 #include "Include/Dolphin/vec.h"
 
-static inline void spawnDustPuff(Vec* pos, int type, f32 size, f32 height) { ((void(*)(Vec*, int, f32, f32))0x80064430)(pos, type, size, height); }
+static inline void spawnDustPuff(Vec* pos, int count, f32 size, f32 height) { ((void(*)(Vec*, int, f32, f32))0x80064430)(pos, count, size, height); }
 
 #endif // !__UNKNOWN_FILE_0X80064430_H_

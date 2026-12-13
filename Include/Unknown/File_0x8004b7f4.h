@@ -12,25 +12,31 @@
 #include "Include/mssbTypes.h"
 
 typedef struct _CharacterStateActor {
-    /*0x000*/ u8 _000[0x30];
+    /*0x000*/ u8 _000[0x2C];
+    /*0x02C*/ u8* _02C;
     /*0x030*/ u8* _030;
     /*0x034*/ u8 _034[0x62 - 0x34];
     /*0x062*/ s16 _062;
-    /*0x064*/ u8 _064[0x252 - 0x64];
+    /*0x064*/ u8 _064[0x162 - 0x64];
+    /*0x162*/ u16 partIdx[0x78]; // model part index by part id, 0xFFFF = none
     /*0x252*/ s8 _252;
     /*0x253*/ u8 _253;
     /*0x254*/ s8 _254;
     /*0x255*/ u8 _255[0x25A - 0x255];
     /*0x25A*/ u8 _25A;
     /*0x25B*/ u8 _25B;
-    /*0x25C*/ u8 _25C[0x278 - 0x25C];
+    /*0x25C*/ u8 _25C[0x274 - 0x25C];
+    /*0x274*/ u8 _274;
+    /*0x275*/ u8 _275[0x278 - 0x275];
     /*0x278*/ u8 _278;
 } CharacterStateActor;
 _Static_assert(offsetof(CharacterStateActor, _000) == 0x0, "CharacterStateActor._000 is not at 0x0");
+_Static_assert(offsetof(CharacterStateActor, _02C) == 0x2C, "CharacterStateActor._02C is not at 0x2C");
 _Static_assert(offsetof(CharacterStateActor, _030) == 0x30, "CharacterStateActor._030 is not at 0x30");
 _Static_assert(offsetof(CharacterStateActor, _034) == 0x34, "CharacterStateActor._034 is not at 0x34");
 _Static_assert(offsetof(CharacterStateActor, _062) == 0x62, "CharacterStateActor._062 is not at 0x62");
 _Static_assert(offsetof(CharacterStateActor, _064) == 0x64, "CharacterStateActor._064 is not at 0x64");
+_Static_assert(offsetof(CharacterStateActor, partIdx) == 0x162, "CharacterStateActor.partIdx is not at 0x162");
 _Static_assert(offsetof(CharacterStateActor, _252) == 0x252, "CharacterStateActor._252 is not at 0x252");
 _Static_assert(offsetof(CharacterStateActor, _253) == 0x253, "CharacterStateActor._253 is not at 0x253");
 _Static_assert(offsetof(CharacterStateActor, _254) == 0x254, "CharacterStateActor._254 is not at 0x254");
@@ -38,6 +44,8 @@ _Static_assert(offsetof(CharacterStateActor, _255) == 0x255, "CharacterStateActo
 _Static_assert(offsetof(CharacterStateActor, _25A) == 0x25A, "CharacterStateActor._25A is not at 0x25A");
 _Static_assert(offsetof(CharacterStateActor, _25B) == 0x25B, "CharacterStateActor._25B is not at 0x25B");
 _Static_assert(offsetof(CharacterStateActor, _25C) == 0x25C, "CharacterStateActor._25C is not at 0x25C");
+_Static_assert(offsetof(CharacterStateActor, _274) == 0x274, "CharacterStateActor._274 is not at 0x274");
+_Static_assert(offsetof(CharacterStateActor, _275) == 0x275, "CharacterStateActor._275 is not at 0x275");
 _Static_assert(offsetof(CharacterStateActor, _278) == 0x278, "CharacterStateActor._278 is not at 0x278");
 
 #define specialBatAttachSlots ARRAY_2D_ADDRESS(u16, 4, 2, 0x800FC388)

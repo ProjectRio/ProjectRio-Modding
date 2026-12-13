@@ -67,9 +67,14 @@ typedef struct PauseControl {
     /* 0x223 */ u8 _223[0x23F - 0x223];
     /* 0x23F */ u8 _23F[2];
     /* 0x241 */ u8 _241;
-    /* 0x242 */ s16 _242[9];
-    /* 0x254 */ s16 _254[6];
-    /* 0x260 */ u8 _260;
+    /* 0x242 */ E(s16, FIELDING_POSITION) fieldingPositions[9];
+    /* 0x254 */ s16 pendingPitcher;
+    /* 0x256 */ s16 pendingCatcher;
+    /* 0x258 */ s16 loadingPitcher;
+    /* 0x25A */ s16 loadingCatcher;
+    /* 0x25C */ s16 loadedPitcher;
+    /* 0x25E */ s16 loadedCatcher;
+    /* 0x260 */ E(u8, BOOL) lineupChanged;
     /* 0x261 */ u8 _261[0x264 - 0x261];
 } PauseControl;
 _Static_assert(offsetof(PauseControl, port) == 0x0, "PauseControl.port is not at 0x0");
@@ -115,9 +120,14 @@ _Static_assert(offsetof(PauseControl, _222) == 0x222, "PauseControl._222 is not 
 _Static_assert(offsetof(PauseControl, _223) == 0x223, "PauseControl._223 is not at 0x223");
 _Static_assert(offsetof(PauseControl, _23F) == 0x23F, "PauseControl._23F is not at 0x23F");
 _Static_assert(offsetof(PauseControl, _241) == 0x241, "PauseControl._241 is not at 0x241");
-_Static_assert(offsetof(PauseControl, _242) == 0x242, "PauseControl._242 is not at 0x242");
-_Static_assert(offsetof(PauseControl, _254) == 0x254, "PauseControl._254 is not at 0x254");
-_Static_assert(offsetof(PauseControl, _260) == 0x260, "PauseControl._260 is not at 0x260");
+_Static_assert(offsetof(PauseControl, fieldingPositions) == 0x242, "PauseControl.fieldingPositions is not at 0x242");
+_Static_assert(offsetof(PauseControl, pendingPitcher) == 0x254, "PauseControl.pendingPitcher is not at 0x254");
+_Static_assert(offsetof(PauseControl, pendingCatcher) == 0x256, "PauseControl.pendingCatcher is not at 0x256");
+_Static_assert(offsetof(PauseControl, loadingPitcher) == 0x258, "PauseControl.loadingPitcher is not at 0x258");
+_Static_assert(offsetof(PauseControl, loadingCatcher) == 0x25A, "PauseControl.loadingCatcher is not at 0x25A");
+_Static_assert(offsetof(PauseControl, loadedPitcher) == 0x25C, "PauseControl.loadedPitcher is not at 0x25C");
+_Static_assert(offsetof(PauseControl, loadedCatcher) == 0x25E, "PauseControl.loadedCatcher is not at 0x25E");
+_Static_assert(offsetof(PauseControl, lineupChanged) == 0x260, "PauseControl.lineupChanged is not at 0x260");
 _Static_assert(offsetof(PauseControl, _261) == 0x261, "PauseControl._261 is not at 0x261");
 
 #define pauseControl VAR_ADDRESS(PauseControl, 0x80895D70)

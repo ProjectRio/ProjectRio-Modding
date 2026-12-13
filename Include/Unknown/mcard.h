@@ -33,6 +33,7 @@ _Static_assert(offsetof(McardRequest, _0F) == 0xF, "McardRequest._0F is not at 0
 _Static_assert(offsetof(McardRequest, callbackArg) == 0x14, "McardRequest.callbackArg is not at 0x14");
 _Static_assert(offsetof(McardRequest, flags) == 0x18, "McardRequest.flags is not at 0x18");
 
+static inline void mcardInit(void) { ((void(*)(void))0x800ACD44)(); }
 static inline void memoryCardRelatedFunction(McardRequest* req, int arg1, u64 serialNo) { ((void(*)(McardRequest*, int, u64))0x800AAEE4)(req, arg1, serialNo); }
 void processBannerImage(const char* fileName, void* banner, s32 bannerSize, void* icon, s32 iconSize,
                         u32 iconSpeed, u32 animType, const char* title, const char* comment, s32 blocks);

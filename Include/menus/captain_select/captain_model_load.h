@@ -12,5 +12,6 @@
 #include "Include/mssbTypes.h"
 
 static inline void captainSelectLoadScreen(void) { ((void(*)(void))0x80658050)(); }
+static inline void captainSelect_setShowModelOnLoad(int port, int value) { ((void(*)(int, int))0x80655ADC)(port, value); }
 
 #endif // !__MENUS_CAPTAIN_SELECT_CAPTAIN_MODEL_LOAD_H_

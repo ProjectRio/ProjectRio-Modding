@@ -37,10 +37,10 @@ static inline void fn_3_E6684(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyF
 static inline void fn_3_E671C(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x807257B0)(obj); }
 static inline void fn_3_E6798(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x8072582C)(obj); }
 static inline void fn_3_E67F4(void) { ((void(*)(void))0x80725888)(); }
-static inline void fn_3_E68A8(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x8072593C)(obj); }
+static inline void fn_3_E68A8(struct _StadiumObject* object) { ((void(*)(struct _StadiumObject*))0x8072593C)(object); }
 static inline void fn_3_E698C(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x80725A20)(obj); }
-static inline void fn_3_E6A48(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x80725ADC)(obj); }
-static inline void fn_3_E6D90(struct _ToyFieldObj* obj) { ((void(*)(struct _ToyFieldObj*))0x80725E24)(obj); }
+static inline void fn_3_E6A48(struct _StadiumObject* object) { ((void(*)(struct _StadiumObject*))0x80725ADC)(object); }
+static inline void fn_3_E6D90(struct _StadiumObject* object) { ((void(*)(struct _StadiumObject*))0x80725E24)(object); }
 static inline void fn_3_E7350(void) { ((void(*)(void))0x807263E4)(); }
 static inline void fn_3_E7364(int idx) { ((void(*)(int))0x807263F8)(idx); }
 struct _StadiumDrawOrder;

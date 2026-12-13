@@ -12,7 +12,7 @@
 #include "Include/mssbTypes.h"
 #include "Include/Dolphin/vec.h"
 
-static inline s8 fn_2_44F14(s32 charID) { return ((s8(*)(s32))0x80683FA8)(charID); }
+static inline s32 fn_2_44F14(s32 charID) { return ((s32(*)(s32))0x80683FA8)(charID); }
 static inline BOOL fn_2_44F34(s32 charID) { return ((BOOL(*)(s32))0x80683FC8)(charID); }
 static inline void fn_2_44F64(void) { ((void(*)(void))0x80683FF8)(); }
 static inline void fn_2_450E4(void) { ((void(*)(void))0x80684178)(); }

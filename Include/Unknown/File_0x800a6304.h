@@ -6,7 +6,29 @@
 #include <stddef.h>   // size_t/wchar_t: the toolchain's widths, not the decomp's
 #include <stdarg.h>   // va_list: the decomp's own stdarg.h headers are not in include/
 #include "CGecko/Common.h"
+#ifndef __FILE_0x800A6304_H_
+#define __FILE_0x800A6304_H_
+
 #include "Include/types.h"
+
+typedef struct
+{
+    u32 _00; // 00
+    u32 _04; // 04
+} lbl_803C6780_inner_struct;
+
+typedef struct
+{
+    u32 tempValue;  // 000
+    u32 count1;     // 004
+    u32 count2;     // 008
+    lbl_803C6780_inner_struct values1[0x20]; // 00C
+    lbl_803C6780_inner_struct values2[0x20]; // 10C
+} lbl_803C6780_struct;
+
+#define lbl_803C6780 VAR_ADDRESS(lbl_803C6780_struct, 0x803C6780)
 
 // [unresolved] void fn_800A64AC(void);
 static inline void fn_800A648C(void) { ((void(*)(void))0x800A648C)(); }
+
+#endif

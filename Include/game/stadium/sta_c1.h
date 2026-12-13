@@ -51,9 +51,9 @@ static inline void fn_3_C4CF4(struct _CastleFlameEmitter* emitter, u8 group) { (
 static inline BOOL fn_3_C4F00(struct _CastleFireballEmitter* handle) { return ((BOOL(*)(struct _CastleFireballEmitter*))0x80703F94)(handle); }
 static inline void fn_3_C5304(struct _CastleFireballEmitter* handle, StadiumObject* obj) { ((void(*)(struct _CastleFireballEmitter*, StadiumObject*))0x80704398)(handle, obj); }
 static inline void fn_3_C54D0(StadiumObject* obj) { ((void(*)(StadiumObject*))0x80704564)(obj); }
-static inline void fn_3_C56E8(StadiumObject* obj) { ((void(*)(StadiumObject*))0x8070477C)(obj); }
+static inline void preDrawCastleFireballParticles(StadiumObject* obj) { ((void(*)(StadiumObject*))0x8070477C)(obj); }
 static inline void fn_3_C597C(s32 objIndex) { ((void(*)(s32))0x80704A10)(objIndex); }
-static inline BOOL castleFireballMaybe(StadiumObject* obj) { return ((BOOL(*)(StadiumObject*))0x80704D74)(obj); }
+E(u8, BOOL) castleFireballMaybe(struct _CastleFireObj* fire);
 static inline void bowserCastleRelated(void) { ((void(*)(void))0x80704E70)(); }
 E(u8, BOOL) fn_3_C625C(StadiumObject* obj);
 static inline void flameControl(struct _CastleFireObj* fire) { ((void(*)(struct _CastleFireObj*))0x80705464)(fire); }
@@ -63,9 +63,9 @@ static inline void thwomp_bounceOffSoundAndVisualFx(void) { ((void(*)(void))0x80
 static inline BOOL thwomp_smokeRelated(struct _CastleSmokeEmitter* smoke) { return ((BOOL(*)(struct _CastleSmokeEmitter*))0x8070664C)(smoke); }
 static inline void fn_3_C77AC(struct _CastleFireballEmitter* handle, StadiumObject* obj) { ((void(*)(struct _CastleFireballEmitter*, StadiumObject*))0x80706840)(handle, obj); }
 static inline void thwomp_slamControl(struct _CastleThwompObj* thwomp) { ((void(*)(struct _CastleThwompObj*))0x80706AA0)(thwomp); }
-static inline void fn_3_C805C(s32* idx, s32* count) { ((void(*)(s32*, s32*))0x807070F0)(idx, count); }
+static inline void processThwompBoundingBoxes(s32* idx, s32* count) { ((void(*)(s32*, s32*))0x807070F0)(idx, count); }
 static inline TriangleGroup* fn_3_C823C(int offset, Mtx m) { return ((TriangleGroup*(*)(int, Mtx))0x807072D0)(offset, m); }
-static inline void fn_3_C82B4(void) { ((void(*)(void))0x80707348)(); }
+static inline void initBowserCastleCollisionBoxes(void) { ((void(*)(void))0x80707348)(); }
 static inline void loadBowserCastle(void** files) { ((void(*)(void**))0x807076E4)(files); }
 
 #endif // !__GAME_STADIUM_STA_C1_H_

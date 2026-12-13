@@ -17,17 +17,13 @@
 typedef struct {
     /* 0x00 */ void (*unk0)(s32);
     /* 0x04 */ Vec pos;
-    /* 0x10 */ f32 unk10;
-    /* 0x14 */ f32 unk14;
-    /* 0x18 */ f32 unk18;
+    /* 0x10 */ Vec rotation;
     /* 0x1C */ u8 _pad0[0x26 - 0x1C];
     /* 0x26 */ u8 unk26;
     /* 0x27 */ u8 _pad1;
 } Rep0DERec28; // size 0x28
 _Static_assert(offsetof(Rep0DERec28, pos) == 0x4, "Rep0DERec28.pos is not at 0x4");
-_Static_assert(offsetof(Rep0DERec28, unk10) == 0x10, "Rep0DERec28.unk10 is not at 0x10");
-_Static_assert(offsetof(Rep0DERec28, unk14) == 0x14, "Rep0DERec28.unk14 is not at 0x14");
-_Static_assert(offsetof(Rep0DERec28, unk18) == 0x18, "Rep0DERec28.unk18 is not at 0x18");
+_Static_assert(offsetof(Rep0DERec28, rotation) == 0x10, "Rep0DERec28.rotation is not at 0x10");
 _Static_assert(offsetof(Rep0DERec28, _pad0) == 0x1C, "Rep0DERec28._pad0 is not at 0x1C");
 _Static_assert(offsetof(Rep0DERec28, unk26) == 0x26, "Rep0DERec28.unk26 is not at 0x26");
 _Static_assert(offsetof(Rep0DERec28, _pad1) == 0x27, "Rep0DERec28._pad1 is not at 0x27");
@@ -61,20 +57,6 @@ _Static_assert(offsetof(Rep0DEMtxBlock, unk48) == 0x48, "Rep0DEMtxBlock.unk48 is
 _Static_assert(offsetof(Rep0DEMtxBlock, unk54) == 0x54, "Rep0DEMtxBlock.unk54 is not at 0x54");
 _Static_assert(sizeof(Rep0DEMtxBlock) == 0x5C, "sizeof(Rep0DEMtxBlock) is not 0x5C");
 
-typedef struct {
-    /* 0x000 */ s16 cells[4][30][3];
-    /* 0x2D0 */ s16 unk2D0[6];
-    /* 0x2DC */ s16 unk2DC[6];
-    /* 0x2E8 */ s16 unk2E8[5][8];
-    /* 0x338 */ s8 unk338[4];
-} Rep0DELayout; // size 0x33C
-_Static_assert(offsetof(Rep0DELayout, cells) == 0x0, "Rep0DELayout.cells is not at 0x0");
-_Static_assert(offsetof(Rep0DELayout, unk2D0) == 0x2D0, "Rep0DELayout.unk2D0 is not at 0x2D0");
-_Static_assert(offsetof(Rep0DELayout, unk2DC) == 0x2DC, "Rep0DELayout.unk2DC is not at 0x2DC");
-_Static_assert(offsetof(Rep0DELayout, unk2E8) == 0x2E8, "Rep0DELayout.unk2E8 is not at 0x2E8");
-_Static_assert(offsetof(Rep0DELayout, unk338) == 0x338, "Rep0DELayout.unk338 is not at 0x338");
-_Static_assert(sizeof(Rep0DELayout) == 0x33C, "sizeof(Rep0DELayout) is not 0x33C");
-
 // [unresolved] extern HugeAnimStruct *lbl_2_bss_340140;
 // [unresolved] extern Rep0DEMtxBlock lbl_2_bss_1A81D4;
 #define drawBufferIndex VAR_ADDRESS(u8, 0x803CBBC0)
@@ -82,7 +64,6 @@ _Static_assert(sizeof(Rep0DELayout) == 0x33C, "sizeof(Rep0DELayout) is not 0x33C
 // [unresolved] extern f32 lbl_2_bss_B29C;
 #define lbl_2_data_2E9C4 VAR_ADDRESS(f32*, 0x80705A04)
 #define lbl_2_data_2E944 VAR_ADDRESS(f32*, 0x80705984)
-#define lbl_2_data_2E608 VAR_ADDRESS(Rep0DELayout, 0x80705648)
 #define lbl_2_data_2E9E8 VAR_ADDRESS(Vec, 0x80705A28)
 #define lbl_2_data_2E9DC VAR_ADDRESS(f32*, 0x80705A1C)
 // [unresolved] extern f32 lbl_2_bss_B2A0;
@@ -91,14 +72,6 @@ _Static_assert(sizeof(Rep0DELayout) == 0x33C, "sizeof(Rep0DELayout) is not 0x33C
 // [unresolved] extern u8 lbl_2_bss_B2A4;
 // [unresolved] extern u8 lbl_2_bss_B2A5;
 
-#ifndef CGECKO_FN_fn_2_48D54
-#define CGECKO_FN_fn_2_48D54
-static inline void fn_2_48D54(void) { ((void(*)(void))0x80687DE8)(); }
-#endif
-#ifndef CGECKO_FN_fn_2_4A1E8
-#define CGECKO_FN_fn_2_4A1E8
-static inline f32 fn_2_4A1E8(f32 z) { return ((f32(*)(f32))0x8068927C)(z); }
-#endif
 static inline void fn_2_190DC(void* table, void* view) { ((void(*)(void*, void*))0x80658170)(table, view); }
 
 static inline void fn_2_8563C(Rep0DEMtxBlock* self) { ((void(*)(Rep0DEMtxBlock*))0x806C46D0)(self); }
@@ -117,6 +90,6 @@ static inline void fn_2_870D4(f32 arg) { ((void(*)(f32))0x806C6168)(arg); }
 static inline void fn_2_87114(void) { ((void(*)(void))0x806C61A8)(); }
 static inline void fn_2_87118(void) { ((void(*)(void))0x806C61AC)(); }
 static inline void fn_2_87350(void) { ((void(*)(void))0x806C63E4)(); }
-static inline void fn_2_87654(s32 unused, s32 start, s32 count, s32 a, s32 b) { ((void(*)(s32, s32, s32, s32, s32))0x806C66E8)(unused, start, count, a, b); }
+static inline void fn_2_87654(void* unused, s32 start, s32 count, int animation, int skin) { ((void(*)(void*, s32, s32, int, int))0x806C66E8)(unused, start, count, animation, skin); }
 
 #endif // !__MENUS_REP_0DE0_H_

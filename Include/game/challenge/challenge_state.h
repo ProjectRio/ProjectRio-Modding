@@ -10,6 +10,7 @@
 #define __CHALLENGE_STATE_H_
 
 #include "Include/mssbTypes.h"
+#include "Include/game/challenge/challenge_items.h"
 
 #define STAR_MISSIONS_PER_CHARACTER 10
 
@@ -115,18 +116,23 @@ _Static_assert(sizeof(SavedChallengeSlot) == 0x6, "sizeof(SavedChallengeSlot) is
 // Whole Challenge-mode state block: per-character star mission tracking, then lineup and scout flag state.
 typedef struct _ChallengeState {
     /*0x0000*/ ChallengeTrackingStruct characters[54];
-    /*0x0AF8*/ u8 _0AF8[0x16C0 - 0xAF8];
+    /*0x0AF8*/ u8 _0AF8[0x1606 - 0xAF8];
+    /*0x1606*/ s8 _1606;
+    /*0x1607*/ u8 _1607[0x16C0 - 0x1607];
     /*0x16C0*/ s16 _16C0; // menus write 0x30 / 0x32 / 0x12 here, mirrored into _16C2
     /*0x16C2*/ s16 _16C2; // tested against 0x2A in the same conditions as captainSelectedID[1] == CHAR_ID_BOWSER
     /*0x16C4*/ u8 _16C4[0x40B8 - 0x16C4];
     /*0x40B8*/ SavedChallengeSlot savedLineup[9];
-    /*0x40EE*/ u8 _40EE[0x43C0 - 0x40EE];
+    /*0x40EE*/ u8 _40EE[0x43BC - 0x40EE];
+    /*0x43BC*/ s16 _43BC; // the save check rejects values outside 0..1000
+    /*0x43BE*/ u8 _43BE[0x43C0 - 0x43BE];
     /*0x43C0*/ s16 scoutTargetTrackerIdx; // characters[] index of the character the current scout mission is about
     /*0x43C2*/ s8 _43C2[0x43D6 - 0x43C2]; // flags indexed by menu entry (== 1 shows the entry)
     /*0x43D6*/ u8 charIsSuperstar[54]; // indexed by CHAR_ID; challenge-mode counterpart of superstarUnlocked
     /*0x440C*/ u8 _440C[0x4415 - 0x440C];
     /*0x4415*/ u8 difficulty; // row of the scout flag max tables and the CPU star buff tables
-    /*0x4416*/ u8 _4416[0x441C - 0x4416];
+    /*0x4416*/ u8 _4416[0x441B - 0x4416];
+    /*0x441B*/ u8 _441B;
     /*0x441C*/ E(u8, CHALLENGE_CAPTAIN) captain; // column of the scout flag max tables
     /*0x441D*/ E(u8, CHAR_ID) captainCharID;
     /*0x441E*/ E(u8, CHALLENGE_CAPTAIN) opponentCaptain;
@@ -135,7 +141,14 @@ typedef struct _ChallengeState {
     /*0x4422*/ u8 stage; // column of challengeIntermediateStarBUffs_CPU; >= 4 / >= 5 gate the Bowser fight handling
     /*0x4423*/ u8 _4423[0x4445 - 0x4423];
     /*0x4445*/ u8 resumeSavedTeams;
-    /*0x4446*/ u8 _4446[0x444D - 0x4446];
+    /*0x4446*/ union {
+        u8 _4446[0x444D - 0x4446];
+        struct {
+            u8 _4446Pad[0x444B - 0x4446];
+            /*0x444B*/ E(s8, CHALLENGE_SHOP_ITEM) currentShopItem; // -1 if none
+            /*0x444C*/ E(s8, CHALLENGE_SHOP_ITEM) previousShopItem;
+        };
+    };
     /*0x444D*/ E(u8, BOOL) recruitedChar[54];
     /*0x4483*/ u8 _4483[0x44B9 - 0x4483];
     /*0x44B9*/ s8 _44B9[54]; // indexed by CHAR_ID; menus compare it with 1
@@ -147,17 +160,22 @@ typedef struct _ChallengeState {
 } ChallengeState; // size: 0x4508
 _Static_assert(offsetof(ChallengeState, characters) == 0x0, "ChallengeState.characters is not at 0x0");
 _Static_assert(offsetof(ChallengeState, _0AF8) == 0xAF8, "ChallengeState._0AF8 is not at 0xAF8");
+_Static_assert(offsetof(ChallengeState, _1606) == 0x1606, "ChallengeState._1606 is not at 0x1606");
+_Static_assert(offsetof(ChallengeState, _1607) == 0x1607, "ChallengeState._1607 is not at 0x1607");
 _Static_assert(offsetof(ChallengeState, _16C0) == 0x16C0, "ChallengeState._16C0 is not at 0x16C0");
 _Static_assert(offsetof(ChallengeState, _16C2) == 0x16C2, "ChallengeState._16C2 is not at 0x16C2");
 _Static_assert(offsetof(ChallengeState, _16C4) == 0x16C4, "ChallengeState._16C4 is not at 0x16C4");
 _Static_assert(offsetof(ChallengeState, savedLineup) == 0x40B8, "ChallengeState.savedLineup is not at 0x40B8");
 _Static_assert(offsetof(ChallengeState, _40EE) == 0x40EE, "ChallengeState._40EE is not at 0x40EE");
+_Static_assert(offsetof(ChallengeState, _43BC) == 0x43BC, "ChallengeState._43BC is not at 0x43BC");
+_Static_assert(offsetof(ChallengeState, _43BE) == 0x43BE, "ChallengeState._43BE is not at 0x43BE");
 _Static_assert(offsetof(ChallengeState, scoutTargetTrackerIdx) == 0x43C0, "ChallengeState.scoutTargetTrackerIdx is not at 0x43C0");
 _Static_assert(offsetof(ChallengeState, _43C2) == 0x43C2, "ChallengeState._43C2 is not at 0x43C2");
 _Static_assert(offsetof(ChallengeState, charIsSuperstar) == 0x43D6, "ChallengeState.charIsSuperstar is not at 0x43D6");
 _Static_assert(offsetof(ChallengeState, _440C) == 0x440C, "ChallengeState._440C is not at 0x440C");
 _Static_assert(offsetof(ChallengeState, difficulty) == 0x4415, "ChallengeState.difficulty is not at 0x4415");
 _Static_assert(offsetof(ChallengeState, _4416) == 0x4416, "ChallengeState._4416 is not at 0x4416");
+_Static_assert(offsetof(ChallengeState, _441B) == 0x441B, "ChallengeState._441B is not at 0x441B");
 _Static_assert(offsetof(ChallengeState, captain) == 0x441C, "ChallengeState.captain is not at 0x441C");
 _Static_assert(offsetof(ChallengeState, captainCharID) == 0x441D, "ChallengeState.captainCharID is not at 0x441D");
 _Static_assert(offsetof(ChallengeState, opponentCaptain) == 0x441E, "ChallengeState.opponentCaptain is not at 0x441E");
@@ -166,7 +184,6 @@ _Static_assert(offsetof(ChallengeState, _4420) == 0x4420, "ChallengeState._4420 
 _Static_assert(offsetof(ChallengeState, stage) == 0x4422, "ChallengeState.stage is not at 0x4422");
 _Static_assert(offsetof(ChallengeState, _4423) == 0x4423, "ChallengeState._4423 is not at 0x4423");
 _Static_assert(offsetof(ChallengeState, resumeSavedTeams) == 0x4445, "ChallengeState.resumeSavedTeams is not at 0x4445");
-_Static_assert(offsetof(ChallengeState, _4446) == 0x4446, "ChallengeState._4446 is not at 0x4446");
 _Static_assert(offsetof(ChallengeState, recruitedChar) == 0x444D, "ChallengeState.recruitedChar is not at 0x444D");
 _Static_assert(offsetof(ChallengeState, _4483) == 0x4483, "ChallengeState._4483 is not at 0x4483");
 _Static_assert(offsetof(ChallengeState, _44B9) == 0x44B9, "ChallengeState._44B9 is not at 0x44B9");

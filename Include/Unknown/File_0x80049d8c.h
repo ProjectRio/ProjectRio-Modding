@@ -11,6 +11,6 @@
 
 #include "Include/mssbTypes.h"
 
-static inline void gameSettingsLeftRightPressed(int direction, u8 idx) { ((void(*)(int, u8))0x80049D8C)(direction, idx); }
+static inline void gameSettingsLeftRightPressed(u8 direction, int idx) { ((void(*)(u8, int))0x80049D8C)(direction, idx); }
 
 #endif // !__UNKNOWN_FILE_0X80049D8C_H_

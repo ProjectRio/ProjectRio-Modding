@@ -30,9 +30,8 @@
 #define MSSB_CONTEXT_MENUS 1
 #endif
 
-/* ---- functions (4) ---- */
+/* ---- functions (3) ---- */
 #define captainSelect_getShowModelOnLoad_ADDR 0x80655AC8  // size 0x14
-#define captainSelect_setShowModelOnLoad_ADDR 0x80655ADC  // size 0x14
 #define captainSelect_isModelVisible_ADDR     0x80655AF0  // size 0x18
 #define captainSelect_setModelVisible_ADDR    0x80655B08  // size 0x24
 
@@ -42,7 +41,7 @@
 #define jumptable_2_data_100_ADDR                  0x806D7140  // size 0x28
 #define currentMenuSoundEffectVoice_ADDR           0x806D7174  // size 0x4
 #define pCurrentScreenControlFunction_ADDR         0x806D7178  // size 0x48
-#define MenuCommonTexFiles_mainMenu_ADDR           0x806D7484  // size 0x100
+#define MenuCommonTexFiles_mainMenu_ADDR           0x806D7484  // size 0x10
 #define jumptable_2_data_624_ADDR                  0x806D7664  // size 0x1C
 #define jumptable_2_data_640_ADDR                  0x806D7680  // size 0x1C
 #define jumptable_2_data_65C_ADDR                  0x806D769C  // size 0x1C

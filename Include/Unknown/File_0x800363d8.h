@@ -14,7 +14,9 @@
 // What fn_8000CEF0 fills in for one frame of a layout element. The callers' stack frames put the
 // size between 0x4C and 0x54 bytes; rep_7730 fn_1_25F98's frame pins it at 0x50.
 typedef struct LayoutFrameInfo {
-    /* 0x00 */ u8 _00[0x6];
+    /* 0x00 */ u8 _00[0x4];
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 _05;
     /* 0x06 */ u16 textureIndex;
     /* 0x08 */ u8 _08[0xC];
     /* 0x14 */ s16 x;
@@ -24,6 +26,8 @@ typedef struct LayoutFrameInfo {
     /* 0x20 */ u8 _20[0x30];
 } LayoutFrameInfo;
 _Static_assert(offsetof(LayoutFrameInfo, _00) == 0x0, "LayoutFrameInfo._00 is not at 0x0");
+_Static_assert(offsetof(LayoutFrameInfo, unk4) == 0x4, "LayoutFrameInfo.unk4 is not at 0x4");
+_Static_assert(offsetof(LayoutFrameInfo, _05) == 0x5, "LayoutFrameInfo._05 is not at 0x5");
 _Static_assert(offsetof(LayoutFrameInfo, textureIndex) == 0x6, "LayoutFrameInfo.textureIndex is not at 0x6");
 _Static_assert(offsetof(LayoutFrameInfo, _08) == 0x8, "LayoutFrameInfo._08 is not at 0x8");
 _Static_assert(offsetof(LayoutFrameInfo, x) == 0x14, "LayoutFrameInfo.x is not at 0x14");

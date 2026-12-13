@@ -13,8 +13,162 @@
 #include "Include/Dolphin/mtx.h"
 #include "Include/Unknown/File_0x80009e94.h"
 
-static inline void fn_8000A0AC(void* out, f32 t, u8* a, u8* b) { ((void(*)(void*, f32, u8*, u8*))0x8000A0AC)(out, t, a, b); }
-static inline u32 fn_8000A3EC(Mtx dest, Mtx outBuf, u8* c, u8* d, void* ctx, f32 t, f32 s) { return ((u32(*)(Mtx, Mtx, u8*, u8*, void*, f32, f32))0x8000A3EC)(dest, outBuf, c, d, ctx, t, s); }
-static inline void interpolatePointsBezier_Vec2s(void* dst, s16* p0, s16* p1, s16* p2, s16* p3, u32 mode, f32 t) { ((void(*)(void*, s16*, s16*, s16*, s16*, u32, f32))0x8000A1E8)(dst, p0, p1, p2, p3, mode, t); }
+typedef struct Vec2s {
+    /* 0x0 */ s16 x;
+    /* 0x2 */ s16 y;
+} Vec2s;
+_Static_assert(offsetof(Vec2s, x) == 0x0, "Vec2s.x is not at 0x0");
+_Static_assert(offsetof(Vec2s, y) == 0x2, "Vec2s.y is not at 0x2");
+
+typedef struct Vec2l {
+    /* 0x0 */ s32 x;
+    /* 0x4 */ s32 y;
+} Vec2l;
+_Static_assert(offsetof(Vec2l, x) == 0x0, "Vec2l.x is not at 0x0");
+_Static_assert(offsetof(Vec2l, y) == 0x4, "Vec2l.y is not at 0x4");
+
+/* An RGBA colour, compared as a word and blended by channel. */
+typedef union UIColor {
+    u32 rgba;
+    u8 channels[4];
+} UIColor;
+
+#define UI_SCALE_ONE 1024.0f       // a record's scale of 1.0
+#define UI_ANGLE_FULL_TURN 4096.0f // a record's angle units in one turn
+
+/* UIKeyframe.mode: 0 draws nothing, 1 a quad, 2 a disc, 3 another element and 4 to 7 a textured sprite. */
+#define UI_KEYFRAME_DISC 2
+
+/* UIKeyframe.renderMode: the colour channels are multiplied by alpha. */
+#define UI_RENDER_PREMULTIPLIED 2
+
+/* One keyframe of a menu, background or HUD element. fn_8000CEF0 hands out the same record as a
+ * LayoutFrameInfo. */
+typedef struct UIKeyframe {
+    /* 0x00 */ u16 type; // low 15 bits: how the record is stored
+    /* 0x02 */ u16 time;
+    /* 0x04 */ u8 mode; // UI_KEYFRAME_x
+    /* 0x05 */ u8 renderMode;
+    /* 0x06 */ u16 textureIndex; // mode 3: the element to draw
+    /* 0x08 */ u8 flag80 : 1;
+    u8 flag40 : 1;
+    u8 flag20 : 1;
+    u8 onPath : 1; // the position comes from fn_8000A0AC
+    u8 useCallback : 1;
+    u8 cornerColors : 1; // one colour per corner, not one for all four
+    u8 flag02 : 1;
+    u8 flag01 : 1;
+    /* 0x09 */ u8 _09[0x3];
+    /* 0x0C */ Vec2s scale;
+    /* 0x10 */ Vec2s pivot;
+    /* 0x14 */ Vec2s pos;
+    /* 0x18 */ s16 z;
+    /* 0x1A */ s16 _1A;
+    /* 0x1C */ union {
+        struct {
+            /* 0x1C */ UIColor colors[4];
+            /* 0x2C */ s16 rot[3];
+            /* 0x32 */ u8 _32[0x2];
+            /* 0x34 */ Vec2s pathPoints[2]; // control points of the path into and out of this keyframe
+            /* 0x3C */ u8 _3C[0x4];
+            /* 0x40 */ s16 rect[8];
+        } sprite;
+        struct {
+            /* 0x1C */ u16 unk1C;
+            /* 0x1E */ u16 segments;
+            /* 0x20 */ UIColor colors[2];
+            /* 0x28 */ u8 radius;
+            /* 0x29 */ u8 _29;
+            /* 0x2A */ u8 arcSegments;
+            /* 0x2B */ u8 _2B;
+            /* 0x2C */ s16 rot[3];
+            /* 0x32 */ u8 _32[0x2];
+            /* 0x34 */ Vec2s pathPoints[2];
+        } disc;
+    } u;
+} UIKeyframe; // size 0x50
+_Static_assert(offsetof(UIKeyframe, type) == 0x0, "UIKeyframe.type is not at 0x0");
+_Static_assert(offsetof(UIKeyframe, time) == 0x2, "UIKeyframe.time is not at 0x2");
+_Static_assert(offsetof(UIKeyframe, mode) == 0x4, "UIKeyframe.mode is not at 0x4");
+_Static_assert(offsetof(UIKeyframe, renderMode) == 0x5, "UIKeyframe.renderMode is not at 0x5");
+_Static_assert(offsetof(UIKeyframe, textureIndex) == 0x6, "UIKeyframe.textureIndex is not at 0x6");
+_Static_assert(offsetof(UIKeyframe, _09) == 0x9, "UIKeyframe._09 is not at 0x9");
+_Static_assert(offsetof(UIKeyframe, scale) == 0xC, "UIKeyframe.scale is not at 0xC");
+_Static_assert(offsetof(UIKeyframe, pivot) == 0x10, "UIKeyframe.pivot is not at 0x10");
+_Static_assert(offsetof(UIKeyframe, pos) == 0x14, "UIKeyframe.pos is not at 0x14");
+_Static_assert(offsetof(UIKeyframe, z) == 0x18, "UIKeyframe.z is not at 0x18");
+_Static_assert(offsetof(UIKeyframe, _1A) == 0x1A, "UIKeyframe._1A is not at 0x1A");
+_Static_assert(sizeof(UIKeyframe) == 0x50, "sizeof(UIKeyframe) is not 0x50");
+
+/* UIAnimRecord.drawOp: 0 draws nothing, 1 a quad in one colour, 2 a quad with a colour per corner,
+ * 3 a disc, 4 a textured sprite and 5 another element. */
+#define UI_DRAW_QUAD_CORNER_COLORS 2
+#define UI_DRAW_DISC 3
+
+/* One keyframe in the layouts that triggerDefaultHUDAction plays. */
+typedef struct UIAnimRecord {
+    /* 0x00 */ u8 renderMode : 4;
+    u8 drawOp : 4; // UI_DRAW_x
+    /* 0x01 */ u8 flag80 : 1;
+    u8 flag40 : 1;
+    u8 flag20 : 1;
+    u8 flag10 : 1;
+    u8 onPath : 1; // the position comes from interpolatePointsBezier_Vec2s
+    u8 useCallback : 1;
+    u8 turnsAboutY : 1; // rot turns about Y, not Z
+    u8 flag01 : 1;
+    /* 0x02 */ u16 index; // drawOp 2: the row of the colour table; 5: the element to draw
+    /* 0x04 */ Vec2s pos;
+    /* 0x08 */ UIColor color;
+    /* 0x0C */ u16 time;
+    /* 0x0E */ s16 rot;
+    /* 0x10 */ Vec2s scale;
+    /* 0x14 */ Vec2s pivot;
+    /* 0x18 */ union {
+        Vec2s corners[4];
+        struct {
+            /* 0x18 */ u16 radius;
+            /* 0x1A */ u16 segments;
+            /* 0x1C */ u32 colors[2];
+            /* 0x24 */ u8 _24[0x2];
+            /* 0x26 */ u8 arcSegments;
+            /* 0x27 */ u8 _27;
+        } disc;
+    } u;
+} UIAnimRecord; // size 0x28
+_Static_assert(offsetof(UIAnimRecord, index) == 0x2, "UIAnimRecord.index is not at 0x2");
+_Static_assert(offsetof(UIAnimRecord, pos) == 0x4, "UIAnimRecord.pos is not at 0x4");
+_Static_assert(offsetof(UIAnimRecord, color) == 0x8, "UIAnimRecord.color is not at 0x8");
+_Static_assert(offsetof(UIAnimRecord, time) == 0xC, "UIAnimRecord.time is not at 0xC");
+_Static_assert(offsetof(UIAnimRecord, rot) == 0xE, "UIAnimRecord.rot is not at 0xE");
+_Static_assert(offsetof(UIAnimRecord, scale) == 0x10, "UIAnimRecord.scale is not at 0x10");
+_Static_assert(offsetof(UIAnimRecord, pivot) == 0x14, "UIAnimRecord.pivot is not at 0x14");
+_Static_assert(sizeof(UIAnimRecord) == 0x28, "sizeof(UIAnimRecord) is not 0x28");
+
+typedef struct UIColorTable {
+    /* 0x0 */ u8 _0[0x4];
+    /* 0x4 */ UIColor rows[1][4];
+} UIColorTable;
+_Static_assert(offsetof(UIColorTable, _0) == 0x0, "UIColorTable._0 is not at 0x0");
+_Static_assert(offsetof(UIColorTable, rows) == 0x4, "UIColorTable.rows is not at 0x4");
+
+/* The blended values of two records. A disc is drawn between a radius of 128 and discRadius. */
+typedef struct UIDrawBlock {
+    /* 0x00 */ Vec2l corners[4];
+    /* 0x20 */ UIColor colors[4];
+    /* 0x30 */ f32 discRadius;
+    /* 0x34 */ u16 discSegments;   // in a full circle
+    /* 0x36 */ u8 discArcSegments; // drawn; 0 = the full circle
+} UIDrawBlock;
+_Static_assert(offsetof(UIDrawBlock, corners) == 0x0, "UIDrawBlock.corners is not at 0x0");
+_Static_assert(offsetof(UIDrawBlock, colors) == 0x20, "UIDrawBlock.colors is not at 0x20");
+_Static_assert(offsetof(UIDrawBlock, discRadius) == 0x30, "UIDrawBlock.discRadius is not at 0x30");
+_Static_assert(offsetof(UIDrawBlock, discSegments) == 0x34, "UIDrawBlock.discSegments is not at 0x34");
+_Static_assert(offsetof(UIDrawBlock, discArcSegments) == 0x36, "UIDrawBlock.discArcSegments is not at 0x36");
+
+static inline void fn_8000A0AC(Vec2f* out, f32 t, UIKeyframe* from, UIKeyframe* to) { ((void(*)(Vec2f*, f32, UIKeyframe*, UIKeyframe*))0x8000A0AC)(out, t, from, to); }
+static inline void interpolatePointsBezier_Vec2s(Vec2f* out, UIAnimRecord* p0, UIAnimRecord* p1, UIAnimRecord* p2, UIAnimRecord* p3, u32 mode, f32 t) { ((void(*)(Vec2f*, UIAnimRecord*, UIAnimRecord*, UIAnimRecord*, UIAnimRecord*, u32, f32))0x8000A1E8)(out, p0, p1, p2, p3, mode, t); }
+static inline u32 fn_8000A3EC(Mtx dest, UIDrawBlock* out, UIKeyframe* from, UIKeyframe* to, Vec2f* pathPos, f32 t, f32 z) { return ((u32(*)(Mtx, UIDrawBlock*, UIKeyframe*, UIKeyframe*, Vec2f*, f32, f32))0x8000A3EC)(dest, out, from, to, pathPos, t, z); }
+static inline u32 fn_8000AF1C(Mtx dest, UIDrawBlock* out, UIAnimRecord* from, UIAnimRecord* to, UIColorTable* colorTable, Vec2f* pathPos, f32 t) { return ((u32(*)(Mtx, UIDrawBlock*, UIAnimRecord*, UIAnimRecord*, UIColorTable*, Vec2f*, f32))0x8000AF1C)(dest, out, from, to, colorTable, pathPos, t); }
 
 #endif // !__UNKNOWN_FILE_0X8000A0AC_H_

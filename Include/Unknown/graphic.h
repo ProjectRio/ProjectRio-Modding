@@ -22,7 +22,7 @@ _Static_assert(offsetof(DrawCallbackNode, link) == 0x0, "DrawCallbackNode.link i
 
 static inline void drawThreadMain(void) { ((void(*)(void))0x800A7C08)(); }
 
-static inline void initRenderMode(GXRenderModeObj* rmode, u32 fifoSize, u16 overscan) { ((void(*)(GXRenderModeObj*, u32, u16))0x800A80E8)(rmode, fifoSize, overscan); }
+static inline void initRenderMode(GXRenderModeObj* rmode, u32 fifoSize, s32 overscan) { ((void(*)(GXRenderModeObj*, u32, s32))0x800A80E8)(rmode, fifoSize, overscan); }
 
 #ifndef CGECKO_FN_addDrawCallback
 #define CGECKO_FN_addDrawCallback

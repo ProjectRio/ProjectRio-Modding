@@ -27,6 +27,7 @@ typedef struct _AABB_Box {
 
 typedef struct _CollisionBox {
     AABB_Box* boundingBox;
+    struct _TriangleGroup* triangleGroups[];
 } CollisionBox;
 
 typedef struct _UNK_StadiumCollision {
@@ -100,9 +101,9 @@ typedef enum _BALL_COLLISION_TYPE {
 } BALL_COLLISION_TYPE;
 
 static inline BALL_COLLISION_TYPE checkCollision(VecSrcDst* inVec, CollisionStruct* outCollision, int collisionCheckType, BOOL useBallCoords) { return ((BALL_COLLISION_TYPE(*)(VecSrcDst*, CollisionStruct*, int, BOOL))0x8063F9A8)(inVec, outCollision, collisionCheckType, useBallCoords); }
-static inline BALL_COLLISION_TYPE checkStatiumHazardCollisions(VecSrcDst* inVec, CollisionStruct* outCollision, Vec* v) { return ((BALL_COLLISION_TYPE(*)(VecSrcDst*, CollisionStruct*, Vec*))0x8063FB00)(inVec, outCollision, v); }
+static inline BALL_COLLISION_TYPE checkStatiumHazardCollisions(VecSrcDst* inVec, CollisionStruct* outCollision, int* hitObject) { return ((BALL_COLLISION_TYPE(*)(VecSrcDst*, CollisionStruct*, int*))0x8063FB00)(inVec, outCollision, hitObject); }
 BALL_COLLISION_TYPE didCollideWithBoundingBoxes(VecSrcDst* inVec, CollisionStruct* outCollision, CollisionBox* boxes,
-                                                int boxCount);
-static inline bool checkTriangleCollisions(TriangleCollisionStruct* collisionData, TriangleGroup* triangleGroup) { return ((bool(*)(TriangleCollisionStruct*, TriangleGroup*))0x80640174)(collisionData, triangleGroup); }
+                                                s16 boxCount);
+static inline BOOL checkTriangleCollisions(TriangleCollisionStruct* collisionData, TriangleGroup* triangleGroup) { return ((BOOL(*)(TriangleCollisionStruct*, TriangleGroup*))0x80640174)(collisionData, triangleGroup); }
 
 #endif // !__GAME_BALL_COLLISION_PRIMITIVES_H_
