@@ -26,7 +26,7 @@ static inline void autoMovement10_HasBall(int fielderIndex) { ((void(*)(int))0x8
 #endif
 
 static inline void fielderMainFunction(void) { ((void(*)(void))0x80698964)(); }
-static inline void ifCurrentFielderIsTakingOverBaseCovering(int fielderIndex, int autoMovementIndex) { ((void(*)(int, int))0x806988F0)(fielderIndex, autoMovementIndex); }
+static inline void ifCurrentFielderIsTakingOverBaseCovering(s32 fielderIndex, s32 autoMovementIndex) { ((void(*)(s32, s32))0x806988F0)(fielderIndex, autoMovementIndex); }
 
 static inline void knockOut_setPosAndVelo(int fielderIndex) { ((void(*)(int))0x80664278)(fielderIndex); }
 static inline int processFielderKnockout(int fielderIndex, sAng knockOutAngle) { return ((int(*)(int, sAng))0x80664438)(fielderIndex, knockOutAngle); }
@@ -208,7 +208,7 @@ static inline void bobbleDirection(int fielderIndex) { ((void(*)(int))0x8068CCA8
 static inline void findClosestFieldersToLooseBallAndAssignToGoGetIt(void) { ((void(*)(void))0x8068D250)(); }
 static inline void checkForAndHandleLooseBalls(void) { ((void(*)(void))0x8068D6CC)(); }
 static inline void aISetFielderWithBallIndex(void) { ((void(*)(void))0x8068DC58)(); }
-static inline void calcKnockoutCatchStrategy(int fielderIndex, int flag) { ((void(*)(int, int))0x8068E05C)(fielderIndex, flag); }
+static inline void calcKnockoutCatchStrategy(s32 fielderIndex, BOOL flag) { ((void(*)(s32, BOOL))0x8068E05C)(fielderIndex, flag); }
 static inline void setCatcherCatchStrategy_distToLandingSpot(int fielderIndex) { ((void(*)(int))0x8068E598)(fielderIndex); }
 static inline void setFielderCatchStrategy_calcFramesToGetToDropSpot(int fielderIndex) { ((void(*)(int))0x8068EBC8)(fielderIndex); }
 static inline int fielderMovement_findWallBounceInterceptSpot(int fielderIndex, f32* outX, f32* outZ) { return ((int(*)(int, f32*, f32*))0x8068F92C)(fielderIndex, outX, outZ); }

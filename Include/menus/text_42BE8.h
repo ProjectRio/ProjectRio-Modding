@@ -20,6 +20,7 @@ _Static_assert(offsetof(SortEntry, key) == 0x0, "SortEntry.key is not at 0x0");
 _Static_assert(offsetof(SortEntry, value) == 0x4, "SortEntry.value is not at 0x4");
 _Static_assert(sizeof(SortEntry) == 0x8, "sizeof(SortEntry) is not 0x8");
 
+static inline void fn_2_42708(void) { ((void(*)(void))0x8068179C)(); }
 static inline void fn_2_42BE8(void) { ((void(*)(void))0x80681C7C)(); }
 static inline void fn_2_42EB0(void) { ((void(*)(void))0x80681F44)(); }
 static inline void fn_2_42FC8(void) { ((void(*)(void))0x8068205C)(); }

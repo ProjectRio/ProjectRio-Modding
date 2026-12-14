@@ -12,14 +12,16 @@
 #include "Include/mssbTypes.h"
 #include "Include/game/UnknownHomes_Game.h"
 
+struct VecRing;
+
 static inline f32 spline_evaluate(f32 frame, const f32* timings, const f32* values, const f32* curvature, int keyCount) { return ((f32(*)(f32, const f32*, const f32*, const f32*, int))0x80640538)(frame, timings, values, curvature, keyCount); }
-static inline void spline_computeSecondDerivatives(f32* timings, f32* values, f32* curve, s32 count) { ((void(*)(f32*, f32*, f32*, s32))0x806405F0)(timings, values, curve, count); }
+static inline void spline_computeSecondDerivatives(f32* timings, f32* values, f32* curve, int count) { ((void(*)(f32*, f32*, f32*, int))0x806405F0)(timings, values, curve, count); }
 void spline2D_evaluate(f32 frame, VecXZ* out, const f32* valuesX, const f32* valuesZ, const f32* timings,
                 const f32* curvatureX, const f32* curvatureZ, int keyCount);
-static inline void spline2D_build(f32* valuesX, f32* valuesZ, f32* timings, f32* curveX, f32* curveZ, s32 count) { ((void(*)(f32*, f32*, f32*, f32*, f32*, s32))0x80640BB8)(valuesX, valuesZ, timings, curveX, curveZ, count); }
+static inline void spline2D_build(f32* valuesX, f32* valuesZ, f32* timings, f32* curveX, f32* curveZ, int count) { ((void(*)(f32*, f32*, f32*, f32*, f32*, int))0x80640BB8)(valuesX, valuesZ, timings, curveX, curveZ, count); }
 static inline void spline2D_evaluatePoints(f32 frame, VecXZ* outPos, VecXZ* points, int count) { ((void(*)(f32, VecXZ*, VecXZ*, int))0x80641674)(frame, outPos, points, count); }
 static inline void spline3D_evaluate(Vec* out, Vec* points, int count, f32 t) { ((void(*)(Vec*, Vec*, int, f32))0x80641978)(out, points, count, t); }
-static inline void fn_3_2D6C(Vec* out, void* list, int outCount) { ((void(*)(Vec*, void*, int))0x80641E00)(out, list, outCount); }
+static inline void fn_3_2D6C(Vec* out, struct VecRing* list, int outCount) { ((void(*)(Vec*, struct VecRing*, int))0x80641E00)(out, list, outCount); }
 static inline void spline3D_resample(Vec* out, Vec* points, int count, int outCount) { ((void(*)(Vec*, Vec*, int, int))0x806421A0)(out, points, count, outCount); }
 
 #endif // !__GAME_MATH_SPLINE_H_

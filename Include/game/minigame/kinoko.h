@@ -19,7 +19,7 @@ struct _Ribbon;
 static inline void kinoko_pulseTevCallback(void* model, GXTevStageID* stage, GXTexCoordID* coord, GXTexMapID* map, s8* nStages, s8* nCoords) { ((void(*)(void*, GXTevStageID*, GXTexCoordID*, GXTexMapID*, s8*, s8*))0x807A8210)(model, stage, coord, map, nStages, nCoords); }
 static inline void kinoko_updatePulseTexture(void) { ((void(*)(void))0x807A84D0)(); }
 static inline void fn_3_1695A0(void) { ((void(*)(void))0x807A8634)(); }
-static inline void kinoko_startPulseGlow(void* model, u8 alt) { ((void(*)(void*, u8))0x807A8638)(model, alt); }
+static inline void kinoko_startPulseGlow(s8 playerSlot, u8 alt) { ((void(*)(s8, u8))0x807A8638)(playerSlot, alt); }
 static inline void kinoko_initPulseTextures(void) { ((void(*)(void))0x807A8694)(); }
 static inline void kinoko_setupRibbonGX(void) { ((void(*)(void))0x807A8898)(); }
 static inline void kinoko_drawRibbons(void) { ((void(*)(void))0x807A8A18)(); }
@@ -29,7 +29,7 @@ static inline void kinoko_updateRibbons(void) { ((void(*)(void))0x807A9110)(); }
 static inline void kinoko_getBonePos(Vec* pos, s8 bone) { ((void(*)(Vec*, s8))0x807AA51C)(pos, bone); }
 static inline void kinoko_setRibbonHead(struct _RibbonPoint* p, s8 bone, int frame) { ((void(*)(struct _RibbonPoint*, s8, int))0x807AA648)(p, bone, frame); }
 static inline void kinoko_initRibbonHistory(void) { ((void(*)(void))0x807AA918)(); }
-static inline void kinoko_startRibbon(s8 charID) { ((void(*)(s8))0x807AB428)(charID); }
+static inline void kinoko_startRibbon(s8 playerSlot) { ((void(*)(s8))0x807AB428)(playerSlot); }
 static inline void gardenSFXRelated(u8 alt) { ((void(*)(u8))0x807AB4A4)(alt); }
 
 #endif // !__GAME_MINIGAME_KINOKO_H_

@@ -587,6 +587,12 @@ typedef enum {
     /* 0x7 */ PITCHER_ACTION_STATE_HIT_BY_PITCH,
 } PITCHER_ACTION_STATE;
 
+typedef enum _STRIKE_CHECK_PLANE {
+    STRIKE_CHECK_ENTRY,
+    STRIKE_CHECK_EXIT,
+    STRIKE_CHECK_PLANE_COUNT,
+} STRIKE_CHECK_PLANE;
+
 typedef struct _InMemPitcherType {
     /*0x000*/ VecXYZ ballCurrentPosition;
     /*0x00C*/ VecXYZ ballLastPosition;
@@ -605,8 +611,7 @@ typedef struct _InMemPitcherType {
     /*0x074*/ VecXZ centerOfStrikeZone;
     /*0x07C*/ f32 strikeZoneLeft;
     /*0x080*/ f32 strikeZoneRight;
-    /*0x084*/ f32 beginningOfStrikeCheckZ; // 1.05
-    /*0x088*/ f32 endingOfStrikeCheckZ;    // 0.5
+    /*0x084*/ f32 strikeCheckZ[STRIKE_CHECK_PLANE_COUNT];
     /*0x08C*/ VecXZ pitcher;
     /*0x094*/ VecXYZ pitchRelease;
     /*0x0A0*/ f32 pitchLinearInterpolateX;
@@ -727,8 +732,7 @@ _Static_assert(offsetof(InMemPitcherType, pitcherCoord) == 0x6C, "InMemPitcherTy
 _Static_assert(offsetof(InMemPitcherType, centerOfStrikeZone) == 0x74, "InMemPitcherType.centerOfStrikeZone is not at 0x74");
 _Static_assert(offsetof(InMemPitcherType, strikeZoneLeft) == 0x7C, "InMemPitcherType.strikeZoneLeft is not at 0x7C");
 _Static_assert(offsetof(InMemPitcherType, strikeZoneRight) == 0x80, "InMemPitcherType.strikeZoneRight is not at 0x80");
-_Static_assert(offsetof(InMemPitcherType, beginningOfStrikeCheckZ) == 0x84, "InMemPitcherType.beginningOfStrikeCheckZ is not at 0x84");
-_Static_assert(offsetof(InMemPitcherType, endingOfStrikeCheckZ) == 0x88, "InMemPitcherType.endingOfStrikeCheckZ is not at 0x88");
+_Static_assert(offsetof(InMemPitcherType, strikeCheckZ) == 0x84, "InMemPitcherType.strikeCheckZ is not at 0x84");
 _Static_assert(offsetof(InMemPitcherType, pitcher) == 0x8C, "InMemPitcherType.pitcher is not at 0x8C");
 _Static_assert(offsetof(InMemPitcherType, pitchRelease) == 0x94, "InMemPitcherType.pitchRelease is not at 0x94");
 _Static_assert(offsetof(InMemPitcherType, pitchLinearInterpolateX) == 0xA0, "InMemPitcherType.pitchLinearInterpolateX is not at 0xA0");
@@ -3278,18 +3282,6 @@ _Static_assert(sizeof(g_Stats_s) == 0x4634, "sizeof(g_Stats_s) is not 0x4634");
 
 // 0x8088a7e4
 
-typedef struct {
-    /*0x00*/ s16 stickAngleWhenPressingA;
-    /*0x02*/ u8 aPressed_decidingWhatActionToTake;
-    /*0x03*/ u8 aiOutfieldFielderAction;
-    /*0x04*/ u8 aiFieldingDashIndicator[4];
-} UnkInputRelated; // size: 0x8
-_Static_assert(offsetof(UnkInputRelated, stickAngleWhenPressingA) == 0x0, "UnkInputRelated.stickAngleWhenPressingA is not at 0x0");
-_Static_assert(offsetof(UnkInputRelated, aPressed_decidingWhatActionToTake) == 0x2, "UnkInputRelated.aPressed_decidingWhatActionToTake is not at 0x2");
-_Static_assert(offsetof(UnkInputRelated, aiOutfieldFielderAction) == 0x3, "UnkInputRelated.aiOutfieldFielderAction is not at 0x3");
-_Static_assert(offsetof(UnkInputRelated, aiFieldingDashIndicator) == 0x4, "UnkInputRelated.aiFieldingDashIndicator is not at 0x4");
-_Static_assert(sizeof(UnkInputRelated) == 0x8, "sizeof(UnkInputRelated) is not 0x8");
-
 #include "Include/game/fielding/fielder_types.h"
 
 // g_BallsStrikesOuts.howRunnerReachedBase
@@ -3401,11 +3393,14 @@ typedef struct _StoredInningInfo {
     /* 0x44 */ s16 _44[2];
     /* 0x48 */ s16 _48[2];
     /* 0x4C */ s16 _4C[2];
-    /* 0x50 */ s16 lastPitcher; // indexed [team * 2]
-    /* 0x52 */ s16 nABs[3]; // indexed [team * 2]
-    /* 0x58 */ s16 mvpLeader;
-    /* 0x5A */ s16 mvpLeadingPoints;
-    /* 0x5C */ u8 _5C[4];
+    /* 0x50 */ struct {
+        s16 lastPitcher;
+        s16 nABs;
+    } pitching[TEAMS_PER_GAME];
+    /* 0x58 */ struct {
+        s16 leader;
+        s16 points;
+    } mvp[TEAMS_PER_GAME];
     /* 0x60 */ u8 nBattersThisInning;
     /* 0x61 */ u8 nBattersThisInning2;
     /* 0x62 */ u8 nBattersThisInning2Stored;
@@ -3459,11 +3454,6 @@ _Static_assert(offsetof(StoredInningInfo, _43) == 0x43, "StoredInningInfo._43 is
 _Static_assert(offsetof(StoredInningInfo, _44) == 0x44, "StoredInningInfo._44 is not at 0x44");
 _Static_assert(offsetof(StoredInningInfo, _48) == 0x48, "StoredInningInfo._48 is not at 0x48");
 _Static_assert(offsetof(StoredInningInfo, _4C) == 0x4C, "StoredInningInfo._4C is not at 0x4C");
-_Static_assert(offsetof(StoredInningInfo, lastPitcher) == 0x50, "StoredInningInfo.lastPitcher is not at 0x50");
-_Static_assert(offsetof(StoredInningInfo, nABs) == 0x52, "StoredInningInfo.nABs is not at 0x52");
-_Static_assert(offsetof(StoredInningInfo, mvpLeader) == 0x58, "StoredInningInfo.mvpLeader is not at 0x58");
-_Static_assert(offsetof(StoredInningInfo, mvpLeadingPoints) == 0x5A, "StoredInningInfo.mvpLeadingPoints is not at 0x5A");
-_Static_assert(offsetof(StoredInningInfo, _5C) == 0x5C, "StoredInningInfo._5C is not at 0x5C");
 _Static_assert(offsetof(StoredInningInfo, nBattersThisInning) == 0x60, "StoredInningInfo.nBattersThisInning is not at 0x60");
 _Static_assert(offsetof(StoredInningInfo, nBattersThisInning2) == 0x61, "StoredInningInfo.nBattersThisInning2 is not at 0x61");
 _Static_assert(offsetof(StoredInningInfo, nBattersThisInning2Stored) == 0x62, "StoredInningInfo.nBattersThisInning2Stored is not at 0x62");

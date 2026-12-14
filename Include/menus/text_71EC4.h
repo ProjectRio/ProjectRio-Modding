@@ -11,6 +11,7 @@
 
 #include "Include/mssbTypes.h"
 #include "Include/Unknown/File_0x800b0a14.h"
+#include "Include/Unknown/File_0x80034e20.h"
 
 // One of the eight character-select slots, stored back to back at
 // lbl_2_bss_1A8248 + 0x1610 (stride 0xD8).
@@ -51,26 +52,5 @@ static inline void fn_2_7207C(void) { ((void(*)(void))0x806B1110)(); }
 static inline void fn_2_72594(void) { ((void(*)(void))0x806B1628)(); }
 static inline void fn_2_72630(void) { ((void(*)(void))0x806B16C4)(); }
 static inline void cssCheckSomethingAboutCharacters(void) { ((void(*)(void))0x806B16F0)(); }
-static inline void fn_2_72814(void* scene) { ((void(*)(void*))0x806B18A8)(scene); }
-static inline void fn_2_728C0(void* scene) { ((void(*)(void*))0x806B1954)(scene); }
-static inline void fn_2_7293C(void* scene) { ((void(*)(void*))0x806B19D0)(scene); }
-static inline void fn_2_729E0(void* scene) { ((void(*)(void*))0x806B1A74)(scene); }
-static inline void fn_2_72A58(void) { ((void(*)(void))0x806B1AEC)(); }
-static inline void fn_2_72A88(void* scene) { ((void(*)(void*))0x806B1B1C)(scene); }
-static inline void fn_2_72CB4(void* scene) { ((void(*)(void*))0x806B1D48)(scene); }
-static inline void fn_2_72D60(void* scene) { ((void(*)(void*))0x806B1DF4)(scene); }
-static inline void fn_2_72DDC(void* scene) { ((void(*)(void*))0x806B1E70)(scene); }
-static inline void fn_2_72E54(void* scene) { ((void(*)(void*))0x806B1EE8)(scene); }
-static inline void fn_2_73028(void) { ((void(*)(void))0x806B20BC)(); }
-static inline int fn_2_7302C(void) { return ((int(*)(void))0x806B20C0)(); }
-static inline void fn_2_7308C(void) { ((void(*)(void))0x806B2120)(); }
-static inline void fn_2_73758(void) { ((void(*)(void))0x806B27EC)(); }
-static inline void fn_2_738C8(void) { ((void(*)(void))0x806B295C)(); }
-static inline void fn_2_73994(DrawingSceneStruct* node, int idx) { ((void(*)(DrawingSceneStruct*, int))0x806B2A28)(node, idx); }
-static inline int fn_2_73B54(int x) { return ((int(*)(int))0x806B2BE8)(x); }
-static inline int fn_2_73B94(int x) { return ((int(*)(int))0x806B2C28)(x); }
-static inline int fn_2_73BF0(int x) { return ((int(*)(int))0x806B2C84)(x); }
-static inline void fn_2_73CBC(DrawingSceneStruct* node) { ((void(*)(DrawingSceneStruct*))0x806B2D50)(node); }
-static inline void fn_2_73EFC(DrawingSceneStruct* node) { ((void(*)(DrawingSceneStruct*))0x806B2F90)(node); }
 
 #endif // !__MENUS_TEXT_71EC4_H_

@@ -11,6 +11,7 @@
 
 #include "Include/mssbTypes.h"
 
+static inline void fn_2_3E058(void) { ((void(*)(void))0x8067D0EC)(); }
 static inline void fn_2_3E38C(void) { ((void(*)(void))0x8067D420)(); }
 static inline void fn_2_3E7EC(void) { ((void(*)(void))0x8067D880)(); }
 static inline void fn_2_3E918(void) { ((void(*)(void))0x8067D9AC)(); }

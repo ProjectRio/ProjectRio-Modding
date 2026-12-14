@@ -49,7 +49,7 @@
 #define jumptable_2_data_694_ADDR                  0x806D76D4  // size 0x2C
 #define jumptable_2_data_6C0_ADDR                  0x806D7700  // size 0x28
 #define jumptable_2_data_6E8_ADDR                  0x806D7728  // size 0x34
-#define MenuCommonTexFiles_text0323C_ADDR          0x806D7D54  // size 0x100
+#define MenuCommonTexFiles_text0323C_ADDR          0x806D7D54  // size 0x10
 #define jumptable_2_data_EAC_ADDR                  0x806D7EEC  // size 0x24
 #define jumptable_2_data_ED0_ADDR                  0x806D7F10  // size 0x2C
 #define jumptable_2_data_EFC_ADDR                  0x806D7F3C  // size 0x24

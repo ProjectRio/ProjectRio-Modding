@@ -217,12 +217,14 @@ _Static_assert(sizeof(ChemistryTable) == 0x36, "sizeof(ChemistryTable) is not 0x
 
 typedef struct _CharacterStats {
     /*0x000*/ StatTable stats;
-    /*0x03B*/ ChemistryTable chemistry;
+    /*0x03B*/ union {
+        ChemistryTable chemistry;
+        u8 chemistryByCharacter[NUM_CHOOSABLE_CHARACTERS];
+    };
     /*0x071*/ u8 BytesAfterChemistry[3];
     /*0x074*/ u16 UnusedShorts[22]; // through 0x9F: rows are 0xA0 apart (inMemRoster, the static table)
 } CharacterStats; // size: 0xA0
 _Static_assert(offsetof(CharacterStats, stats) == 0x0, "CharacterStats.stats is not at 0x0");
-_Static_assert(offsetof(CharacterStats, chemistry) == 0x3B, "CharacterStats.chemistry is not at 0x3B");
 _Static_assert(offsetof(CharacterStats, BytesAfterChemistry) == 0x71, "CharacterStats.BytesAfterChemistry is not at 0x71");
 _Static_assert(offsetof(CharacterStats, UnusedShorts) == 0x74, "CharacterStats.UnusedShorts is not at 0x74");
 _Static_assert(sizeof(CharacterStats) == 0xA0, "sizeof(CharacterStats) is not 0xA0");

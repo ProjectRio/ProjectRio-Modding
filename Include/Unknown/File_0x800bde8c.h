@@ -15,6 +15,10 @@
 #include "Include/game/stadium/stadium_framework.h"
 #include "Include/Dolphin/vec.h"
 
+struct ActorObjectTable;
+struct _ShadowState;
+typedef void (*ShadowCallback)(struct ActorObjectTable** table, struct _ShadowState* state);
+
 typedef struct _ShadowCamera {
     /*0x00*/ u8 _00[0x34];
     /*0x34*/ Vec lightDir;
@@ -36,7 +40,7 @@ typedef struct _ShadowState {
     /*0x0C*/ GXTlutObj* tlut;
     /*0x10*/ u8 _10[0x4];
     /*0x14*/ ShadowCamera* camera;
-    /*0x18*/ void (*callback18)(void);
+    /*0x18*/ ShadowCallback callback18;
     /*0x1C*/ void (*modelCallback)(StadiumModel* model, Mtx m);
     /*0x20*/ void (*callback20)(void);
     /*0x24*/ u16 pointCount;     // points accumulated by setVectors since the last reset
@@ -53,6 +57,7 @@ _Static_assert(offsetof(ShadowState, unk08) == 0x8, "ShadowState.unk08 is not at
 _Static_assert(offsetof(ShadowState, tlut) == 0xC, "ShadowState.tlut is not at 0xC");
 _Static_assert(offsetof(ShadowState, _10) == 0x10, "ShadowState._10 is not at 0x10");
 _Static_assert(offsetof(ShadowState, camera) == 0x14, "ShadowState.camera is not at 0x14");
+_Static_assert(offsetof(ShadowState, callback18) == 0x18, "ShadowState.callback18 is not at 0x18");
 _Static_assert(offsetof(ShadowState, pointCount) == 0x24, "ShadowState.pointCount is not at 0x24");
 _Static_assert(offsetof(ShadowState, _26) == 0x26, "ShadowState._26 is not at 0x26");
 _Static_assert(offsetof(ShadowState, bounds) == 0x28, "ShadowState.bounds is not at 0x28");
@@ -64,15 +69,15 @@ _Static_assert(offsetof(ShadowState, _4E) == 0x4E, "ShadowState._4E is not at 0x
 #define drawShadows VAR_ADDRESS(ShadowState, 0x803009F8)
 
 static inline void maybeUpdateFunctionPointer(void (*func)(void)) { ((void(*)(void (*)(void)))0x800BF038)(func); }
-static inline void fn_800BF048(void (*func)(void)) { ((void(*)(void (*)(void)))0x800BF048)(func); }
+static inline void fn_800BF048(ShadowCallback func) { ((void(*)(ShadowCallback))0x800BF048)(func); }
 static inline void fn_800BF058(void (*func)(StadiumModel* model, Mtx m)) { ((void(*)(void (*)(StadiumModel* model, Mtx m)))0x800BF058)(func); }
 static inline ShadowState* ShouldDrawShadows(void) { return ((ShadowState*(*)(void))0x800BF068)(); }
 
 static inline void fn_800BDE8C(int arg0) { ((void(*)(int))0x800BDE8C)(arg0); }
 static inline void fn_800BDEA0(void) { ((void(*)(void))0x800BDEA0)(); }
 static inline void fn_800BDF70(StadiumModel* model) { ((void(*)(StadiumModel*))0x800BDF70)(model); }
-static inline void fn_800BDFE0(u8* list) { ((void(*)(u8*))0x800BDFE0)(list); }
-static inline void fn_800BE09C(u32 arg0, ShadowCamera* cam) { ((void(*)(u32, ShadowCamera*))0x800BE09C)(arg0, cam); }
+static inline void fn_800BDFE0(struct ActorObjectTable* table) { ((void(*)(struct ActorObjectTable*))0x800BDFE0)(table); }
+static inline void fn_800BE09C(struct ActorObjectTable* table, ShadowCamera* cam) { ((void(*)(struct ActorObjectTable*, ShadowCamera*))0x800BE09C)(table, cam); }
 static inline void fn_800BE158(ShadowCamera* camera, ShadowCamera* other) { ((void(*)(ShadowCamera*, ShadowCamera*))0x800BE158)(camera, other); }
 static inline void fn_800BE498(Mtx m, f32 a, f32 b, f32 c, f32 d, f32 e) { ((void(*)(Mtx, f32, f32, f32, f32, f32))0x800BE498)(m, a, b, c, d, e); }
 static inline void fn_800BEC30(u8 count) { ((void(*)(u8))0x800BEC30)(count); }

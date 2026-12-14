@@ -19,9 +19,9 @@ static inline void fn_3_6FDA0(void) { ((void(*)(void))0x806AEE34)(); }
 static inline void fn_3_6FFC4(void) { ((void(*)(void))0x806AF058)(); }
 static inline void fn_3_70280(void) { ((void(*)(void))0x806AF314)(); }
 static inline void pitchCall(void) { ((void(*)(void))0x806AF480)(); }
-static inline BOOL fn_3_70680(f32 x) { return ((BOOL(*)(f32))0x806AF714)(x); }
-static inline void fn_3_706B8(int idx) { ((void(*)(int))0x806AF74C)(idx); }
-static inline int estimateXAndFrameAtBatterZ(f32* outX, f32 z, int flag) { return ((int(*)(f32*, f32, int))0x806AF7FC)(outX, z, flag); }
+static inline BOOL isPitchXInStrikeZone(f32 x) { return ((BOOL(*)(f32))0x806AF714)(x); }
+static inline void checkPitchAtStrikePlane(int plane) { ((void(*)(int))0x806AF74C)(plane); }
+static inline int estimateXAndFrameAtBatterZ(f32* outX, f32 z, BOOL applyCurve) { return ((int(*)(f32*, f32, BOOL))0x806AF7FC)(outX, z, applyCurve); }
 static inline void fn_3_70838(void) { ((void(*)(void))0x806AF8CC)(); }
 static inline void fn_3_709B4(void) { ((void(*)(void))0x806AFA48)(); }
 static inline void fn_3_70AEC(void) { ((void(*)(void))0x806AFB80)(); }

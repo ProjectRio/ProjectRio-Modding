@@ -358,7 +358,7 @@ typedef struct {
     /*0x02*/ s16 runnersAtStartOfPlayMask; // RUNNER_BIT(runnerIdx) per runner at the start of the play (Ghidra: baseRunnerStartingPos)
     /*0x04*/ s16 runnersByCurrentBaseMask; // RUNNER_BIT(currentBase) per runner on the field
     /*0x06*/ s16 runnerTransferIndex[4];
-    artificial_padding(0x06, 0x10, s16[4]);
+    /*0x0E*/ s16 batterFramesToFirst;
     /*0x10*/ u8 nOffensivePlayersOnField;
     /*0x11*/ u8 _11;
     /*0x12*/ u8 nOffensivePlayersAtStartOfPlay;
@@ -372,6 +372,7 @@ _Static_assert(offsetof(g_RunningLogic_s, runnersOnFieldMask) == 0x0, "g_Running
 _Static_assert(offsetof(g_RunningLogic_s, runnersAtStartOfPlayMask) == 0x2, "g_RunningLogic_s.runnersAtStartOfPlayMask is not at 0x2");
 _Static_assert(offsetof(g_RunningLogic_s, runnersByCurrentBaseMask) == 0x4, "g_RunningLogic_s.runnersByCurrentBaseMask is not at 0x4");
 _Static_assert(offsetof(g_RunningLogic_s, runnerTransferIndex) == 0x6, "g_RunningLogic_s.runnerTransferIndex is not at 0x6");
+_Static_assert(offsetof(g_RunningLogic_s, batterFramesToFirst) == 0xE, "g_RunningLogic_s.batterFramesToFirst is not at 0xE");
 _Static_assert(offsetof(g_RunningLogic_s, nOffensivePlayersOnField) == 0x10, "g_RunningLogic_s.nOffensivePlayersOnField is not at 0x10");
 _Static_assert(offsetof(g_RunningLogic_s, _11) == 0x11, "g_RunningLogic_s._11 is not at 0x11");
 _Static_assert(offsetof(g_RunningLogic_s, nOffensivePlayersAtStartOfPlay) == 0x12, "g_RunningLogic_s.nOffensivePlayersAtStartOfPlay is not at 0x12");

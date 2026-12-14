@@ -14,14 +14,14 @@
 static inline void cssTransitionToNewScreen_maybe(void) { ((void(*)(void))0x806422D0)(); }
 static inline s32 fn_2_33BC(void) { return ((s32(*)(void))0x80642450)(); }
 static inline void fn_2_348C(void) { ((void(*)(void))0x80642520)(); }
-static inline bool closeZMenu(u8 port) { return ((bool(*)(u8))0x80642664)(port); }
+E(u8, BOOL) closeZMenu(u8 port);
 static inline void fn_2_3624(u8 team) { ((void(*)(u8))0x806426B8)(team); }
 static inline void fn_2_4970(u8 team, s32 charID) { ((void(*)(u8, s32))0x80643A04)(team, charID); }
-static inline void fn_2_5184(s32 port) { ((void(*)(s32))0x80644218)(port); }
+static inline void fn_2_5184(u8 port) { ((void(*)(u8))0x80644218)(port); }
 static inline void fn_2_52CC(void) { ((void(*)(void))0x80644360)(); }
 static inline void teamReady1(u8 port) { ((void(*)(u8))0x806444D8)(port); }
 static inline s32 fn_2_57E8(s32 arg0, s32 arg1) { return ((s32(*)(s32, s32))0x8064487C)(arg0, arg1); }
-static inline void fn_2_57F0(u8 playerIndex, s32 unused, u16 flagsA, u16 flagsB) { ((void(*)(u8, s32, u16, u16))0x80644884)(playerIndex, unused, flagsA, flagsB); }
+static inline void fn_2_57F0(u8 port, u16 held, u16 pressed, u16 repeat) { ((void(*)(u8, u16, u16, u16))0x80644884)(port, held, pressed, repeat); }
 static inline void fn_2_5F80(void) { ((void(*)(void))0x80645014)(); }
 static inline void fn_2_6098(u8 port) { ((void(*)(u8))0x8064512C)(port); }
 static inline s32 fn_2_60D4(u8 port) { return ((s32(*)(u8))0x80645168)(port); }
@@ -52,7 +52,7 @@ static inline void fn_2_A288(void) { ((void(*)(void))0x8064931C)(); }
 static inline s32 fn_2_A50C(void) { return ((s32(*)(void))0x806495A0)(); }
 static inline s32 fn_2_A62C(void) { return ((s32(*)(void))0x806496C0)(); }
 static inline void fn_2_A6E0(void) { ((void(*)(void))0x80649774)(); }
-static inline void cssSortCaptainChemistryOrder(s32 port) { ((void(*)(s32))0x80649C54)(port); }
+static inline void cssSortCaptainChemistryOrder(u8 port) { ((void(*)(u8))0x80649C54)(port); }
 static inline void fn_2_AEE8(void) { ((void(*)(void))0x80649F7C)(); }
 static inline void fn_2_B324(void) { ((void(*)(void))0x8064A3B8)(); }
 static inline void fn_2_B508(void) { ((void(*)(void))0x8064A59C)(); }
@@ -60,22 +60,22 @@ static inline void fn_2_B66C(void) { ((void(*)(void))0x8064A700)(); }
 static inline void fn_2_B920(void) { ((void(*)(void))0x8064A9B4)(); }
 static inline void challengeSetRoster(void) { ((void(*)(void))0x8064B024)(); }
 static inline s8 fn_2_C324(s32 id) { return ((s8(*)(s32))0x8064B3B8)(id); }
-static inline void fn_2_C484(s32 charId, s16 target) { ((void(*)(s32, s16))0x8064B518)(charId, target); }
-static inline void fn_2_C698(s32 idx, u8 port) { ((void(*)(s32, u8))0x8064B72C)(idx, port); }
+static inline void fn_2_C484(u8 team, s16 charID) { ((void(*)(u8, s16))0x8064B518)(team, charID); }
+static inline void fn_2_C698(u8 idx, u8 port) { ((void(*)(u8, u8))0x8064B72C)(idx, port); }
 static inline void fn_2_C7DC(u8 slot, u8 team) { ((void(*)(u8, u8))0x8064B870)(slot, team); }
 static inline void fn_2_CA60(u8 slot, u8 team) { ((void(*)(u8, u8))0x8064BAF4)(slot, team); }
 static inline void fn_2_CCBC(void) { ((void(*)(void))0x8064BD50)(); }
-static inline void fn_2_CCE0(s32 port) { ((void(*)(s32))0x8064BD74)(port); }
+static inline void fn_2_CCE0(u8 port) { ((void(*)(u8))0x8064BD74)(port); }
 static inline void characterSelectBPress(s32 team) { ((void(*)(s32))0x8064BED8)(team); }
-static inline void characterSelectAPress(s32 team) { ((void(*)(s32))0x8064D040)(team); }
+static inline void characterSelectAPress(int port) { ((void(*)(int))0x8064D040)(port); }
 static inline void fn_2_EAE0(void) { ((void(*)(void))0x8064DB74)(); }
 static inline void fn_2_EC34(void) { ((void(*)(void))0x8064DCC8)(); }
 static inline void fn_2_EC54(s32 port) { ((void(*)(s32))0x8064DCE8)(port); }
 static inline s32 characterSelectABDirectionInputs(u8 team, u16 held, u16 pressed, u16 repeat) { return ((s32(*)(u8, u16, u16, u16))0x8064DE28)(team, held, pressed, repeat); }
-static inline void randCharBasedOnClass(s32 port) { ((void(*)(s32))0x8064E294)(port); }
-static inline void randCharacter1(s32 port) { ((void(*)(s32))0x8064EB34)(port); }
-static inline void randCharAlgo2(s32 port) { ((void(*)(s32))0x8064ED48)(port); }
-static inline void cssRandomFillRoster(s32 team) { ((void(*)(s32))0x8064F35C)(team); }
+static inline void randCharBasedOnClass(u8 port) { ((void(*)(u8))0x8064E294)(port); }
+static inline void randCharacter1(u8 port) { ((void(*)(u8))0x8064EB34)(port); }
+static inline void randCharAlgo2(u8 port) { ((void(*)(u8))0x8064ED48)(port); }
+static inline void cssRandomFillRoster(u8 port) { ((void(*)(u8))0x8064F35C)(port); }
 static inline void characterSelectControls(u16 team) { ((void(*)(u16))0x8064F590)(team); }
 static inline void teamSelectScreenMain(void) { ((void(*)(void))0x80650144)(); }
 

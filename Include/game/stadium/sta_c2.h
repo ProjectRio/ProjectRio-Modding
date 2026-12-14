@@ -430,11 +430,11 @@ static inline void palaceStadiumObjTransformationAndPhysics(StadiumObject* obj) 
 static inline void fn_3_CC1D4(void) { ((void(*)(void))0x8070B268)(); }
 static inline void fn_3_CC354(StadiumLink* links) { ((void(*)(StadiumLink*))0x8070B3E8)(links); }
 static inline void fn_3_CC438(void) { ((void(*)(void))0x8070B4CC)(); }
-static inline void mPalaceObjHandling(StadiumObject* obj) { ((void(*)(StadiumObject*))0x8070B658)(obj); }
+static inline void mPalaceObjHandling(PalaceChompObj* obj) { ((void(*)(PalaceChompObj*))0x8070B658)(obj); }
 static inline void maybeChainChompSprintCTRLRelated(void) { ((void(*)(void))0x8070B8B0)(); }
 static inline void palaceMinigameObjectLoading(void** files, u32* ids) { ((void(*)(void**, u32*))0x8070BCB8)(files, ids); }
 static inline void fn_3_CD958(void) { ((void(*)(void))0x8070C9EC)(); }
-static inline BOOL fn_3_CD968(Vec* p, f32 w, f32 h) { return ((BOOL(*)(Vec*, f32, f32))0x8070C9FC)(p, w, h); }
+E(u8, BOOL) fn_3_CD968(Vec pos, f32 width, f32 height);
 static inline void fn_800528C0(f32 x, f32 y, f32 z, s16* outX, s16* outY) { ((void(*)(f32, f32, f32, s16*, s16*))0x800528C0)(x, y, z, outX, outY); }
 static inline void fn_8003403C(f32 w, f32 h) { ((void(*)(f32, f32))0x8003403C)(w, h); }
 static inline void fn_3_CDB48(PalaceHazeParticle* p, PalaceHazeEmitter* emitter) { ((void(*)(PalaceHazeParticle*, PalaceHazeEmitter*))0x8070CBDC)(p, emitter); }
@@ -452,7 +452,7 @@ static inline void fn_3_CED3C(void) { ((void(*)(void))0x8070DDD0)(); }
 static inline void fn_3_CED40(PalaceEffectParticle* p, u32 arg) { ((void(*)(PalaceEffectParticle*, u32))0x8070DDD4)(p, arg); }
 static inline void fn_3_CEE5C(PalaceEffectParticle* p, u32 arg) { ((void(*)(PalaceEffectParticle*, u32))0x8070DEF0)(p, arg); }
 static inline BOOL fn_3_CEFA8(PalaceEffect* effect) { return ((BOOL(*)(PalaceEffect*))0x8070E03C)(effect); }
-static inline void fn_3_CF278(PalaceStarObj* obj, Vec* pos) { ((void(*)(PalaceStarObj*, Vec*))0x8070E30C)(obj, pos); }
+static inline void fn_3_CF278(PalaceStarObj* obj, Vec pos) { ((void(*)(PalaceStarObj*, Vec))0x8070E30C)(obj, pos); }
 static inline void starHitAnimation(int idx) { ((void(*)(int))0x8070E7C0)(idx); }
 static inline void fn_3_CF92C(void) { ((void(*)(void))0x8070E9C0)(); }
 static inline void warioPalaceSandStarRelated(PalaceStarObj* obj) { ((void(*)(PalaceStarObj*))0x8070E9C4)(obj); }

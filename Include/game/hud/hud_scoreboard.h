@@ -11,6 +11,30 @@
 
 #include "Include/mssbTypes.h"
 
+typedef struct PauseOptionLayout {
+    /* 0x00 */ u16 panelElement;
+    /* 0x02 */ u16 labelElement;
+    /* 0x04 */ u16 readyFrame;
+    /* 0x06 */ u16 anchors[7];
+} PauseOptionLayout;
+_Static_assert(offsetof(PauseOptionLayout, panelElement) == 0x0, "PauseOptionLayout.panelElement is not at 0x0");
+_Static_assert(offsetof(PauseOptionLayout, labelElement) == 0x2, "PauseOptionLayout.labelElement is not at 0x2");
+_Static_assert(offsetof(PauseOptionLayout, readyFrame) == 0x4, "PauseOptionLayout.readyFrame is not at 0x4");
+_Static_assert(offsetof(PauseOptionLayout, anchors) == 0x6, "PauseOptionLayout.anchors is not at 0x6");
+
+typedef struct PauseOptionSet {
+    /* 0x00 */ u16 rows;
+    /* 0x02 */ u16 labelFrame;
+    /* 0x04 */ u16 icons[7];
+} PauseOptionSet;
+_Static_assert(offsetof(PauseOptionSet, rows) == 0x0, "PauseOptionSet.rows is not at 0x0");
+_Static_assert(offsetof(PauseOptionSet, labelFrame) == 0x2, "PauseOptionSet.labelFrame is not at 0x2");
+_Static_assert(offsetof(PauseOptionSet, icons) == 0x4, "PauseOptionSet.icons is not at 0x4");
+
+#define pauseOptionLayouts VAR_ADDRESS(PauseOptionLayout*, 0x807BEDE8)
+#define pauseOptionSets VAR_ADDRESS(PauseOptionSet*, 0x807BEE60)
+#define pauseOptionExitFrames VAR_ADDRESS(u8*, 0x807BEFB8)
+
 static inline void ballLandingMarker_update(void) { ((void(*)(void))0x806D05B4)(); }
 static inline void ballLandingMarker_init(void) { ((void(*)(void))0x806D0AF4)(); }
 static inline void fn_3_91AC8(void) { ((void(*)(void))0x806D0B5C)(); }

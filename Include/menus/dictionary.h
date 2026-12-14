@@ -11,7 +11,33 @@
 
 #include "Include/mssbTypes.h"
 #include "Include/menus/text_35EC0.h"
+#include "Include/Unknown/File_0x80034e20.h"
 
+typedef void (*DictionaryUpdate)(TextScene *scene, TextHandleRec *rec);
+
+typedef struct {
+    /* 0x0 */ DictionaryUpdate func;
+    /* 0x4 */ s16 slot;
+    /* 0x6 */ s16 row;
+    /* 0x8 */ s16 group;
+    /* 0xA */ s16 handle;
+    /* 0xC */ s16 index;
+    /* 0xE */ s16 _0E;
+} MenuRowDef;
+_Static_assert(offsetof(MenuRowDef, func) == 0x0, "MenuRowDef.func is not at 0x0");
+_Static_assert(offsetof(MenuRowDef, slot) == 0x4, "MenuRowDef.slot is not at 0x4");
+_Static_assert(offsetof(MenuRowDef, row) == 0x6, "MenuRowDef.row is not at 0x6");
+_Static_assert(offsetof(MenuRowDef, group) == 0x8, "MenuRowDef.group is not at 0x8");
+_Static_assert(offsetof(MenuRowDef, handle) == 0xA, "MenuRowDef.handle is not at 0xA");
+_Static_assert(offsetof(MenuRowDef, index) == 0xC, "MenuRowDef.index is not at 0xC");
+_Static_assert(offsetof(MenuRowDef, _0E) == 0xE, "MenuRowDef._0E is not at 0xE");
+
+#define lbl_2_data_1FFB4 ARRAY_1D_ADDRESS(UIRecordDescriptor, 49, 0x806F6FF4)
+#define lbl_2_data_205D4 ARRAY_1D_ADDRESS(MenuRowDef, 43, 0x806F7614)
+
+static inline void fn_2_549B4(void) { ((void(*)(void))0x80693A48)(); }
+static inline void fn_2_54B38(void) { ((void(*)(void))0x80693BCC)(); }
+static inline void fn_2_54BAC(void) { ((void(*)(void))0x80693C40)(); }
 static inline void fn_2_54BB0(void) { ((void(*)(void))0x80693C44)(); }
 static inline s32 fn_2_5597C(void) { return ((s32(*)(void))0x80694A10)(); }
 static inline void fn_2_55A40(void) { ((void(*)(void))0x80694AD4)(); }

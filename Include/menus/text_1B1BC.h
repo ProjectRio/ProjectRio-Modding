@@ -23,7 +23,6 @@ static inline void fn_2_1C0D4(void) { ((void(*)(void))0x8065B168)(); }
 static inline void fn_2_1C21C(void) { ((void(*)(void))0x8065B2B0)(); }
 static inline void fn_2_1C244(void) { ((void(*)(void))0x8065B2D8)(); }
 static inline void fn_2_1C33C(void) { ((void(*)(void))0x8065B3D0)(); }
-static inline void fn_2_1C3A4(void) { ((void(*)(void))0x8065B438)(); }
 static inline void fn_2_1C3A8(void) { ((void(*)(void))0x8065B43C)(); }
 static inline void fn_2_1C41C(void) { ((void(*)(void))0x8065B4B0)(); }
 static inline void fn_2_1C490(void) { ((void(*)(void))0x8065B524)(); }

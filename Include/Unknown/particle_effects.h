@@ -119,11 +119,42 @@ _Static_assert(offsetof(ParticleSpawnParams, color) == 0x4C, "ParticleSpawnParam
 _Static_assert(offsetof(ParticleSpawnParams, _4F) == 0x4F, "ParticleSpawnParams._4F is not at 0x4F");
 _Static_assert(sizeof(ParticleSpawnParams) == 0x50, "sizeof(ParticleSpawnParams) is not 0x50");
 
+typedef struct DriftParams {
+    /* 0x00 */ u32 texture;
+    /* 0x04 */ s32 tex;
+    /* 0x08 */ s32 count;
+    /* 0x0C */ s32 frameCount;
+    /* 0x10 */ s32 size[2];
+    /* 0x18 */ s32 speed;
+    /* 0x1C */ s32 delay;
+    /* 0x20 */ s32 lifeVar;
+    /* 0x24 */ s32 yaw[2];
+    /* 0x2C */ s32 pitch[2];
+    /* 0x34 */ s32 fadeAge;
+    /* 0x38 */ s32 target[2]; /* pitch end Z or swing timing range */
+    /* 0x40 */ s32 angle[2];
+} DriftParams; // size: 0x48
+_Static_assert(offsetof(DriftParams, texture) == 0x0, "DriftParams.texture is not at 0x0");
+_Static_assert(offsetof(DriftParams, tex) == 0x4, "DriftParams.tex is not at 0x4");
+_Static_assert(offsetof(DriftParams, count) == 0x8, "DriftParams.count is not at 0x8");
+_Static_assert(offsetof(DriftParams, frameCount) == 0xC, "DriftParams.frameCount is not at 0xC");
+_Static_assert(offsetof(DriftParams, size) == 0x10, "DriftParams.size is not at 0x10");
+_Static_assert(offsetof(DriftParams, speed) == 0x18, "DriftParams.speed is not at 0x18");
+_Static_assert(offsetof(DriftParams, delay) == 0x1C, "DriftParams.delay is not at 0x1C");
+_Static_assert(offsetof(DriftParams, lifeVar) == 0x20, "DriftParams.lifeVar is not at 0x20");
+_Static_assert(offsetof(DriftParams, yaw) == 0x24, "DriftParams.yaw is not at 0x24");
+_Static_assert(offsetof(DriftParams, pitch) == 0x2C, "DriftParams.pitch is not at 0x2C");
+_Static_assert(offsetof(DriftParams, fadeAge) == 0x34, "DriftParams.fadeAge is not at 0x34");
+_Static_assert(offsetof(DriftParams, target) == 0x38, "DriftParams.target is not at 0x38");
+_Static_assert(offsetof(DriftParams, angle) == 0x40, "DriftParams.angle is not at 0x40");
+_Static_assert(sizeof(DriftParams) == 0x48, "sizeof(DriftParams) is not 0x48");
+
+static inline void spawnPeachStarEffect(Vec* start, Vec* end, DriftParams* params) { ((void(*)(Vec*, Vec*, DriftParams*))0x8002DCE4)(start, end, params); }
 static inline BOOL maybeTexOrSpriteRelated(u8* group) { return ((BOOL(*)(u8*))0x800263FC)(group); }
 static inline void fn_80026998(ParticleSpawnParams* src) { ((void(*)(ParticleSpawnParams*))0x80026998)(src); }
 
 static inline void fn_80033794(void* particles) { ((void(*)(void*))0x80033794)(particles); }
-static inline void* fn_800337CC(void* buf, int count, int requireAll) { return ((void*(*)(void*, int, int))0x800337CC)(buf, count, requireAll); }
+static inline ParticleGroup* fn_800337CC(void* buf, int count, int requireAll) { return ((ParticleGroup*(*)(void*, int, int))0x800337CC)(buf, count, requireAll); }
 static inline void pitchingMachinePitching(u8 arg0) { ((void(*)(u8))0x8003385C)(arg0); }
 static inline BOOL particleGroupTypeExists(u8 id) { return ((BOOL(*)(u8))0x80033928)(id); }
 static inline void freeParticleEffect(void* effect) { ((void(*)(void*))0x80033964)(effect); }

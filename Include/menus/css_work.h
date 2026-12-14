@@ -135,7 +135,10 @@ typedef struct CssWork {
     /* 0x59 */ u8 lineupEditMode[2];
     /* 0x5B */ u8 _5B[0x5F - 0x5B];
     /* 0x5F */ u8 swapSourceSelected[2];
-    /* 0x61 */ u8 swapSourcePosition[2]; // FIELDING_POSITION, read as s8
+    /* 0x61 */ union {
+        u8 swapSourcePosition[2];
+        E(s8, FIELDING_POSITION) swapSourceSlot[2];
+    };
     /* 0x63 */ u8 enterLineupEditAfterMove[2];
     /* 0x65 */ u8 readyAfterLineupEdit[2];
     /* 0x67 */ u8 _67[0xC4C - 0x67];    // never referenced
@@ -178,7 +181,6 @@ _Static_assert(offsetof(CssWork, stadiumChosen) == 0x58, "CssWork.stadiumChosen 
 _Static_assert(offsetof(CssWork, lineupEditMode) == 0x59, "CssWork.lineupEditMode is not at 0x59");
 _Static_assert(offsetof(CssWork, _5B) == 0x5B, "CssWork._5B is not at 0x5B");
 _Static_assert(offsetof(CssWork, swapSourceSelected) == 0x5F, "CssWork.swapSourceSelected is not at 0x5F");
-_Static_assert(offsetof(CssWork, swapSourcePosition) == 0x61, "CssWork.swapSourcePosition is not at 0x61");
 _Static_assert(offsetof(CssWork, enterLineupEditAfterMove) == 0x63, "CssWork.enterLineupEditAfterMove is not at 0x63");
 _Static_assert(offsetof(CssWork, readyAfterLineupEdit) == 0x65, "CssWork.readyAfterLineupEdit is not at 0x65");
 _Static_assert(offsetof(CssWork, _67) == 0x67, "CssWork._67 is not at 0x67");

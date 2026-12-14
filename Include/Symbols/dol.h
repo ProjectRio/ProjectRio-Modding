@@ -23,7 +23,7 @@
 #pragma once
 #include "CGecko/Common.h"
 
-/* ---- functions (563) ---- */
+/* ---- functions (555) ---- */
 #define __check_pad3_ADDR                                    0x80003100  // size 0x40
 #define __set_debug_bba_ADDR                                 0x80003140  // size 0xC
 #define __get_debug_bba_ADDR                                 0x8000314C  // size 0x8
@@ -45,7 +45,6 @@
 #define setDaisyStarEffectTarget_ADDR                        0x8002CDD0  // size 0x7C
 #define spawnDaisyStarEffect_ADDR                            0x8002CE4C  // size 0x9E0
 #define setPeachStarEffectTarget_ADDR                        0x8002DC68  // size 0x7C
-#define spawnPeachStarEffect_ADDR                            0x8002DCE4  // size 0x6F8
 #define startMemoryCardCheck_ADDR                            0x8003F23C  // size 0x7C
 #define updateSpecialBatAttach_ADDR                          0x8004BAEC  // size 0x280
 #define initSpecialHandBones_ADDR                            0x8004BD6C  // size 0x144
@@ -410,25 +409,18 @@
 #define GetTypeCallback_ADDR                                 0x800A5C64  // size 0x298
 #define graphicPreRetraceCallback_ADDR                       0x800A84C4  // size 0x54
 #define readControllers_ADDR                                 0x800A9520  // size 0x2B0
-#define mcardDelete_ADDR                                     0x800A9864  // size 0x98
 #define mcardDeleteTask_ADDR                                 0x800A98FC  // size 0x3FC
 #define mcardDeleteFileTask_ADDR                             0x800A9CF8  // size 0x13C
-#define mcardFormat_ADDR                                     0x800A9E34  // size 0x98
 #define mcardFormatTask_ADDR                                 0x800A9ECC  // size 0x480
-#define mcardCheckFile_ADDR                                  0x800AA34C  // size 0x100
 #define mcardCheckFileTask_ADDR                              0x800AA44C  // size 0x4E4
-#define mcardLoad_ADDR                                       0x800AA930  // size 0x140
 #define mcardLoadTask_ADDR                                   0x800AAA70  // size 0x474
 #define mcardSaveTask_ADDR                                   0x800AAFEC  // size 0x488
-#define mcardCheckSpace_ADDR                                 0x800AB474  // size 0xC0
 #define mcardCheckSpaceTask_ADDR                             0x800AB534  // size 0x5E0
 #define mcardCrc16_ADDR                                      0x800ABB14  // size 0x4C
 #define mcardProbeTask_ADDR                                  0x800ABB60  // size 0x70
 #define mcardReadTask_ADDR                                   0x800ABBD0  // size 0x374
 #define mcardWriteTask_ADDR                                  0x800ABF44  // size 0x5C4
 #define mcardCalcBlocks_ADDR                                 0x800ACC6C  // size 0x68
-#define mcardStopProbe_ADDR                                  0x800ACCD4  // size 0x14
-#define mcardStartProbe_ADDR                                 0x800ACCE8  // size 0x5C
 #define mcardSetResult_ADDR                                  0x800ACD64  // size 0x1B0
 #define CTRLBuildMatrix_Flip_ADDR                            0x800B8BF0  // size 0x330
 #define Custom_SetState_ADDR                                 0x800BA848  // size 0x12E4
@@ -588,7 +580,7 @@
 #define do_src1_ADDR                                         0x800DF594  // size 0x198
 #define do_src2_ADDR                                         0x800DF72C  // size 0x1EC
 
-/* ---- data / variables (454) ---- */
+/* ---- data / variables (465) ---- */
 #define __init_cpp_exceptions_reference_ADDR       0x800E6340  // size 0x4
 #define __destroy_global_chain_reference_ADDR      0x800E6360  // size 0x4
 #define __fini_cpp_exceptions_reference_ADDR       0x800E6364  // size 0x4
@@ -603,7 +595,9 @@
 #define itdOffTab_ADDR                             0x800E81D8  // size 0x100
 #define ballScaleFactors_ADDR                      0x800E84B0  // size 0x9C
 #define superstarStatBonus_ADDR                    0x800E86F0  // size 0xC
-#define relFileTable_ADDR                          0x800E8AA8  // size 0x440
+#define relFileTable_ADDR                          0x800E8AA8  // size 0x30
+#define textFileTable_ADDR                         0x800E8AD8  // size 0x30
+#define loaderFileTable_ADDR                       0x800E8B08  // size 0x3E0
 #define jumptable_800E8F08_ADDR                    0x800E8F08  // size 0x3C
 #define jumptable_800EE6A0_ADDR                    0x800EE6A0  // size 0x34
 #define jumptable_800EE6D4_ADDR                    0x800EE6D4  // size 0x12C
@@ -636,6 +630,10 @@
 #define nullTexImage_ADDR                          0x800F76E0  // size 0x20
 #define jumptable_800F7720_ADDR                    0x800F7720  // size 0x88
 #define jumptable_800F77A8_ADDR                    0x800F77A8  // size 0x88
+#define sCardIcon_ADDR                             0x800F7B40  // size 0x2380
+#define sCardBanner_ADDR                           0x800F9EC0  // size 0xE60
+#define sCardComment_ADDR                          0x800FAD20  // size 0x40
+#define sCardTitle_ADDR                            0x800FAD60  // size 0x40
 #define jumptable_800FADA0_ADDR                    0x800FADA0  // size 0x28
 #define jumptable_800FADC8_ADDR                    0x800FADC8  // size 0x2C
 #define jumptable_800FADF4_ADDR                    0x800FADF4  // size 0x3C
@@ -748,9 +746,16 @@
 #define sndSintab_ADDR                             0x801150F0  // size 0x810
 #define rsmpTab12khz_ADDR                          0x801177E0  // size 0x800
 #define drawCallbackLists_ADDR                     0x801181A0  // size 0x80
-#define maybeCosineArray_ADDR                      0x8017ED68  // size 0x1210
-#define graphicRelatedStructMaybe_ADDR             0x8017FF78  // size 0x68
-#define startOfMinigamePtrStruct_ADDR              0x80180040  // size 0x78000
+#define particleWidths_ADDR                        0x8017EC00  // size 0x48
+#define particleColors_ADDR                        0x8017EC48  // size 0x48
+#define particlePositions_ADDR                     0x8017EC90  // size 0xD8
+#define particleCosine_ADDR                        0x8017ED68  // size 0x1004
+#define particleRotation_ADDR                      0x8017FF78  // size 0x30
+#define particleInverse_ADDR                       0x8017FFA8  // size 0x30
+#define particleView_ADDR                          0x8017FFE0  // size 0x30
+#define particleQuad_ADDR                          0x80180010  // size 0x30
+#define particleNodes_ADDR                         0x80180040  // size 0x78000
+#define particleGroups_ADDR                        0x801F8040  // size 0x600
 #define UITexture_ADDR                             0x8023DD80  // size 0x96000
 #define DriveInfo_ADDR                             0x802E5200  // size 0x20
 #define Scb_ADDR                                   0x802E52C0  // size 0x54
@@ -822,13 +827,11 @@
 #define jukeboxWork_ADDR                           0x8034E478  // size 0x500
 #define menuNumber_ADDR                            0x8034E978  // size 0x28
 #define lineUpInfoStruct_ADDR                      0x80354720  // size 0x48
-#define superstarUnlocked_ADDR                     0x80361B20  // size 0x130
+#define challengeRecruitMask_ADDR                  0x80361C18  // size 0x36
 #define glyphRemapTable_ADDR                       0x80366218  // size 0x900
 #define destAnimStructs_ADDR                       0x8036C4FC  // size 0x204C
-#define cardCheck_ADDR                             0x803C50E8  // size 0x5C
 #define framesUntilCursorMovable_ADDR              0x803C663C  // size 0x74
 #define gameSetUpStep_ADDR                         0x803C66B0  // size 0x64
-#define mcardState_ADDR                            0x803C7838  // size 0x60
 #define unlockableCharacter_noDupeNoGapCharID_ADDR 0x803CB748  // size 0x8
 #define handAttachBoneIDs_ADDR                     0x803CB7B4  // size 0x8
 #define changesToZeroOnBlackTransitionScreen_ADDR  0x803CB848  // size 0x4

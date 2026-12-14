@@ -316,50 +316,6 @@ _Static_assert(offsetof(DKJungleBarrelLauncher, usedFlag) == 0x10, "DKJungleBarr
 _Static_assert(offsetof(DKJungleBarrelLauncher, _11) == 0x11, "DKJungleBarrelLauncher._11 is not at 0x11");
 _Static_assert(sizeof(DKJungleBarrelLauncher) == 0x14, "sizeof(DKJungleBarrelLauncher) is not 0x14");
 
-// View over the .data block at barrelRollSfxEmitterId (klaptrap dust/sound tuning).
-typedef struct _DKJungleKlaptrapTuning {
-    /*0x000*/ u8 _000[0x154];
-    /*0x154*/ s32 dustInterval[3];
-    /*0x160*/ f32 dustSize[3];
-    /*0x16C*/ u8 _16C[0x174 - 0x16C];
-    /*0x174*/ f32 dustHeight;
-    /*0x178*/ s32 barrelDustInterval;
-    /*0x17C*/ f32 barrelDustHeight;
-    /*0x180*/ u8 _180[0x228 - 0x180];
-    /*0x228*/ f32 launchZ;
-    /*0x22C*/ f32 dustOffset[2][2];
-} DKJungleKlaptrapTuning;
-_Static_assert(offsetof(DKJungleKlaptrapTuning, _000) == 0x0, "DKJungleKlaptrapTuning._000 is not at 0x0");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, dustInterval) == 0x154, "DKJungleKlaptrapTuning.dustInterval is not at 0x154");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, dustSize) == 0x160, "DKJungleKlaptrapTuning.dustSize is not at 0x160");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, _16C) == 0x16C, "DKJungleKlaptrapTuning._16C is not at 0x16C");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, dustHeight) == 0x174, "DKJungleKlaptrapTuning.dustHeight is not at 0x174");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, barrelDustInterval) == 0x178, "DKJungleKlaptrapTuning.barrelDustInterval is not at 0x178");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, barrelDustHeight) == 0x17C, "DKJungleKlaptrapTuning.barrelDustHeight is not at 0x17C");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, _180) == 0x180, "DKJungleKlaptrapTuning._180 is not at 0x180");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, launchZ) == 0x228, "DKJungleKlaptrapTuning.launchZ is not at 0x228");
-_Static_assert(offsetof(DKJungleKlaptrapTuning, dustOffset) == 0x22C, "DKJungleKlaptrapTuning.dustOffset is not at 0x22C");
-
-// Dust/sound tuning table after the two barrel launcher tables; only reached
-// through the DKJungleKlaptrapTuning overlay above.
-typedef struct _DKJungleDustTuning {
-    /*0x00*/ s32 dustInterval[3];
-    /*0x0C*/ f32 dustSize[3];
-    /*0x18*/ f32 _18[2];
-    /*0x20*/ f32 dustHeight;
-    /*0x24*/ u32 barrelDustInterval;
-    /*0x28*/ f32 barrelDustHeight;
-    /*0x2C*/ f32 _2C;
-} DKJungleDustTuning; // size: 0x30
-_Static_assert(offsetof(DKJungleDustTuning, dustInterval) == 0x0, "DKJungleDustTuning.dustInterval is not at 0x0");
-_Static_assert(offsetof(DKJungleDustTuning, dustSize) == 0xC, "DKJungleDustTuning.dustSize is not at 0xC");
-_Static_assert(offsetof(DKJungleDustTuning, _18) == 0x18, "DKJungleDustTuning._18 is not at 0x18");
-_Static_assert(offsetof(DKJungleDustTuning, dustHeight) == 0x20, "DKJungleDustTuning.dustHeight is not at 0x20");
-_Static_assert(offsetof(DKJungleDustTuning, barrelDustInterval) == 0x24, "DKJungleDustTuning.barrelDustInterval is not at 0x24");
-_Static_assert(offsetof(DKJungleDustTuning, barrelDustHeight) == 0x28, "DKJungleDustTuning.barrelDustHeight is not at 0x28");
-_Static_assert(offsetof(DKJungleDustTuning, _2C) == 0x2C, "DKJungleDustTuning._2C is not at 0x2C");
-_Static_assert(sizeof(DKJungleDustTuning) == 0x30, "sizeof(DKJungleDustTuning) is not 0x30");
-
 // One entry of the drawBufferIndex-indexed function table.
 typedef struct _DKJungleDrawFuncEntry {
     /*0x00*/ u32 tag;
@@ -426,30 +382,6 @@ _Static_assert(offsetof(DKJungleDispObj, drawList) == 0x10, "DKJungleDispObj.dra
 _Static_assert(offsetof(DKJungleDispObj, _14) == 0x14, "DKJungleDispObj._14 is not at 0x14");
 _Static_assert(offsetof(DKJungleDispObj, mtx) == 0x18, "DKJungleDispObj.mtx is not at 0x18");
 
-typedef struct _DKJungleFrameState {
-    /*0x00*/ u8 _00;
-    /*0x01*/ u8 _01;
-    /*0x02*/ u8 _02;
-    /*0x03*/ u8 _03;
-    /*0x04*/ u32 frame;
-} DKJungleFrameState; // size: 0x8
-_Static_assert(offsetof(DKJungleFrameState, _00) == 0x0, "DKJungleFrameState._00 is not at 0x0");
-_Static_assert(offsetof(DKJungleFrameState, _01) == 0x1, "DKJungleFrameState._01 is not at 0x1");
-_Static_assert(offsetof(DKJungleFrameState, _02) == 0x2, "DKJungleFrameState._02 is not at 0x2");
-_Static_assert(offsetof(DKJungleFrameState, _03) == 0x3, "DKJungleFrameState._03 is not at 0x3");
-_Static_assert(offsetof(DKJungleFrameState, frame) == 0x4, "DKJungleFrameState.frame is not at 0x4");
-_Static_assert(sizeof(DKJungleFrameState) == 0x8, "sizeof(DKJungleFrameState) is not 0x8");
-
-typedef struct _DKJungleIndTexState {
-    /*0x00*/ u8* texBuf;
-    /*0x04*/ f32 indMtx[2][3];
-    /*0x1C*/ GXTexObj texObj;
-} DKJungleIndTexState; // size: 0x3C
-_Static_assert(offsetof(DKJungleIndTexState, texBuf) == 0x0, "DKJungleIndTexState.texBuf is not at 0x0");
-_Static_assert(offsetof(DKJungleIndTexState, indMtx) == 0x4, "DKJungleIndTexState.indMtx is not at 0x4");
-_Static_assert(offsetof(DKJungleIndTexState, texObj) == 0x1C, "DKJungleIndTexState.texObj is not at 0x1C");
-_Static_assert(sizeof(DKJungleIndTexState) == 0x3C, "sizeof(DKJungleIndTexState) is not 0x3C");
-
 typedef struct _DKJungleActEffect {
     /*0x00*/ u32 file;
     /*0x04*/ u8 _04[0x0C];
@@ -462,90 +394,7 @@ _Static_assert(offsetof(DKJungleActEffect, _10) == 0x10, "DKJungleActEffect._10 
 _Static_assert(offsetof(DKJungleActEffect, _14) == 0x14, "DKJungleActEffect._14 is not at 0x14");
 _Static_assert(sizeof(DKJungleActEffect) == 0x5C, "sizeof(DKJungleActEffect) is not 0x5C");
 
-// View over the .bss block starting at lbl_3_bss_AEE0 (the original object spans several split symbols).
-typedef struct _DKJungleBss {
-    /*0x000*/ u8 _00;
-    /*0x001*/ u8 _01;
-    /*0x002*/ u8 _02;
-    /*0x003*/ u8 _03;
-    /*0x004*/ u32 frame;
-    /*0x008*/ u8 _08[4];
-    /*0x00C*/ f32 launchX;
-    /*0x010*/ u8 _10[4];
-    /*0x014*/ u32 _14;
-    /*0x018*/ int emitters[2];
-    /*0x020*/ f32 _20;
-    /*0x024*/ f32 _24;
-    /*0x028*/ f32 _28;
-    /*0x02C*/ Vec target;
-    /*0x038*/ u8 _38[0x238 - 0x38];
-    /*0x238*/ u8* texBuf;
-    /*0x23C*/ f32 indMtx[2][3];
-    /*0x254*/ GXTexObj texObj;
-    /*0x274*/ u8 _274[0x27C - 0x274];
-    /*0x27C*/ u8 _27C;
-    /*0x27D*/ u8 _27D[0x339 - 0x27D];
-    /*0x339*/ u8 _339;
-    /*0x33A*/ u8 _33A;
-    /*0x33B*/ u8 objectIndex;
-    /*0x33C*/ u8 numObjects;
-    /*0x33D*/ u8 objIndex;
-    /*0x33E*/ u8 maybeObjectCount;
-    /*0x33F*/ u8 gFirstCannonPoolIndex;
-    /*0x340*/ u8 nBarrelLaunchers;
-    /*0x341*/ u8 _341[0x344 - 0x341];
-    /*0x344*/ f32 rate;
-    /*0x348*/ f32 basis[7];
-    /*0x364*/ u32 factors[7];
-    /*0x380*/ Vec points[7];
-    /*0x3D4*/ u8 _3D4[0x67C - 0x3D4];
-    /*0x67C*/ void* _67C;
-    /*0x680*/ u32 _680;
-} DKJungleBss;
-_Static_assert(offsetof(DKJungleBss, _00) == 0x0, "DKJungleBss._00 is not at 0x0");
-_Static_assert(offsetof(DKJungleBss, _01) == 0x1, "DKJungleBss._01 is not at 0x1");
-_Static_assert(offsetof(DKJungleBss, _02) == 0x2, "DKJungleBss._02 is not at 0x2");
-_Static_assert(offsetof(DKJungleBss, _03) == 0x3, "DKJungleBss._03 is not at 0x3");
-_Static_assert(offsetof(DKJungleBss, frame) == 0x4, "DKJungleBss.frame is not at 0x4");
-_Static_assert(offsetof(DKJungleBss, _08) == 0x8, "DKJungleBss._08 is not at 0x8");
-_Static_assert(offsetof(DKJungleBss, launchX) == 0xC, "DKJungleBss.launchX is not at 0xC");
-_Static_assert(offsetof(DKJungleBss, _10) == 0x10, "DKJungleBss._10 is not at 0x10");
-_Static_assert(offsetof(DKJungleBss, _14) == 0x14, "DKJungleBss._14 is not at 0x14");
-_Static_assert(offsetof(DKJungleBss, emitters) == 0x18, "DKJungleBss.emitters is not at 0x18");
-_Static_assert(offsetof(DKJungleBss, _20) == 0x20, "DKJungleBss._20 is not at 0x20");
-_Static_assert(offsetof(DKJungleBss, _24) == 0x24, "DKJungleBss._24 is not at 0x24");
-_Static_assert(offsetof(DKJungleBss, _28) == 0x28, "DKJungleBss._28 is not at 0x28");
-_Static_assert(offsetof(DKJungleBss, target) == 0x2C, "DKJungleBss.target is not at 0x2C");
-_Static_assert(offsetof(DKJungleBss, _38) == 0x38, "DKJungleBss._38 is not at 0x38");
-_Static_assert(offsetof(DKJungleBss, texBuf) == 0x238, "DKJungleBss.texBuf is not at 0x238");
-_Static_assert(offsetof(DKJungleBss, indMtx) == 0x23C, "DKJungleBss.indMtx is not at 0x23C");
-_Static_assert(offsetof(DKJungleBss, texObj) == 0x254, "DKJungleBss.texObj is not at 0x254");
-_Static_assert(offsetof(DKJungleBss, _274) == 0x274, "DKJungleBss._274 is not at 0x274");
-_Static_assert(offsetof(DKJungleBss, _27C) == 0x27C, "DKJungleBss._27C is not at 0x27C");
-_Static_assert(offsetof(DKJungleBss, _27D) == 0x27D, "DKJungleBss._27D is not at 0x27D");
-_Static_assert(offsetof(DKJungleBss, _339) == 0x339, "DKJungleBss._339 is not at 0x339");
-_Static_assert(offsetof(DKJungleBss, _33A) == 0x33A, "DKJungleBss._33A is not at 0x33A");
-_Static_assert(offsetof(DKJungleBss, objectIndex) == 0x33B, "DKJungleBss.objectIndex is not at 0x33B");
-_Static_assert(offsetof(DKJungleBss, numObjects) == 0x33C, "DKJungleBss.numObjects is not at 0x33C");
-_Static_assert(offsetof(DKJungleBss, objIndex) == 0x33D, "DKJungleBss.objIndex is not at 0x33D");
-_Static_assert(offsetof(DKJungleBss, maybeObjectCount) == 0x33E, "DKJungleBss.maybeObjectCount is not at 0x33E");
-_Static_assert(offsetof(DKJungleBss, gFirstCannonPoolIndex) == 0x33F, "DKJungleBss.gFirstCannonPoolIndex is not at 0x33F");
-_Static_assert(offsetof(DKJungleBss, nBarrelLaunchers) == 0x340, "DKJungleBss.nBarrelLaunchers is not at 0x340");
-_Static_assert(offsetof(DKJungleBss, _341) == 0x341, "DKJungleBss._341 is not at 0x341");
-_Static_assert(offsetof(DKJungleBss, rate) == 0x344, "DKJungleBss.rate is not at 0x344");
-_Static_assert(offsetof(DKJungleBss, basis) == 0x348, "DKJungleBss.basis is not at 0x348");
-_Static_assert(offsetof(DKJungleBss, factors) == 0x364, "DKJungleBss.factors is not at 0x364");
-_Static_assert(offsetof(DKJungleBss, points) == 0x380, "DKJungleBss.points is not at 0x380");
-_Static_assert(offsetof(DKJungleBss, _3D4) == 0x3D4, "DKJungleBss._3D4 is not at 0x3D4");
-_Static_assert(offsetof(DKJungleBss, _67C) == 0x67C, "DKJungleBss._67C is not at 0x67C");
-_Static_assert(offsetof(DKJungleBss, _680) == 0x680, "DKJungleBss._680 is not at 0x680");
-
-#define barrelRollSfxEmitterId VAR_ADDRESS(int, 0x807CCE20)
-#define lbl_3_data_1BA5C VAR_ADDRESS(DKJungleDrawFuncTable, 0x807CD05C)
 #define lbl_803C5090 ARRAY_1D_ADDRESS(u8, 0x20, 0x803C5090)
-#define jungleKlaptrapData ARRAY_1D_ADDRESS(DKJungleKlaptrapData, 6, 0x807CCFA4)
-#define lbl_3_data_1B824 ARRAY_2D_ADDRESS(DKJungleZoneCorner, 3, 4, 0x807CCE24)
-#define barrelLauncherDataStruct ARRAY_1D_ADDRESS(DKJungleBarrelLauncher, 6, 0x807CCE84)
 #define drawBufferIndex VAR_ADDRESS(u8, 0x803CBBC0)
 #ifndef CGECKO_FN_fn_8003A144
 #define CGECKO_FN_fn_8003A144
@@ -584,7 +433,7 @@ static inline void fn_3_EF890(DKJungleKlaptrap* obj) { ((void(*)(DKJungleKlaptra
 static inline void dkKlaptrapLaunchedUpdate(DKJungleKlaptrap* obj) { ((void(*)(DKJungleKlaptrap*))0x8072E9C4)(obj); }
 static inline void fn_3_EFB54(DKJungleKlaptrap* obj) { ((void(*)(DKJungleKlaptrap*))0x8072EBE8)(obj); }
 static inline void fn_3_F0184(void) { ((void(*)(void))0x8072F218)(); }
-static inline void dkKlaptrapChaseUpdate(StadiumObject* o) { ((void(*)(StadiumObject*))0x8072F2B8)(o); }
+static inline void dkKlaptrapChaseUpdate(DKJungleKlaptrap* obj) { ((void(*)(DKJungleKlaptrap*))0x8072F2B8)(obj); }
 static inline void dkKlaptrapRoamUpdate(DKJungleKlaptrap* obj) { ((void(*)(DKJungleKlaptrap*))0x8072F8C0)(obj); }
 static inline void klaptrapControl(StadiumObject* o) { ((void(*)(StadiumObject*))0x80730038)(o); }
 static inline void fn_3_F13F8(DKJungleObject* obj) { ((void(*)(DKJungleObject*))0x8073048C)(obj); }
@@ -596,7 +445,7 @@ static inline void fn_3_F18A4(DKJungleBarrel* obj) { ((void(*)(DKJungleBarrel*))
 static inline void handleDKJungleBarrel(DKJungleBarrel* barrel) { ((void(*)(DKJungleBarrel*))0x807309D0)(barrel); }
 static inline void dkBarrelSpawnGroundDust(DKJungleBarrel* barrel) { ((void(*)(DKJungleBarrel*))0x80730EC0)(barrel); }
 static inline void dkBarrelKnockFielder(DKJungleBarrel* barrel, s8 fielderIdx) { ((void(*)(DKJungleBarrel*, s8))0x80731390)(barrel, fielderIdx); }
-static inline s8 dkBarrel_collisionWithFielder(DKJungleBarrel* barrel) { return ((s8(*)(DKJungleBarrel*))0x807314DC)(barrel); }
+static inline s32 dkBarrel_collisionWithFielder(DKJungleBarrel* barrel) { return ((s32(*)(DKJungleBarrel*))0x807314DC)(barrel); }
 static inline void fn_3_F2724(DKJungleBarrel* barrel, DKJungleKlaptrap* klaptrap) { ((void(*)(DKJungleBarrel*, DKJungleKlaptrap*))0x807317B8)(barrel, klaptrap); }
 static inline void dkBarrelAdvanceMotion(DKJungleBarrel* barrel) { ((void(*)(DKJungleBarrel*))0x807319CC)(barrel); }
 static inline void fn_3_F2FFC(DKJungleBarrel* barrel, f32 x, f32 z) { ((void(*)(DKJungleBarrel*, f32, f32))0x80732090)(barrel, x, z); }

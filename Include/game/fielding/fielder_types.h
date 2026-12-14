@@ -44,17 +44,24 @@ _Static_assert(offsetof(FielderDash, sprintingState) == 0x1A, "FielderDash.sprin
 _Static_assert(sizeof(FielderDash) == 0x1C, "sizeof(FielderDash) is not 0x1C");
 
 typedef struct {
+    /*0x00*/ s16 stickAngleWhenPressingA;
+    /*0x02*/ u8 aPressed_decidingWhatActionToTake;
+    /*0x03*/ u8 aiOutfieldFielderAction;
+    /*0x04*/ u8 aiFieldingDashIndicator;
+    /*0x05*/ u8 _05;
+} FielderActionInput; // size: 0x6
+_Static_assert(offsetof(FielderActionInput, stickAngleWhenPressingA) == 0x0, "FielderActionInput.stickAngleWhenPressingA is not at 0x0");
+_Static_assert(offsetof(FielderActionInput, aPressed_decidingWhatActionToTake) == 0x2, "FielderActionInput.aPressed_decidingWhatActionToTake is not at 0x2");
+_Static_assert(offsetof(FielderActionInput, aiOutfieldFielderAction) == 0x3, "FielderActionInput.aiOutfieldFielderAction is not at 0x3");
+_Static_assert(offsetof(FielderActionInput, aiFieldingDashIndicator) == 0x4, "FielderActionInput.aiFieldingDashIndicator is not at 0x4");
+_Static_assert(offsetof(FielderActionInput, _05) == 0x5, "FielderActionInput._05 is not at 0x5");
+_Static_assert(sizeof(FielderActionInput) == 0x6, "sizeof(FielderActionInput) is not 0x6");
+
+typedef struct {
     /*0x0000*/ FielderDash fielderDashByPort[4];
     /*0x0070*/ FielderDash* dashPtr;
-    /*0x0074*/ UnkInputRelated specialActionChecks;
-    /*0x007c*/ u8 _007c;
-    /*0x007d*/ u8 _007d;
-    /*0x007e*/ u8 _007e;
-    /*0x007f*/ u8 pad2[3];
-    /*0x0082*/ u8 _0082;
-    /*0x0083*/ u8 pad3[5];
-    /*0x0088*/ u8 _0088[4];
-    /*0x008c*/ UnkInputRelated* jumpDiveStruct;
+    /*0x0074*/ FielderActionInput specialActionChecks[4];
+    /*0x008c*/ FielderActionInput* jumpDiveStruct;
     /*0x0090*/ VecXYZ tagDirection;
     /*0x009c*/ u8 _009c[16];
     /*0x00ac*/ u8 _00ac;
@@ -163,20 +170,13 @@ typedef struct {
     /*0x0147*/ u8 _0147;
     /*0x0148*/ E(u16, INPUT_BUTTON) fielderInputs;
     /*0x014a*/ E(u16, INPUT_BUTTON) fielderInputsLatestFrame;
-    /*0x014c*/ s16 unused_fielderControls0x8;
+    /*0x014c*/ E(u16, INPUT_BUTTON) fielderInputsRepeat;
     /*0x014e*/ u8 _014e;
     /*0x014f*/ u8 _014f;
 } g_FieldingLogic_s; // size 0x150
 _Static_assert(offsetof(g_FieldingLogic_s, fielderDashByPort) == 0x0, "g_FieldingLogic_s.fielderDashByPort is not at 0x0");
 _Static_assert(offsetof(g_FieldingLogic_s, dashPtr) == 0x70, "g_FieldingLogic_s.dashPtr is not at 0x70");
 _Static_assert(offsetof(g_FieldingLogic_s, specialActionChecks) == 0x74, "g_FieldingLogic_s.specialActionChecks is not at 0x74");
-_Static_assert(offsetof(g_FieldingLogic_s, _007c) == 0x7C, "g_FieldingLogic_s._007c is not at 0x7C");
-_Static_assert(offsetof(g_FieldingLogic_s, _007d) == 0x7D, "g_FieldingLogic_s._007d is not at 0x7D");
-_Static_assert(offsetof(g_FieldingLogic_s, _007e) == 0x7E, "g_FieldingLogic_s._007e is not at 0x7E");
-_Static_assert(offsetof(g_FieldingLogic_s, pad2) == 0x7F, "g_FieldingLogic_s.pad2 is not at 0x7F");
-_Static_assert(offsetof(g_FieldingLogic_s, _0082) == 0x82, "g_FieldingLogic_s._0082 is not at 0x82");
-_Static_assert(offsetof(g_FieldingLogic_s, pad3) == 0x83, "g_FieldingLogic_s.pad3 is not at 0x83");
-_Static_assert(offsetof(g_FieldingLogic_s, _0088) == 0x88, "g_FieldingLogic_s._0088 is not at 0x88");
 _Static_assert(offsetof(g_FieldingLogic_s, jumpDiveStruct) == 0x8C, "g_FieldingLogic_s.jumpDiveStruct is not at 0x8C");
 _Static_assert(offsetof(g_FieldingLogic_s, tagDirection) == 0x90, "g_FieldingLogic_s.tagDirection is not at 0x90");
 _Static_assert(offsetof(g_FieldingLogic_s, _009c) == 0x9C, "g_FieldingLogic_s._009c is not at 0x9C");
@@ -286,7 +286,7 @@ _Static_assert(offsetof(g_FieldingLogic_s, FrameCycleCounter_20) == 0x146, "g_Fi
 _Static_assert(offsetof(g_FieldingLogic_s, _0147) == 0x147, "g_FieldingLogic_s._0147 is not at 0x147");
 _Static_assert(offsetof(g_FieldingLogic_s, fielderInputs) == 0x148, "g_FieldingLogic_s.fielderInputs is not at 0x148");
 _Static_assert(offsetof(g_FieldingLogic_s, fielderInputsLatestFrame) == 0x14A, "g_FieldingLogic_s.fielderInputsLatestFrame is not at 0x14A");
-_Static_assert(offsetof(g_FieldingLogic_s, unused_fielderControls0x8) == 0x14C, "g_FieldingLogic_s.unused_fielderControls0x8 is not at 0x14C");
+_Static_assert(offsetof(g_FieldingLogic_s, fielderInputsRepeat) == 0x14C, "g_FieldingLogic_s.fielderInputsRepeat is not at 0x14C");
 _Static_assert(offsetof(g_FieldingLogic_s, _014e) == 0x14E, "g_FieldingLogic_s._014e is not at 0x14E");
 _Static_assert(offsetof(g_FieldingLogic_s, _014f) == 0x14F, "g_FieldingLogic_s._014f is not at 0x14F");
 _Static_assert(sizeof(g_FieldingLogic_s) == 0x150, "sizeof(g_FieldingLogic_s) is not 0x150");

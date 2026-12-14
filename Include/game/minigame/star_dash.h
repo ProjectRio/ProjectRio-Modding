@@ -156,8 +156,13 @@ typedef struct _SDState {
     /*0x1D74*/ u8 _1D74[2];
     /*0x1D76*/ s16 x_1D76;
     /*0x1D78*/ u8 x_1D78[4];
-    /*0x1D7C*/ u8 _1D7C[0x1DCC - 0x1D7C];
-    /*0x1DCC*/ SDAIState aiState;
+    /*0x1D7C*/ union {
+        struct {
+            /*0x1D7C*/ u8 _1D7C[0x1DCC - 0x1D7C];
+            /*0x1DCC*/ SDAIState aiState;
+        };
+        u8 aiWork[0x1DF4 - 0x1D7C];
+    };
     /*0x1DF4*/ u8 _1DF4[4];
 } SDState;
 _Static_assert(offsetof(SDState, _0000) == 0x0, "SDState._0000 is not at 0x0");
@@ -193,8 +198,6 @@ _Static_assert(offsetof(SDState, fireBarWave) == 0x1D73, "SDState.fireBarWave is
 _Static_assert(offsetof(SDState, _1D74) == 0x1D74, "SDState._1D74 is not at 0x1D74");
 _Static_assert(offsetof(SDState, x_1D76) == 0x1D76, "SDState.x_1D76 is not at 0x1D76");
 _Static_assert(offsetof(SDState, x_1D78) == 0x1D78, "SDState.x_1D78 is not at 0x1D78");
-_Static_assert(offsetof(SDState, _1D7C) == 0x1D7C, "SDState._1D7C is not at 0x1D7C");
-_Static_assert(offsetof(SDState, aiState) == 0x1DCC, "SDState.aiState is not at 0x1DCC");
 _Static_assert(offsetof(SDState, _1DF4) == 0x1DF4, "SDState._1DF4 is not at 0x1DF4");
 
 static inline void sD_PulseTevCallback(void* model, GXTevStageID* stage, GXTexCoordID* coord, GXTexMapID* map, s8* nStages, s8* nCoords) { ((void(*)(void*, GXTevStageID*, GXTexCoordID*, GXTexMapID*, s8*, s8*))0x80771F70)(model, stage, coord, map, nStages, nCoords); }

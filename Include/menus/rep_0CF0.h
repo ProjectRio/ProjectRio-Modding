@@ -11,5 +11,6 @@
 
 #include "Include/mssbTypes.h"
 
+static inline void fn_2_854B0(void) { ((void(*)(void))0x806C4544)(); }
 
 #endif // !__MENUS_REP_0CF0_H_

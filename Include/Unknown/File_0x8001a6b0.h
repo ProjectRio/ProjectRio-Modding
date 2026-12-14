@@ -13,6 +13,9 @@
 #include "Include/Dolphin/mtx.h"
 #include "Include/game/stadium/stadium_framework.h"
 
+struct ActorObjectTable;
+struct _ShadowState;
+
 static inline void challengeMapRelated(void) { ((void(*)(void))0x8001A6B0)(); }
 
 #ifndef CGECKO_FN_practice_loadAllGraphics
@@ -20,7 +23,7 @@ static inline void challengeMapRelated(void) { ((void(*)(void))0x8001A6B0)(); }
 static inline BOOL practice_loadAllGraphics(int team) { return ((BOOL(*)(int))0x8001594C)(team); }
 #endif
 static inline void fn_800188C0(void) { ((void(*)(void))0x800188C0)(); }
-static inline void fn_8001AAF0(void) { ((void(*)(void))0x8001AAF0)(); }
+static inline void fn_8001AAF0(struct ActorObjectTable** table, struct _ShadowState* state) { ((void(*)(struct ActorObjectTable**, struct _ShadowState*))0x8001AAF0)(table, state); }
 static inline void fn_8001AB10(StadiumModel* model, Mtx m) { ((void(*)(StadiumModel*, Mtx))0x8001AB10)(model, m); }
 static inline void fn_8001F8A4(void) { ((void(*)(void))0x8001F8A4)(); }
 
