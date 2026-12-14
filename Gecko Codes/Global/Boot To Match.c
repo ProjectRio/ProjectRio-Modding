@@ -21,12 +21,12 @@ typedef struct BootMatchSpec
     u8 logo[2];               // team logo id, 0-0x2F
 
     u8 stadiumCursor;         // stadium-select CURSOR index (0=Mario..5=DK), not the stadium id; no Toy Field
-    u8 firstBatter;           // 0 = P1 bats first, 1 = P2 (becomes the in-game away side)
+    u8 firstBatter;           // who bats when play resumes: 0 = P1, 1 = P2 (the true home player on a bottom-of-inning boot)
     u8 starSkills;            // 0 = off, 1 = on
     u8 innings;               // actual inning count
     u8 mercy;                 // 0 = off, 1 = on
 
-    u8 isCpuMatch;            // 1 = P1 vs CPU (UNVERIFIED; the tested path is two humans)
+    u8 isCpuMatch;            // 1 = P1 vs CPU (P2 is the CPU)
     u8 p2Port;                // physical controller port for the second human, 2-4 (1-based)
 } BootMatchSpec;
 
@@ -191,12 +191,19 @@ static inline u32 tbm_runnerRestoreInstr(int i) { return (i == 0) ? 0xB0650234 :
 #define GAMESETTINGS_MERCY        VAR_ADDRESS(u8, 0x803C5F43)
 
 
+// The true away player (0 = P1, 1 = P2). firstBatter is who bats when play
+// resumes, which on a bottom-of-inning boot is the true home player.
+static inline u8 TestBoot_TrueAway(const BootMatchSpec* s, const BootStateConfig* c)
+{
+    return (c->apply_state && c->bottom_of_inning) ? (u8)(1 - s->firstBatter) : s->firstBatter;
+}
+
 // Stage the predetermined match and request the swap. Runs once per session:
 // the caller only stages from TBM_PHASE_IDLE.
 static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateConfig* c)
 {
     ForceSwap_RequestGameRel();
-    ForceSwap_RegisterPlayers(s->isCpuMatch != 0, s->p2Port);   // CPU path UNVERIFIED
+    ForceSwap_RegisterPlayers(s->isCpuMatch != 0, s->p2Port);
 
     Static_Stats_Tables.captainSelectedID[0] = s->captain[0];
     Static_Stats_Tables.captainSelectedID[1] = s->captain[1];
@@ -221,14 +228,17 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
 
     g_d_GameSettings.StadiumID = (u8)cursorToStadIDMapping[s->stadiumCursor];
 
-    g_d_GameSettings.home_AwaySetting            = s->firstBatter;   // 0 = P1 away/home
+    // The true sides, even when the home player bats first: match_main builds
+    // homeTeamInd and the CPU control flags (pitcherAIInd, batterAIInd, ...) from
+    // this. TestBoot_ApplyGameState then starts play in the bottom half.
+    const u8 trueAway = TestBoot_TrueAway(s, c);
+    g_d_GameSettings.home_AwaySetting            = trueAway;   // 0 = P1 away
     inningSetting.inningCount               = s->innings;
     inningSetting.starSkillsSetting  = s->starSkills;
     inningSetting.runsNeededForMercy          = s->mercy ? 10 : 0; // MSSB mercy = 10 runs; 0/off UNVERIFIED
 
     // The menu's copies, which the menu fills before setting up a match. Rio's HUD reads these.
-    // A bottom-of-inning boot makes the true home player the in-game away side, so undo that here.
-    GAMESETTINGS_FIRST_BATTER = (c->apply_state && c->bottom_of_inning) ? (u8)(1 - s->firstBatter) : s->firstBatter;
+    GAMESETTINGS_FIRST_BATTER = trueAway;
     GAMESETTINGS_STAR_SKILLS  = s->starSkills;
     GAMESETTINGS_MERCY        = s->mercy;
 
@@ -246,7 +256,7 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
 // Land the match on a specific game state. Only runs while the boot match is
 // STAGED: hasGameStarted_ is 0 during EVERY match load, so without the phase
 // check a later, normally-played match would be overwritten too.
-static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
+static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootStateConfig* c)
 {
     if (!c->apply_state || g_MenuControl.rel != FORCESWAP_REL_GAME)
     {
@@ -259,8 +269,15 @@ static inline void TestBoot_ApplyGameState(const BootStateConfig* c)
         // during the load: everything EXCEPT the outs, re-applied every frame
         g_Scores.Inning     = c->inning;
         g_Scores.halfInning = c->bottom_of_inning;
+        // Start in the bottom half as the game's own Bowser Jr. challenge match
+        // does (startChallengeModeMatch): the half, the batting side (indexes
+        // the per-side tables) and the batting player (indexes the rosters) all
+        // flip together. Flipping only the side leaves the pitcher and batter
+        // control flags on the wrong teams, in this half and every one after.
         g_GameLogic.homeTeamBattingInd_fieldingTeam  = c->bottom_of_inning ? 1 : 0;
         g_GameLogic.awayTeamBattingInd_battingTeam = c->bottom_of_inning ? 0 : 1;
+        g_GameLogic.teamBatting  = s->firstBatter;
+        g_GameLogic.teamFielding = s->firstBatter ^ 1;
 
         for (int team = 0; team < 2; team++)
         {
@@ -379,5 +396,5 @@ void TestNewBootMatch()
         tbm_bootPhase = TBM_PHASE_STAGED;
     }
 
-    TestBoot_ApplyGameState(c);
+    TestBoot_ApplyGameState(s, c);
 }
