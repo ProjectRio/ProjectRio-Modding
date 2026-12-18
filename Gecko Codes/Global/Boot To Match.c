@@ -159,9 +159,6 @@ static const BootMatchPayload boot_payload =
 // immediates, which would make the Client's byte patching a no-op.
 #define OPAQUE_PTR(p) __asm__("" : "+r"(p))
 
-// claimed free memory: post-start outs-burst frame counter (shared with Boot Directly To Game; never run together)
-#define tbm_outsCounter VAR_ADDRESS(u8, 0x802EC01A)
-
 // claimed free memory: once-per-session latch. DOL .bss is zeroed at cold boot but not when a
 // REL reloads, so it survives the match -> main menu trip; without it every return to the menu
 // (rel == 4) would stage the boot match all over again.
@@ -196,9 +193,18 @@ static inline void TestBoot_RestoreFieldModelsTeam(void)
     PatchInstruction_Conditional(TBM_FIELD_MODELS_TEAM_INSTR, TBM_MR_R3_R0, TBM_XORI_R3_R0_1);
 }
 
-// Outs are applied a few seconds after the match starts: booting with outs on the board silences the first at-bat's BGM.
-#define TBM_OUTS_DELAY_FRAMES 180
-#define TBM_OUTS_BURST_FRAMES 10
+// storedInningInfo.consecutiveHits (decomp game .bss 0x32A94 + 0x3E). Despite the
+// name it counts home runs in a row. soundControl fades the stadium BGM out while
+// there are outs on the board and this is 0, so a match that starts with outs
+// never starts its music. Held at 1 until the first pitch, so the first at-bat
+// plays its music as at 0 outs; the at-bat's result then sets it as usual.
+#define tbm_hrStreak VAR_ADDRESS(u8, 0x80893BB2)
+
+static inline void TestBoot_HoldMusic(const BootStateConfig* c)
+{
+    if (c->outs != 0 && tbm_hrStreak == 0)
+        tbm_hrStreak = 1;
+}
 
 // The menu's gameSettings object (decomp symbols.txt: .bss 0x803C5F04, size 0x70), not in the synced headers
 #define GAMESETTINGS_FIRST_BATTER VAR_ADDRESS(u8, 0x803C5F40)
@@ -264,8 +270,6 @@ static inline void TestBoot_StageMatch(const BootMatchSpec* s, const BootStateCo
     Static_Stats_Tables.capLocationInOrder[1] = s->captainOrderLoc[1];
     Static_Stats_Tables.teamName[0]           = s->logo[0];
     Static_Stats_Tables.teamName[1]           = s->logo[1];
-
-    tbm_outsCounter = 0;
 }
 
 // Land the match on a specific game state. Only runs while the boot match is
@@ -282,7 +286,7 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
 
     if (g_GameLogic.EventTriggers_GameHasStarted == 0)
     {
-        // during the load: everything EXCEPT the outs, re-applied every frame
+        // during the load: the whole state, re-applied every frame
         g_Scores.Inning     = c->inning;
         g_Scores.halfInning = c->bottom_of_inning;
         // Start in the bottom half as the game's own Bowser Jr. challenge match
@@ -310,8 +314,11 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
         g_Scores.scores[0].total = c->score_away;
         g_Scores.scores[1].total = c->score_home;
 
-        g_BallsStrikesOuts.balls   = c->balls;
-        g_BallsStrikesOuts.strikes = c->strikes;
+        g_BallsStrikesOuts.balls      = c->balls;
+        g_BallsStrikesOuts.strikes    = c->strikes;
+        g_BallsStrikesOuts.outs       = c->outs;
+        g_BallsStrikesOuts.storedOuts = c->outs;
+        TestBoot_HoldMusic(c);
 
         g_GameLogic.TeamStars[0] = c->stars_p1;
         g_GameLogic.TeamStars[1] = c->stars_p2;
@@ -377,25 +384,14 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
             tbm_runnerClearInstr(i) = tbm_runnerRestoreInstr(i);
     }
 
-    // outs go on a few seconds after the start (inline outs silence the BGM)
-    if (tbm_outsCounter >= TBM_OUTS_DELAY_FRAMES + TBM_OUTS_BURST_FRAMES)
+    // Keep the first at-bat's music until its first pitch or pickoff, then
+    // hand off the match. The game owns the streak from there.
+    if (g_Stats.atBatPitchThrown != 0 || g_GameLogic.gameStatus == GAME_STATUS_LIVE_BALL)
     {
-        tbm_bootPhase = TBM_PHASE_DONE;          // done; hands off the match
+        tbm_bootPhase = TBM_PHASE_DONE;
         return;
     }
-    tbm_outsCounter++;
-    if (tbm_outsCounter <= TBM_OUTS_DELAY_FRAMES)
-        return;                                  // let the BGM get going first
-
-    // never overwrite the outs once a pitch is in flight
-    if (g_Stats.atBatPitchThrown != 0)
-    {
-        tbm_outsCounter = TBM_OUTS_DELAY_FRAMES + TBM_OUTS_BURST_FRAMES;  // give up
-        return;
-    }
-
-    g_BallsStrikesOuts.outs       = c->outs;
-    g_BallsStrikesOuts.storedOuts = c->outs;
+    TestBoot_HoldMusic(c);
 }
 
 // Per-frame entry: no .address, and no .state because it must run through the

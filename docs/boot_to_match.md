@@ -243,14 +243,34 @@ The clear instruction stores the runner's roster id to 0 during game init.
 It is NOP'd (`0x60000000`) while the load runs so a staged runner survives,
 and restored once `EventTriggers_GameHasStarted` is set.
 
-### Outs are applied late
+### Outs, and the first at-bat's music
 
-Booting with outs already on the board silences the first at-bat's BGM
-(confirmed in both the menu-walk and force-swap flows, 2026-07-20). So the
-match starts clean and the outs go on after `TBM_OUTS_DELAY_FRAMES` (180),
-written for `TBM_OUTS_BURST_FRAMES` (10) frames, and never once
-`g_Stats.atBatPitchThrown` is set. Counter: `0x802EC01A` (u8), shared with
-Boot Directly To Game's since the two never run together.
+The outs are written on every load frame with the rest of the state, so the
+first pitch, however soon it comes, plays with the HUD's outs, and the stat
+tracker's first event (logged on the first `GAME_STATUS_AT_BAT` frame) records
+them.
+
+Outs on the board at the start would otherwise silence the first at-bat's BGM.
+`soundControl` (mssb-dtk `m_sound.c`) picks the music on every at-bat frame:
+with `storedOuts == 0` it plays the stadium track (0x15); with outs on the board
+it plays it only while `storedInningInfo.consecutiveHits` is non-zero, and
+otherwise calls `playOverSounds(-1)`, a 3000-frame fade. Despite its name,
+`consecutiveHits` counts home runs in a row: `play_result_tracking.c` raises it
+on a home run, zeroes it on any other hit or an out, and
+`resetGameControlVars_duringNewInning` clears it each half; the music check is
+its only reader in the decompiled source. This is the game's "the music dies
+after an out" rule, so a match that starts with outs never starts its music.
+
+So when the HUD has outs, the code holds `consecutiveHits` (`0x80893BB2`: game
+.bss `0x32A94` + `0x3E`) at 1 through the load and the first at-bat, until its
+first pitch (`g_Stats.atBatPitchThrown`) or a pickoff (`GAME_STATUS_LIVE_BALL`).
+The first at-bat plays its music as it would at 0 outs. When it ends, the game
+sets the counter from the result as usual, and the music follows the game's own
+rule from then on.
+
+Before this, the outs were written 180 frames after the match started, and
+skipped if a pitch came first, so a pitch thrown within about 3 seconds of the
+boot played with 0 outs, and the first event in the stat file always said 0.
 
 ### Once per session
 
@@ -259,7 +279,7 @@ to the main menu (a fast reset that restarts on "quit to menu" traps the
 players in the same game). `0x802EC01F` (u8) is a persistent phase in DOL
 .bss, zeroed at cold boot only: 0 = not booted, 1 = staged (staging and the
 game-state writes run), 2 = done (the code does nothing). Staging happens only
-from 0. It goes to 2 when the outs burst finishes, or as soon as `rel` leaves 5
+from 0. It goes to 2 at the first pitch or pickoff, or as soon as `rel` leaves 5
 while staged (the players quit the boot match early). The game-state writes
 also need the guard: `EventTriggers_GameHasStarted` is 0 during EVERY match
 load, so without it the next normally-played match would get the boot state
