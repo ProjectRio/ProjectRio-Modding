@@ -12,12 +12,12 @@
 #include "Include/mssbTypes.h"
 #include "Include/Unknown/File_0x80034e20.h"
 
-static inline void cssAction_0x1b(MenuScene* scene, int port) { ((void(*)(MenuScene*, int))0x806B7B54)(scene, port); }
-static inline void cssAction_0x1c(MenuScene* scene, int port) { ((void(*)(MenuScene*, int))0x806B7400)(scene, port); }
-static inline void cssAction_0x1d(MenuScene* scene, int port) { ((void(*)(MenuScene*, int))0x806B70F0)(scene, port); }
+static inline void cssAction_0x1b(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806B7B54)(scene, channel); }
+static inline void cssAction_0x1c(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806B7400)(scene, channel); }
+static inline void cssAction_0x1d(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806B70F0)(scene, channel); }
 static inline void fn_2_78034(int unused, int channel) { ((void(*)(int, int))0x806B70C8)(unused, channel); }
-static inline void removeAllPlayersFromTeam(MenuScene* scene, int controller) { ((void(*)(MenuScene*, int))0x806B6734)(scene, controller); }
-static inline void fn_2_76DF0(MenuScene* scene, u8 port) { ((void(*)(MenuScene*, u8))0x806B5E84)(scene, port); }
-static inline void fn_2_76874(MenuScene* scene, u8 port) { ((void(*)(MenuScene*, u8))0x806B5908)(scene, port); }
+static inline void removeAllPlayersFromTeam(MenuScene* scene, s32 controller) { ((void(*)(MenuScene*, s32))0x806B6734)(scene, controller); }
+static inline void fn_2_76DF0(MenuScene* scene, u8 channel) { ((void(*)(MenuScene*, u8))0x806B5E84)(scene, channel); }
+static inline void fn_2_76874(MenuScene* scene, u8 channel) { ((void(*)(MenuScene*, u8))0x806B5908)(scene, channel); }
 
 #endif // !__MENUS_TEXT_76874_H_

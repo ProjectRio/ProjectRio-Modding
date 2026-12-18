@@ -11,6 +11,19 @@
 
 #include "Include/mssbTypes.h"
 
+// Path records handed to ConvertPathToEntryNum, which reads the leading path.
+typedef struct {
+    /* 0x0 */ char* path;
+    /* 0x4 */ u32 unk4[3];
+} FileEntry;
+_Static_assert(offsetof(FileEntry, path) == 0x0, "FileEntry.path is not at 0x0");
+_Static_assert(offsetof(FileEntry, unk4) == 0x4, "FileEntry.unk4 is not at 0x4");
+
+#define lbl_800E8EE8 VAR_ADDRESS(FileEntry, 0x800E8EE8)
+#define lbl_800E8EF8 VAR_ADDRESS(FileEntry, 0x800E8EF8)
+#define lbl_800E6550 VAR_ADDRESS(const char*, 0x800E6550)
+#define lbl_800E655C VAR_ADDRESS(const char*, 0x800E655C)
+
 static inline void handleLoadingProcess(void) { ((void(*)(void))0x800097A0)(); }
 
 #endif // !__UNKNOWN_FILE_0X800097A0_H_

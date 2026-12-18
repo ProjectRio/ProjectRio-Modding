@@ -29,7 +29,7 @@ static inline void fn_3_C24A0(void) { ((void(*)(void))0x80701534)(); }
 static inline void fn_3_C2644(void) { ((void(*)(void))0x807016D8)(); }
 static inline void fn_3_C2974(void) { ((void(*)(void))0x80701A08)(); }
 static inline void fn_3_C298C(void) { ((void(*)(void))0x80701A20)(); }
-E(u8, BOOL) fn_3_C2AA0(Vec* p, f32 w, f32 h);
+E(u8, BOOL) fn_3_C2AA0(Vec p, f32 w, f32 h);
 static inline void fn_3_C2C80(struct _CastleSparkParticle* p, StadiumLink* link) { ((void(*)(struct _CastleSparkParticle*, StadiumLink*))0x80701D14)(p, link); }
 static inline void fn_3_C2EDC(struct _CastleFlameParticle* p) { ((void(*)(struct _CastleFlameParticle*))0x80701F70)(p); }
 static inline BOOL fn_3_C30F0(struct _CastleFlameEmitter* emitter) { return ((BOOL(*)(struct _CastleFlameEmitter*))0x80702184)(emitter); }

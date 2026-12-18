@@ -35,6 +35,7 @@ static inline s32 updateHUDRelatedUI(u32* frame, struct UILayout* layout, int el
 static inline s32 triggerDefaultHUDAction(u32* frame, struct UILayout* layout, int elementIndex, Mtx mtx, u32 arg4, u32 arg5, u32* arg6, TextureHeader* textures) { return ((s32(*)(u32*, struct UILayout*, int, Mtx, u32, u32, u32*, TextureHeader*))0x8000D164)(frame, layout, elementIndex, mtx, arg4, arg5, arg6, textures); }
 s32 handleUIAction(u32* frame, UILayout* layout, int elementIndex, Mtx mtx, u32 arg4, u32 arg5, u32* arg6,
                     TextureHeader* textures);
+static inline void fn_8000CC4C(UILayout* layout, u8* part, const void* data, u32 offset, u32 size) { ((void(*)(UILayout*, u8*, const void*, u32, u32))0x8000CC4C)(layout, part, data, offset, size); }
 static inline void SetSpriteRect(u8* sprite, u8* base, Mtx mtx, s32* vec2i, u16 flagBits) { ((void(*)(u8*, u8*, Mtx, s32*, u16))0x8000E900)(sprite, base, mtx, vec2i, flagBits); }
 static inline void AddVec2iToQuad(f32* quad, Mtx mtx, s32* vec2i) { ((void(*)(f32*, Mtx, s32*))0x8000EF1C)(quad, mtx, vec2i); }
 

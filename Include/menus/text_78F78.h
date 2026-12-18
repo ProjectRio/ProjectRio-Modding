@@ -23,11 +23,11 @@ static inline void fn_2_79B24(MenuScene* scene, s32 index) { ((void(*)(MenuScene
 static inline void fn_2_79CF8(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B8D8C)(scene, index); }
 static inline void fn_2_79FAC(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B9040)(scene, index); }
 static inline void fn_2_7A194(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B9228)(scene, index); }
-static inline void fn_2_7A460(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B94F4)(scene, index); }
+static inline void fn_2_7A460(MenuScene* scene, int channel) { ((void(*)(MenuScene*, int))0x806B94F4)(scene, channel); }
 static inline void fn_2_7A5B8(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B964C)(scene, index); }
-static inline void fn_2_7A748(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B97DC)(scene, index); }
+static inline void fn_2_7A748(MenuScene* scene, int channel) { ((void(*)(MenuScene*, int))0x806B97DC)(scene, channel); }
 static inline void fn_2_7A9D8(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B9A6C)(scene, index); }
-static inline void fn_2_7AC64(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B9CF8)(scene, index); }
+static inline void fn_2_7AC64(MenuScene* scene, int channel) { ((void(*)(MenuScene*, int))0x806B9CF8)(scene, channel); }
 static inline void fn_2_7AE3C(MenuScene* scene, s32 index) { ((void(*)(MenuScene*, s32))0x806B9ED0)(scene, index); }
 
 #endif // !__MENUS_TEXT_78F78_H_

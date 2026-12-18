@@ -39,6 +39,14 @@ _Static_assert(offsetof(MinigameHudScene, _1E) == 0x1E, "MinigameHudScene._1E is
 _Static_assert(offsetof(MinigameHudScene, _20) == 0x20, "MinigameHudScene._20 is not at 0x20");
 _Static_assert(offsetof(MinigameHudScene, _22) == 0x22, "MinigameHudScene._22 is not at 0x22");
 
+static inline void mm_DrawResultCode(void) { ((void(*)(void))0x8075C814)(); }
+static inline void mm_EncodeResultCode(u8* out, u8* raw, u8 seed, u8 key) { ((void(*)(u8*, u8*, u8, u8))0x8075CB60)(out, raw, seed, key); }
+static inline u16 mm_Crc16(u8* data, u32 len) { return ((u16(*)(u8*, u32))0x8075CE58)(data, len); }
+static inline void fn_3_11DE80(void) { ((void(*)(void))0x8075CF14)(); }
+static inline void fn_3_11DECC(void) { ((void(*)(void))0x8075CF60)(); }
+static inline void fn_3_11E308(void) { ((void(*)(void))0x8075D39C)(); }
+static inline void fn_3_11E364(void) { ((void(*)(void))0x8075D3F8)(); }
+static inline void fn_3_11E7C4(void) { ((void(*)(void))0x8075D858)(); }
 static inline void minigameHudCcsTargetMarkers(void) { ((void(*)(void))0x8075DCBC)(); }
 static inline void minigameHudCcsScoreboard(void) { ((void(*)(void))0x8075E0C0)(); }
 static inline void minigameHudCcsSyncDisplayedPoints(void) { ((void(*)(void))0x8075E514)(); }

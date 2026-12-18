@@ -18,14 +18,15 @@ static inline void fn_2_8B158(void) { ((void(*)(void))0x806CA1EC)(); }
 static inline void fn_2_8B2C0(void) { ((void(*)(void))0x806CA354)(); }
 static inline void fn_2_8B418(void) { ((void(*)(void))0x806CA4AC)(); }
 static inline void fn_2_8C724(void) { ((void(*)(void))0x806CB7B8)(); }
-static inline void fn_2_8C80C(int slot, int start, int count, int animA, int animB) { ((void(*)(int, int, int, int, int))0x806CB8A0)(slot, start, count, animA, animB); }
+static inline void fn_2_8C80C(s32 slot, s32 start, s32 count, int animA, int animB) { ((void(*)(s32, s32, s32, int, int))0x806CB8A0)(slot, start, count, animA, animB); }
 static inline void fn_2_8C910(void) { ((void(*)(void))0x806CB9A4)(); }
 static inline BOOL fn_2_8CC88(int slot) { return ((BOOL(*)(int))0x806CBD1C)(slot); }
 static inline void fn_2_8CCAC(int idx, u8 val) { ((void(*)(int, u8))0x806CBD40)(idx, val); }
-static inline void fn_2_8CCCC(int slot, int a, u8 b, u8 mode, u8 c, s16 e, u8 f, int g) { ((void(*)(int, int, u8, u8, u8, s16, u8, int))0x806CBD60)(slot, a, b, mode, c, e, f, g); }
-static inline void fn_2_8CD58(int slot, int a, u8 b, int c, s16 d, int e, u8 f) { ((void(*)(int, int, u8, int, s16, int, u8))0x806CBDEC)(slot, a, b, c, d, e, f); }
+static inline void fn_2_8CCCC(int slot, int sequence, u8 boneParam, u8 mode, u8 alternateRange, s16 frame, u8 attach, int blendFrames) { ((void(*)(int, int, u8, u8, u8, s16, u8, int))0x806CBD60)(slot, sequence, boneParam, mode, alternateRange, frame, attach, blendFrames); }
+static inline void fn_2_8CD58(int slot, int sequence, u8 boneParam, u8 alternateRange, s16 frame, u8 attach, u8 blendFrames) { ((void(*)(int, int, u8, u8, s16, u8, u8))0x806CBDEC)(slot, sequence, boneParam, alternateRange, frame, attach, blendFrames); }
 static inline void fn_2_8D024(void) { ((void(*)(void))0x806CC0B8)(); }
-static inline void fn_2_8D24C(void* obj) { ((void(*)(void*))0x806CC2E0)(obj); }
+struct ActorObjectEntry;
+static inline void fn_2_8D24C(struct ActorObjectEntry* obj) { ((void(*)(struct ActorObjectEntry*))0x806CC2E0)(obj); }
 static inline void fn_2_8D270(u8 idx) { ((void(*)(u8))0x806CC304)(idx); }
 static inline void fn_2_8D9DC(s32 mode) { ((void(*)(s32))0x806CCA70)(mode); }
 static inline void fn_2_8DB14(void) { ((void(*)(void))0x806CCBA8)(); }

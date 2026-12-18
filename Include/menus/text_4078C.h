@@ -23,6 +23,5 @@ static inline void fn_2_42388(void) { ((void(*)(void))0x8068141C)(); }
 static inline void fn_2_42474(void) { ((void(*)(void))0x80681508)(); }
 static inline void fn_2_42490(void) { ((void(*)(void))0x80681524)(); }
 static inline void fn_2_42638(void) { ((void(*)(void))0x806816CC)(); }
-static inline void fn_2_42708(void) { ((void(*)(void))0x8068179C)(); }
 
 #endif // !__MENUS_TEXT_4078C_H_

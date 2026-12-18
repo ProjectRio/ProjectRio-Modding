@@ -13,21 +13,9 @@
 #include "Include/Dolphin/mtx.h"
 #include "Include/Unknown/File_0x800bdd74.h"
 #include "Include/HugeAnimStruct.h"
+#include "Include/menus/menu_actor.h"
 
-typedef struct {
-    /* 0x00 */ void (*unk0)(s32);
-    /* 0x04 */ Vec pos;
-    /* 0x10 */ Vec rotation;
-    /* 0x1C */ u8 _pad0[0x26 - 0x1C];
-    /* 0x26 */ u8 unk26;
-    /* 0x27 */ u8 _pad1;
-} Rep0DERec28; // size 0x28
-_Static_assert(offsetof(Rep0DERec28, pos) == 0x4, "Rep0DERec28.pos is not at 0x4");
-_Static_assert(offsetof(Rep0DERec28, rotation) == 0x10, "Rep0DERec28.rotation is not at 0x10");
-_Static_assert(offsetof(Rep0DERec28, _pad0) == 0x1C, "Rep0DERec28._pad0 is not at 0x1C");
-_Static_assert(offsetof(Rep0DERec28, unk26) == 0x26, "Rep0DERec28.unk26 is not at 0x26");
-_Static_assert(offsetof(Rep0DERec28, _pad1) == 0x27, "Rep0DERec28._pad1 is not at 0x27");
-_Static_assert(sizeof(Rep0DERec28) == 0x28, "sizeof(Rep0DERec28) is not 0x28");
+typedef MenuActorEntry Rep0DERec28;
 
 typedef struct {
     /* 0x00 */ void *unk0;

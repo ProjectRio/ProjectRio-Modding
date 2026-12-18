@@ -11,6 +11,33 @@
 
 #include "Include/mssbTypes.h"
 
+typedef struct MenuTableTask {
+    /* 0x00 */ u8 _00[0x0C];
+    /* 0x0C */ struct DrawingSceneStruct *parent;
+    /* 0x10 */ s16 childState;
+    /* 0x12 */ u8 _12[2];
+    /* 0x14 */ u16 firstHandle;
+    /* 0x16 */ s16 _16;
+    /* 0x18 */ s16 _18;
+    /* 0x1A */ u8 _1A[2];
+    /* 0x1C */ u16 state;
+    /* 0x1E */ u16 _1E;
+    /* 0x20 */ u8 _20[8];
+    /* 0x28 */ s8 phase;
+} MenuTableTask;
+_Static_assert(offsetof(MenuTableTask, _00) == 0x0, "MenuTableTask._00 is not at 0x0");
+_Static_assert(offsetof(MenuTableTask, parent) == 0xC, "MenuTableTask.parent is not at 0xC");
+_Static_assert(offsetof(MenuTableTask, childState) == 0x10, "MenuTableTask.childState is not at 0x10");
+_Static_assert(offsetof(MenuTableTask, _12) == 0x12, "MenuTableTask._12 is not at 0x12");
+_Static_assert(offsetof(MenuTableTask, firstHandle) == 0x14, "MenuTableTask.firstHandle is not at 0x14");
+_Static_assert(offsetof(MenuTableTask, _16) == 0x16, "MenuTableTask._16 is not at 0x16");
+_Static_assert(offsetof(MenuTableTask, _18) == 0x18, "MenuTableTask._18 is not at 0x18");
+_Static_assert(offsetof(MenuTableTask, _1A) == 0x1A, "MenuTableTask._1A is not at 0x1A");
+_Static_assert(offsetof(MenuTableTask, state) == 0x1C, "MenuTableTask.state is not at 0x1C");
+_Static_assert(offsetof(MenuTableTask, _1E) == 0x1E, "MenuTableTask._1E is not at 0x1E");
+_Static_assert(offsetof(MenuTableTask, _20) == 0x20, "MenuTableTask._20 is not at 0x20");
+_Static_assert(offsetof(MenuTableTask, phase) == 0x28, "MenuTableTask.phase is not at 0x28");
+
 static inline void challengeMap(void) { ((void(*)(void))0x8069249C)(); }
 static inline void fn_2_535B0(void) { ((void(*)(void))0x80692644)(); }
 static inline void fn_2_5389C(void) { ((void(*)(void))0x80692930)(); }
@@ -29,8 +56,5 @@ static inline void fn_2_54844(void) { ((void(*)(void))0x806938D8)(); }
 static inline void fn_2_54848(void) { ((void(*)(void))0x806938DC)(); }
 static inline void fn_2_54874(void) { ((void(*)(void))0x80693908)(); }
 static inline void fn_2_54890(void) { ((void(*)(void))0x80693924)(); }
-static inline void fn_2_549B4(void) { ((void(*)(void))0x80693A48)(); }
-static inline void fn_2_54B38(void) { ((void(*)(void))0x80693BCC)(); }
-static inline void fn_2_54BAC(void) { ((void(*)(void))0x80693C40)(); }
 
 #endif // !__MENUS_TEXT_53408_H_

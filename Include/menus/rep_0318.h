@@ -11,5 +11,15 @@
 
 #include "Include/mssbTypes.h"
 
+#define lbl_2_rodata_368 VAR_ADDRESS(const char*, 0x806D6198)
+#define lbl_2_rodata_36C VAR_ADDRESS(const char*, 0x806D619C)
+#define lbl_2_rodata_370 VAR_ADDRESS(const char*, 0x806D61A0)
+#define lbl_2_rodata_374 VAR_ADDRESS(const char*, 0x806D61A4)
+#define lbl_2_rodata_378 VAR_ADDRESS(const char*, 0x806D61A8)
+#define lbl_2_rodata_37C VAR_ADDRESS(const char*, 0x806D61AC)
+#define lbl_2_rodata_380 VAR_ADDRESS(const char*, 0x806D61B0)
+#define lbl_2_rodata_384 VAR_ADDRESS(const char*, 0x806D61B4)
+#define lbl_2_rodata_388 VAR_ADDRESS(const char*, 0x806D61B8)
+#define lbl_2_rodata_38C VAR_ADDRESS(const char*, 0x806D61BC)
 
 #endif // !__MENUS_REP_0318_H_

@@ -12,6 +12,12 @@
 #include "Include/mssbTypes.h"
 #include "Include/Unknown/File_0x80034e20.h"
 
+static inline void fn_2_73994(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806B2A28)(scene, channel); }
+static inline s32 fn_2_73B54(s32 cursor) { return ((s32(*)(s32))0x806B2BE8)(cursor); }
+static inline s32 fn_2_73B94(s32 cursor) { return ((s32(*)(s32))0x806B2C28)(cursor); }
+static inline s32 fn_2_73BF0(s32 cursor) { return ((s32(*)(s32))0x806B2C84)(cursor); }
+static inline void fn_2_73CBC(MenuScene* scene) { ((void(*)(MenuScene*))0x806B2D50)(scene); }
+static inline void fn_2_73EFC(MenuScene* scene) { ((void(*)(MenuScene*))0x806B2F90)(scene); }
 static inline void fn_2_744C8(void) { ((void(*)(void))0x806B355C)(); }
 static inline void fn_2_74518(void) { ((void(*)(void))0x806B35AC)(); }
 static inline void fn_2_74564(MenuScene* scene) { ((void(*)(MenuScene*))0x806B35F8)(scene); }
@@ -19,8 +25,8 @@ static inline void fn_2_7463C(MenuScene* scene) { ((void(*)(MenuScene*))0x806B36
 static inline void fn_2_747FC(void) { ((void(*)(void))0x806B3890)(); }
 static inline void fn_2_74CD8(void) { ((void(*)(void))0x806B3D6C)(); }
 static inline void fn_2_74D8C(void) { ((void(*)(void))0x806B3E20)(); }
-static inline s32 fn_2_74DB8(s32 character) { return ((s32(*)(s32))0x806B3E4C)(character); }
-static inline void fn_2_74E14(MenuScene* scene, s32 a, s32 b, u8 c) { ((void(*)(MenuScene*, s32, s32, u8))0x806B3EA8)(scene, a, b, c); }
+static inline s32 fn_2_74DB8(E(s32, CHAR_ID) character) { return ((s32(*)(E(s32, CHAR_ID)))0x806B3E4C)(character); }
+static inline void fn_2_74E14(MenuScene* scene, s32 channel, s32 rating, u8 bar) { ((void(*)(MenuScene*, s32, s32, u8))0x806B3EA8)(scene, channel, rating, bar); }
 static inline void gfx_cssCharStatBars_and_sthgElse(MenuScene* scene, s32 port) { ((void(*)(MenuScene*, s32))0x806B3FD4)(scene, port); }
 E(u8, BOOL) fn_2_75B58(MenuScene *scene, s32 team);
 static inline void teamSelectionSetChemStars(MenuScene* scene, s32 team) { ((void(*)(MenuScene*, s32))0x806B4C78)(scene, team); }

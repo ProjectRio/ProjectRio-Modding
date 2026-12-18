@@ -16,11 +16,11 @@ static inline s32 AllocateSprite(s32 slot, s32 size) { return ((s32(*)(s32, s32)
 
 static inline void DrawNullSprite(void* vtx, s32 count) { ((void(*)(void*, s32))0x800B12A4)(vtx, count); }
 
-static inline void renderSprite(void* vtx, void* tex, u16 sMax, u16 tMax) { ((void(*)(void*, void*, u16, u16))0x800B1314)(vtx, tex, sMax, tMax); }
+static inline void renderSprite(void* vtx, void* tex, u32 sMax, u32 tMax) { ((void(*)(void*, void*, u32, u32))0x800B1314)(vtx, tex, sMax, tMax); }
 
 static inline void DrawSprite_TexObj(void* vtx, void* texObj) { ((void(*)(void*, void*))0x800B1350)(vtx, texObj); }
 
-static inline void DrawSprite(u32 flags, void* vtx, s32 count, void* texObj, u16 arg4, u16 arg5) { ((void(*)(u32, void*, s32, void*, u16, u16))0x800B1500)(flags, vtx, count, texObj, arg4, arg5); }
+static inline void DrawSprite(u32 flags, void* vtx, s32 count, void* texObj, u32 width, u32 height) { ((void(*)(u32, void*, s32, void*, u32, u32))0x800B1500)(flags, vtx, count, texObj, width, height); }
 
 static inline void setTextRenderingMode(s32 mode) { ((void(*)(s32))0x800B2160)(mode); }
 static inline BOOL fn_800B216C(GXBool compareEnable, GXCompare func, GXBool updateEnable) { return ((BOOL(*)(GXBool, GXCompare, GXBool))0x800B216C)(compareEnable, func, updateEnable); }

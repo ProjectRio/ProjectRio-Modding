@@ -102,13 +102,15 @@ _Static_assert(sizeof(ChallengeTrackingStruct) == 0x34, "sizeof(ChallengeTrackin
 typedef struct _SavedChallengeSlot {
     /*0x0*/ s16 charID;
     /*0x2*/ u8 battingOrder;
-    /*0x3*/ u8 fieldingPosition;
+    /*0x3*/ union {
+        u8 fieldingPosition;
+        E(s8, FIELDING_POSITION) signedFieldingPosition;
+    };
     /*0x4*/ u8 handedness; // FieldingArm * 2 + BattingStance
     /*0x5*/ u8 _5;
 } SavedChallengeSlot; // size: 0x6
 _Static_assert(offsetof(SavedChallengeSlot, charID) == 0x0, "SavedChallengeSlot.charID is not at 0x0");
 _Static_assert(offsetof(SavedChallengeSlot, battingOrder) == 0x2, "SavedChallengeSlot.battingOrder is not at 0x2");
-_Static_assert(offsetof(SavedChallengeSlot, fieldingPosition) == 0x3, "SavedChallengeSlot.fieldingPosition is not at 0x3");
 _Static_assert(offsetof(SavedChallengeSlot, handedness) == 0x4, "SavedChallengeSlot.handedness is not at 0x4");
 _Static_assert(offsetof(SavedChallengeSlot, _5) == 0x5, "SavedChallengeSlot._5 is not at 0x5");
 _Static_assert(sizeof(SavedChallengeSlot) == 0x6, "sizeof(SavedChallengeSlot) is not 0x6");
@@ -136,7 +138,10 @@ typedef struct _ChallengeState {
     /*0x441C*/ E(u8, CHALLENGE_CAPTAIN) captain; // column of the scout flag max tables
     /*0x441D*/ E(u8, CHAR_ID) captainCharID;
     /*0x441E*/ E(u8, CHALLENGE_CAPTAIN) opponentCaptain;
-    /*0x441F*/ E(u8, CHAR_ID) opponentCaptainCharID;
+    /*0x441F*/ union {
+        E(u8, CHAR_ID) opponentCaptainCharID;
+        E(s8, CHAR_ID) signedOpponentCaptainCharID;
+    };
     /*0x4420*/ u8 _4420[0x4422 - 0x4420];
     /*0x4422*/ u8 stage; // column of challengeIntermediateStarBUffs_CPU; >= 4 / >= 5 gate the Bowser fight handling
     /*0x4423*/ u8 _4423[0x4445 - 0x4423];
@@ -179,7 +184,6 @@ _Static_assert(offsetof(ChallengeState, _441B) == 0x441B, "ChallengeState._441B 
 _Static_assert(offsetof(ChallengeState, captain) == 0x441C, "ChallengeState.captain is not at 0x441C");
 _Static_assert(offsetof(ChallengeState, captainCharID) == 0x441D, "ChallengeState.captainCharID is not at 0x441D");
 _Static_assert(offsetof(ChallengeState, opponentCaptain) == 0x441E, "ChallengeState.opponentCaptain is not at 0x441E");
-_Static_assert(offsetof(ChallengeState, opponentCaptainCharID) == 0x441F, "ChallengeState.opponentCaptainCharID is not at 0x441F");
 _Static_assert(offsetof(ChallengeState, _4420) == 0x4420, "ChallengeState._4420 is not at 0x4420");
 _Static_assert(offsetof(ChallengeState, stage) == 0x4422, "ChallengeState.stage is not at 0x4422");
 _Static_assert(offsetof(ChallengeState, _4423) == 0x4423, "ChallengeState._4423 is not at 0x4423");

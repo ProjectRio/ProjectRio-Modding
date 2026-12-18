@@ -11,6 +11,53 @@
 
 #include "Include/mssbTypes.h"
 
+/* Per-channel card information. */
+typedef struct McardChannel {
+    /* 0x00 */ u64 serialNo;
+    /* 0x08 */ s32 probeResult;
+    /* 0x0C */ s32 memSize;
+    /* 0x10 */ s32 sectorSize;
+    /* 0x14 */ s32 freeBlocks;
+    /* 0x18 */ s32 freeBytes;
+    /* 0x1C */ s32 freeFiles;
+    /* 0x20 */ s32 userBlocks;
+    /* 0x24 */ u8 _24[4];
+} McardChannel; // size 0x28
+_Static_assert(offsetof(McardChannel, serialNo) == 0x0, "McardChannel.serialNo is not at 0x0");
+_Static_assert(offsetof(McardChannel, probeResult) == 0x8, "McardChannel.probeResult is not at 0x8");
+_Static_assert(offsetof(McardChannel, memSize) == 0xC, "McardChannel.memSize is not at 0xC");
+_Static_assert(offsetof(McardChannel, sectorSize) == 0x10, "McardChannel.sectorSize is not at 0x10");
+_Static_assert(offsetof(McardChannel, freeBlocks) == 0x14, "McardChannel.freeBlocks is not at 0x14");
+_Static_assert(offsetof(McardChannel, freeBytes) == 0x18, "McardChannel.freeBytes is not at 0x18");
+_Static_assert(offsetof(McardChannel, freeFiles) == 0x1C, "McardChannel.freeFiles is not at 0x1C");
+_Static_assert(offsetof(McardChannel, userBlocks) == 0x20, "McardChannel.userBlocks is not at 0x20");
+_Static_assert(offsetof(McardChannel, _24) == 0x24, "McardChannel._24 is not at 0x24");
+_Static_assert(sizeof(McardChannel) == 0x28, "sizeof(McardChannel) is not 0x28");
+
+typedef struct McardState {
+    /* 0x00 */ McardChannel chan[2];
+    /* 0x50 */ s32 result;
+    /* 0x54 */ u8 status;
+    /* 0x55 */ u8 operation;
+    /* 0x56 */ u8 hasBanner;
+    /* 0x57 */ u8 iconCount;
+    /* 0x58 */ s32 bytesTransferred;
+    /* 0x5C */ u8 progress;
+    /* 0x5D */ u8 _5D[3];
+} McardState; // size 0x60
+_Static_assert(offsetof(McardState, chan) == 0x0, "McardState.chan is not at 0x0");
+_Static_assert(offsetof(McardState, result) == 0x50, "McardState.result is not at 0x50");
+_Static_assert(offsetof(McardState, status) == 0x54, "McardState.status is not at 0x54");
+_Static_assert(offsetof(McardState, operation) == 0x55, "McardState.operation is not at 0x55");
+_Static_assert(offsetof(McardState, hasBanner) == 0x56, "McardState.hasBanner is not at 0x56");
+_Static_assert(offsetof(McardState, iconCount) == 0x57, "McardState.iconCount is not at 0x57");
+_Static_assert(offsetof(McardState, bytesTransferred) == 0x58, "McardState.bytesTransferred is not at 0x58");
+_Static_assert(offsetof(McardState, progress) == 0x5C, "McardState.progress is not at 0x5C");
+_Static_assert(offsetof(McardState, _5D) == 0x5D, "McardState._5D is not at 0x5D");
+_Static_assert(sizeof(McardState) == 0x60, "sizeof(McardState) is not 0x60");
+
+#define mcardState VAR_ADDRESS(McardState, 0x803C7838)
+
 typedef struct McardRequest {
     /* 0x00 */ const char* fileName;
     /* 0x04 */ void* buffer;
@@ -34,7 +81,14 @@ _Static_assert(offsetof(McardRequest, callbackArg) == 0x14, "McardRequest.callba
 _Static_assert(offsetof(McardRequest, flags) == 0x18, "McardRequest.flags is not at 0x18");
 
 static inline void mcardInit(void) { ((void(*)(void))0x800ACD44)(); }
-static inline void memoryCardRelatedFunction(McardRequest* req, int arg1, u64 serialNo) { ((void(*)(McardRequest*, int, u64))0x800AAEE4)(req, arg1, serialNo); }
+static inline void mcardStartProbe(void) { ((void(*)(void))0x800ACCE8)(); }
+static inline void mcardStopProbe(void) { ((void(*)(void))0x800ACCD4)(); }
+static inline void mcardCheckSpace(u8 chan, u8 async, s16 blocksNeeded, const char* fileName, u64 serialNo) { ((void(*)(u8, u8, s16, const char*, u64))0x800AB474)(chan, async, blocksNeeded, fileName, serialNo); }
+static inline void mcardLoad(McardRequest* req, u64 serialNo) { ((void(*)(McardRequest*, u64))0x800AA930)(req, serialNo); }
+static inline void mcardCheckFile(u8 chan, u8 async, const char* fileName, u64 serialNo, u8 useSerialNo) { ((void(*)(u8, u8, const char*, u64, u8))0x800AA34C)(chan, async, fileName, serialNo, useSerialNo); }
+static inline void mcardFormat(u8 chan, u8 async, u64 serialNo) { ((void(*)(u8, u8, u64))0x800A9E34)(chan, async, serialNo); }
+static inline void mcardDelete(u8 chan, u8 async, u64 serialNo) { ((void(*)(u8, u8, u64))0x800A9864)(chan, async, serialNo); }
+static inline void memoryCardRelatedFunction(McardRequest* req, u64 serialNo) { ((void(*)(McardRequest*, u64))0x800AAEE4)(req, serialNo); }
 void processBannerImage(const char* fileName, void* banner, s32 bannerSize, void* icon, s32 iconSize,
                         u32 iconSpeed, u32 animType, const char* title, const char* comment, s32 blocks);
 

@@ -58,7 +58,7 @@ static inline int runnerAI_ballHeldDecision(int runnerIdx) { return ((int(*)(int
 static inline int runnerAI_groundBallDecision(int runnerIdx, int fastestFielderFrames) { return ((int(*)(int, int))0x806C3B64)(runnerIdx, fastestFielderFrames); }
 static inline int runnerAI_flyBallDecision(int runnerIdx, int dropChanceGrade) { return ((int(*)(int, int))0x806C4108)(runnerIdx, dropChanceGrade); }
 static inline void runnerAI_updateUnusedBaseHoldFlag(int runnerIdx) { ((void(*)(int))0x806C47D8)(runnerIdx); }
-static inline int runnerAI_checkRunnerAheadBlocking(int runnerIdx, int dropChanceGrade, int* arg2) { return ((int(*)(int, int, int*))0x806C48D4)(runnerIdx, dropChanceGrade, arg2); }
+static inline int runnerAI_checkRunnerAheadBlocking(int runnerIdx, int dropChanceGrade, int* decisions) { return ((int(*)(int, int, int*))0x806C48D4)(runnerIdx, dropChanceGrade, decisions); }
 static inline int runnerAI_getRundownDirection(int runnerIdx) { return ((int(*)(int))0x806C4B04)(runnerIdx); }
 static inline void runnerAI_requestRunningDirection(int runnerIdx, long actionCode) { ((void(*)(int, long))0x806C4CD8)(runnerIdx, actionCode); }
 static inline void runnerAI_startSteals(void) { ((void(*)(void))0x806C4D44)(); }

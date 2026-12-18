@@ -12,9 +12,9 @@
 #include "Include/mssbTypes.h"
 #include "Include/Unknown/File_0x80034e20.h"
 
-static inline void cssAction_case9(MenuScene* scene, int slot) { ((void(*)(MenuScene*, int))0x806BB08C)(scene, slot); }
-static inline void fn_2_7D85C(MenuScene* scene, s32 slot) { ((void(*)(MenuScene*, s32))0x806BC8F0)(scene, slot); }
-static inline void fn_2_7DAB8(MenuScene* scene, s32 slot) { ((void(*)(MenuScene*, s32))0x806BCB4C)(scene, slot); }
-static inline void fn_2_7E194(MenuScene* scene, s32 slot) { ((void(*)(MenuScene*, s32))0x806BD228)(scene, slot); }
+static inline void cssAction_case9(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806BB08C)(scene, channel); }
+static inline void fn_2_7D85C(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806BC8F0)(scene, channel); }
+static inline void fn_2_7DAB8(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806BCB4C)(scene, channel); }
+static inline void fn_2_7E194(MenuScene* scene, s32 channel) { ((void(*)(MenuScene*, s32))0x806BD228)(scene, channel); }
 
 #endif // !__MENUS_TEXT_7BFF8_H_

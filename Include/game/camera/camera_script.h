@@ -60,14 +60,12 @@ typedef struct CamScriptHdr {
     /* 0x00 */ u8 _00[4];
     /* 0x04 */ u16 length;
     /* 0x06 */ s16 numTracks;
-    /* 0x08 */ u8* keys;
-    /* 0x0C */ u8* tracks[1];
+    /* 0x08 */ u8* streams[2]; // Stream 0 holds time keys. Channel N starts at stream N + 1.
 } CamScriptHdr;
 _Static_assert(offsetof(CamScriptHdr, _00) == 0x0, "CamScriptHdr._00 is not at 0x0");
 _Static_assert(offsetof(CamScriptHdr, length) == 0x4, "CamScriptHdr.length is not at 0x4");
 _Static_assert(offsetof(CamScriptHdr, numTracks) == 0x6, "CamScriptHdr.numTracks is not at 0x6");
-_Static_assert(offsetof(CamScriptHdr, keys) == 0x8, "CamScriptHdr.keys is not at 0x8");
-_Static_assert(offsetof(CamScriptHdr, tracks) == 0xC, "CamScriptHdr.tracks is not at 0xC");
+_Static_assert(offsetof(CamScriptHdr, streams) == 0x8, "CamScriptHdr.streams is not at 0x8");
 
 typedef struct CamScriptKey {
     /* 0x00 */ f32 _00;
@@ -298,9 +296,7 @@ _Static_assert(sizeof(CamScript) == 0x9BC, "sizeof(CamScript) is not 0x9BC");
 static inline void fn_3_FC448(void) { ((void(*)(void))0x8073B4DC)(); }
 static inline void fn_3_FC938(void) { ((void(*)(void))0x8073B9CC)(); }
 static inline int fn_3_FCE38(int idx, f32 t) { return ((int(*)(int, f32))0x8073BECC)(idx, t); }
-static inline void fn_3_FCEAC(void) { ((void(*)(void))0x8073BF40)(); }
 static inline int fn_3_FCEB0(f32 t) { return ((int(*)(f32))0x8073BF44)(t); }
-static inline void fn_3_FCF20(void) { ((void(*)(void))0x8073BFB4)(); }
 static inline void fn_3_FCF24(void) { ((void(*)(void))0x8073BFB8)(); }
 static inline void fn_3_FD408(u32 idx, VecXYZ* outPos, f32* outExtra) { ((void(*)(u32, VecXYZ*, f32*))0x8073C49C)(idx, outPos, outExtra); }
 static inline void fn_3_FD4DC(void) { ((void(*)(void))0x8073C570)(); }

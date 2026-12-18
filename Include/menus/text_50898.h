@@ -27,15 +27,12 @@ static inline void fn_2_51190(u32 arg0, u32 arg1) { ((void(*)(u32, u32))0x806902
 static inline void fn_2_512B4(void) { ((void(*)(void))0x80690348)(); }
 static inline u32 fn_2_512B8(void) { return ((u32(*)(void))0x8069034C)(); }
 static inline void fn_2_512C0(s32 idx) { ((void(*)(s32))0x80690354)(idx); }
-static inline void fn_2_51358(void) { ((void(*)(void))0x806903EC)(); }
 static inline void fn_2_5135C(u8* arg0, s32 idx) { ((void(*)(u8*, s32))0x806903F0)(arg0, idx); }
 static inline void fn_2_513DC(void) { ((void(*)(void))0x80690470)(); }
 static inline void fn_2_513E0(void) { ((void(*)(void))0x80690474)(); }
 static inline void fn_2_513E4(void) { ((void(*)(void))0x80690478)(); }
 static inline u16 fn_2_513E8(u16* p, u16 idx) { return ((u16(*)(u16*, u16))0x8069047C)(p, idx); }
-static inline void fn_2_5146C(void) { ((void(*)(void))0x80690500)(); }
 static inline u16 fn_2_51470(s32 idx, u16 mode) { return ((u16(*)(s32, u16))0x80690504)(idx, mode); }
-static inline void fn_2_51568(void) { ((void(*)(void))0x806905FC)(); }
 static inline u32 fn_2_5156C(s32 idx, u16 mode) { return ((u32(*)(s32, u16))0x80690600)(idx, mode); }
 static inline void fn_2_515DC(u8 arg0) { ((void(*)(u8))0x80690670)(arg0); }
 static inline void fn_2_5163C(void) { ((void(*)(void))0x806906D0)(); }

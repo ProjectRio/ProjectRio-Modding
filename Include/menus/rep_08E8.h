@@ -14,8 +14,8 @@
 static inline void fn_2_46C88(void* self) { ((void(*)(void*))0x80685D1C)(self); }
 static inline BOOL fn_2_46D00(void) { return ((BOOL(*)(void))0x80685D94)(); }
 static inline void fn_2_46D34(s32 delta) { ((void(*)(s32))0x80685DC8)(delta); }
-static inline void fn_2_46D94(s16* timer, s16* value, s16 step, s16 period, u16 flags) { ((void(*)(s16*, s16*, s16, s16, u16))0x80685E28)(timer, value, step, period, flags); }
-static inline void fn_2_472C4(s16* timer, s16* value, s16 step, s16 period, s16 flags) { ((void(*)(s16*, s16*, s16, s16, s16))0x80686358)(timer, value, step, period, flags); }
+static inline void fn_2_46D94(s16* cursor, s16* page, s16 count, s16 pageSize, u32 flags) { ((void(*)(s16*, s16*, s16, s16, u32))0x80685E28)(cursor, page, count, pageSize, flags); }
+static inline void fn_2_472C4(s16* cursor, s16* page, s16 count, s16 pageSize, s16 flags) { ((void(*)(s16*, s16*, s16, s16, s16))0x80686358)(cursor, page, count, pageSize, flags); }
 static inline void fn_2_474F8(void) { ((void(*)(void))0x8068658C)(); }
 static inline void fn_2_474FC(void) { ((void(*)(void))0x80686590)(); }
 static inline void fn_2_47540(void) { ((void(*)(void))0x806865D4)(); }

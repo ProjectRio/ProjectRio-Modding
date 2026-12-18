@@ -381,21 +381,23 @@ _Static_assert(offsetof(StatisticsPitcher, strikeouts) == 0x1C, "StatisticsPitch
 _Static_assert(offsetof(StatisticsPitcher, starPitchesThrown) == 0x1D, "StatisticsPitcher.starPitchesThrown is not at 0x1D");
 _Static_assert(sizeof(StatisticsPitcher) == 0x1E, "sizeof(StatisticsPitcher) is not 0x1E");
 
-// One saved Challenge-mode team (Ghidra: challengeRostersStruct).
-// Four 9-character lineups, 0x12 bytes apart (the default at 0x00, then
-// alternates at 0x12/0x24/0x36). The character-select code reads them as
-// charID[lineup * 0x12 + slot] (fn_2_A288, loadDefaultLineup in text_0323C.c).
 typedef struct {
-    /* 0x00 */ u8 charID[9];
-    /* 0x09 */ u8 _09[0x12 - 0x09];
-    /* 0x12 */ u8 altLineup1CharID[9]; // Ghidra: characterTypes (no code support)
-    /* 0x1B */ u8 _1B[0x48 - 0x1B];    // alternate lineups 2 and 3 (0x24, 0x36), same layout
+    /* 0x00 */ E(u8, CHAR_ID) charID[9];
+    /* 0x09 */ u8 _09[0x12 - 0x09]; // 0x0A in all 48 retail presets
+} ChallengePreset; // size: 0x12
+_Static_assert(offsetof(ChallengePreset, charID) == 0x0, "ChallengePreset.charID is not at 0x0");
+_Static_assert(offsetof(ChallengePreset, _09) == 0x9, "ChallengePreset._09 is not at 0x9");
+_Static_assert(sizeof(ChallengePreset) == 0x12, "sizeof(ChallengePreset) is not 0x12");
+
+typedef union {
+    ChallengePreset presets[4];
+    struct {
+        /* 0x00 */ u8 charID[9];
+        /* 0x09 */ u8 _09[0x12 - 0x09];
+        /* 0x12 */ u8 altLineup1CharID[9];
+        /* 0x1B */ u8 _1B[0x48 - 0x1B];
+    };
 } ChallengeRoster; // size: 0x48
-_Static_assert(offsetof(ChallengeRoster, charID) == 0x0, "ChallengeRoster.charID is not at 0x0");
-_Static_assert(offsetof(ChallengeRoster, _09) == 0x9, "ChallengeRoster._09 is not at 0x9");
-_Static_assert(offsetof(ChallengeRoster, altLineup1CharID) == 0x12, "ChallengeRoster.altLineup1CharID is not at 0x12");
-_Static_assert(offsetof(ChallengeRoster, _1B) == 0x1B, "ChallengeRoster._1B is not at 0x1B");
-_Static_assert(sizeof(ChallengeRoster) == 0x48, "sizeof(ChallengeRoster) is not 0x48");
 
 // lbl_80353260: one entry per roster slot, per team.
 typedef struct {
@@ -581,9 +583,16 @@ _Static_assert(sizeof(StatsScreenScoresStruct) == 0x108, "sizeof(StatsScreenScor
  * offsets (0x2a/0x2e/0x32/.../0x46) into both this object and the
  * unrelated lineUpInfoStruct just past it, which only produces the
  * target's distinct @ha/@l relocation if it is its own symbol. Split out
- * in config/GYQE01/symbols.txt as lbl_80353B98; declared raw here since,
- * like lineUpInfoStruct, no header currently types it. */
-#define lbl_80353B98 ARRAY_1D_ADDRESS(u8, 0x48, 0x80353B98)
+ * in config/GYQE01/symbols.txt as lbl_80353B98. It has the same
+ * per-team, per-slot lineup layout as lineUpInfoStruct. */
+typedef struct {
+    s8 rosterSlot;
+    s8 battingOrder;
+    E(s8, FIELDING_POSITION) fieldingPosition;
+    E(s8, BOOL) inLineup;
+} LineUpInfo;
+
+#define lbl_80353B98 ARRAY_2D_ADDRESS(LineUpInfo, 2, 9, 0x80353B98)
 
 /* Captain-select grid position -> character id (0x800FE5D4). */
 #define mapCaptainCursorPositionToCharID ARRAY_1D_ADDRESS(u8, 12, 0x800FE5D4)
@@ -592,13 +601,15 @@ _Static_assert(sizeof(StatsScreenScoresStruct) == 0x108, "sizeof(StatsScreenScor
  * Two per-port cursor bytes, then the drafted rosters. */
 typedef struct {
     /* 0x00 */ E(s8, CHAR_ID) rosterCharID[2][9];
-    /* 0x12 */ u8 positionSwapMapping[2][9];
+    /* 0x12 */ union {
+        u8 positionSwapMapping[2][9];
+        E(s8, FIELDING_POSITION) signedPositionSwapMapping[2][9];
+    };
     /* 0x24 */ u8 chemWCaptain[2][9];
     /* 0x36 */ u8 unused[2][9];
     /* 0x48 */ u8 rosterSpotFilledInd[2][9];
 } structCharSelect; // size: 0x5A
 _Static_assert(offsetof(structCharSelect, rosterCharID) == 0x0, "structCharSelect.rosterCharID is not at 0x0");
-_Static_assert(offsetof(structCharSelect, positionSwapMapping) == 0x12, "structCharSelect.positionSwapMapping is not at 0x12");
 _Static_assert(offsetof(structCharSelect, chemWCaptain) == 0x24, "structCharSelect.chemWCaptain is not at 0x24");
 _Static_assert(offsetof(structCharSelect, unused) == 0x36, "structCharSelect.unused is not at 0x36");
 _Static_assert(offsetof(structCharSelect, rosterSpotFilledInd) == 0x48, "structCharSelect.rosterSpotFilledInd is not at 0x48");

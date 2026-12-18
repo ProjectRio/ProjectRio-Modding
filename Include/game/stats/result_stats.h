@@ -11,6 +11,49 @@
 
 #include "Include/mssbTypes.h"
 
+typedef struct {
+    /* 0x0 */ u8 winningPitcher;
+    /* 0x1 */ u8 goAheadRbiHit;
+    /* 0x2 */ u8 homeRun;
+    /* 0x3 */ u8 batterStat22;
+    /* 0x4 */ u8 goAheadRbiOther;
+    /* 0x5 */ u8 bigPlay;
+    /* 0x6 */ u8 strikeout;
+    /* 0x7 */ u8 rbi;
+    /* 0x8 */ u8 hitOrWalk;
+    /* 0x9 */ u8 stolenBase;
+    /* 0xA */ u8 _0A[2];
+} MVPPointWeights; // size: 0xC
+_Static_assert(offsetof(MVPPointWeights, winningPitcher) == 0x0, "MVPPointWeights.winningPitcher is not at 0x0");
+_Static_assert(offsetof(MVPPointWeights, goAheadRbiHit) == 0x1, "MVPPointWeights.goAheadRbiHit is not at 0x1");
+_Static_assert(offsetof(MVPPointWeights, homeRun) == 0x2, "MVPPointWeights.homeRun is not at 0x2");
+_Static_assert(offsetof(MVPPointWeights, batterStat22) == 0x3, "MVPPointWeights.batterStat22 is not at 0x3");
+_Static_assert(offsetof(MVPPointWeights, goAheadRbiOther) == 0x4, "MVPPointWeights.goAheadRbiOther is not at 0x4");
+_Static_assert(offsetof(MVPPointWeights, bigPlay) == 0x5, "MVPPointWeights.bigPlay is not at 0x5");
+_Static_assert(offsetof(MVPPointWeights, strikeout) == 0x6, "MVPPointWeights.strikeout is not at 0x6");
+_Static_assert(offsetof(MVPPointWeights, rbi) == 0x7, "MVPPointWeights.rbi is not at 0x7");
+_Static_assert(offsetof(MVPPointWeights, hitOrWalk) == 0x8, "MVPPointWeights.hitOrWalk is not at 0x8");
+_Static_assert(offsetof(MVPPointWeights, stolenBase) == 0x9, "MVPPointWeights.stolenBase is not at 0x9");
+_Static_assert(offsetof(MVPPointWeights, _0A) == 0xA, "MVPPointWeights._0A is not at 0xA");
+_Static_assert(sizeof(MVPPointWeights) == 0xC, "sizeof(MVPPointWeights) is not 0xC");
+
+typedef struct {
+    /* 0x0 */ u8 outsWhileLeading;
+    /* 0x1 */ u8 holdEligible;
+    /* 0x2 */ s8 pitcherMark; // -1 until the player pitches in this inning
+    /* 0x3 */ E(s8, FIELDING_POSITION) lastFieldingPosition;
+    /* 0x4 */ s8 _04;
+} PitchingInfo; // size: 0x5
+_Static_assert(offsetof(PitchingInfo, outsWhileLeading) == 0x0, "PitchingInfo.outsWhileLeading is not at 0x0");
+_Static_assert(offsetof(PitchingInfo, holdEligible) == 0x1, "PitchingInfo.holdEligible is not at 0x1");
+_Static_assert(offsetof(PitchingInfo, pitcherMark) == 0x2, "PitchingInfo.pitcherMark is not at 0x2");
+_Static_assert(offsetof(PitchingInfo, lastFieldingPosition) == 0x3, "PitchingInfo.lastFieldingPosition is not at 0x3");
+_Static_assert(offsetof(PitchingInfo, _04) == 0x4, "PitchingInfo._04 is not at 0x4");
+_Static_assert(sizeof(PitchingInfo) == 0x5, "sizeof(PitchingInfo) is not 0x5");
+
+#define pitchingInfo_A_H ARRAY_2D_ADDRESS(PitchingInfo, 2, 9, 0x80893B18)
+#define mvpPointWeights VAR_ADDRESS(MVPPointWeights, 0x807B76F8)
+
 static inline void MVPCalculation(void) { ((void(*)(void))0x806B4A50)(); }
 static inline void winningPitcher(void) { ((void(*)(void))0x806B5208)(); }
 static inline void endOfGameStats_MVP(void) { ((void(*)(void))0x806B55EC)(); }

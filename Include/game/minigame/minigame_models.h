@@ -87,16 +87,8 @@ static inline void mm_LoadBobombDerbyModels(void) { ((void(*)(void))0x8075BD94)(
 static inline void mm_CleanupResources(void) { ((void(*)(void))0x8075BF98)(); }
 static inline void mm_UnloadModels(void) { ((void(*)(void))0x8075C018)(); }
 static inline void mm_LoadModels(void) { ((void(*)(void))0x8075C244)(); }
-static inline void mm_LoadModelAsset(int asset, int start, int count, int a, int b) { ((void(*)(int, int, int, int, int))0x8075C35C)(asset, start, count, a, b); }
+static inline void mm_LoadModelAsset(int asset, int start, int count, int animation, int skin) { ((void(*)(int, int, int, int, int))0x8075C35C)(asset, start, count, animation, skin); }
 static inline void mm_ParseCommonArchive(void) { ((void(*)(void))0x8075C440)(); }
 static inline int mm_LoadCommonArchiveStep(void) { return ((int(*)(void))0x8075C734)(); }
-static inline void mm_DrawResultCode(void) { ((void(*)(void))0x8075C814)(); }
-static inline void mm_EncodeResultCode(u8* out, u8* raw, u8 a, u8 b) { ((void(*)(u8*, u8*, u8, u8))0x8075CB60)(out, raw, a, b); }
-static inline u16 mm_Crc16(u8* data, u32 len) { return ((u16(*)(u8*, u32))0x8075CE58)(data, len); }
-static inline void fn_3_11DE80(void) { ((void(*)(void))0x8075CF14)(); }
-static inline void fn_3_11DECC(void) { ((void(*)(void))0x8075CF60)(); }
-static inline void fn_3_11E308(void) { ((void(*)(void))0x8075D39C)(); }
-static inline void fn_3_11E364(void) { ((void(*)(void))0x8075D3F8)(); }
-static inline void fn_3_11E7C4(void) { ((void(*)(void))0x8075D858)(); }
 
 #endif // !__GAME_MINIGAME_MINIGAME_MODELS_H_

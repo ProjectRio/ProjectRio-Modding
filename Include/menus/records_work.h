@@ -11,6 +11,15 @@
 
 #include "Include/mssbTypes.h"
 
+typedef struct RecordCharacterFlags {
+    u8 _0000[0xCF18];
+    /* 0xCF18 */ u8 flags[NUM_CHOOSABLE_CHARACTERS];
+    u8 _CF4E[0xCF64 - 0xCF4E];
+} RecordCharacterFlags;
+_Static_assert(offsetof(RecordCharacterFlags, flags) == 0xCF18, "RecordCharacterFlags.flags is not at 0xCF18");
+
+#define lbl_80354768 VAR_ADDRESS(RecordCharacterFlags, 0x80354768)
+
 typedef struct RecordScore {
     s32 value;
     s16 _4;
@@ -51,7 +60,8 @@ _Static_assert(offsetof(SavedRecords, _400) == 0x400, "SavedRecords._400 is not 
 typedef struct RecordsWork {
     u8 _000000[0x1972BC];
     /* 0x1972BC */ u8 _1972BC;
-    u8 _1972BD[3];
+    u8 _1972BD;
+    /* 0x1972BE */ s16 _1972BE;
     /* 0x1972C0 */ u8 _1972C0;
     u8 _1972C1[3];
     /* 0x1972C4 */ RecordRankings rankings;
@@ -66,15 +76,33 @@ typedef struct RecordsWork {
     /* 0x1976FA */ s16 selectedGroup;
     u8 _1976FC[2];
     /* 0x1976FE */ s16 _1976FE;
-    u8 _197700[6];
+    u8 _197700[2];
+    /* 0x197702 */ s16 _197702;
+    u8 _197704[2];
     /* 0x197706 */ s16 selectedCharacter;
-    u8 _197708[0x19785E - 0x197708];
+    /* 0x197708 */ s16 cursorColumn;
+    /* 0x19770A */ s16 cursorRow;
+    u8 _19770C[0x19772E - 0x19770C];
+    /* 0x19772E */ s16 _19772E;
+    /* 0x197730 */ s16 _197730;
+    /* 0x197732 */ s16 _197732;
+    u8 _197734[0x197746 - 0x197734];
+    /* 0x197746 */ s16 _197746;
+    u8 _197748[0x197845 - 0x197748];
+    /* 0x197845 */ u8 _197845;
+    /* 0x197846 */ u8 _197846;
+    u8 _197847;
+    /* 0x197848 */ u8 _197848;
+    u8 _197849;
+    /* 0x19784A */ u8 _19784A;
+    u8 _19784B[0x19785E - 0x19784B];
     /* 0x19785E */ s8 _19785E;
     u8 _19785F[3];
     /* 0x197862 */ s8 showSampleRecords;
     /* 0x197863 */ s8 activePort;
 } RecordsWork;
 _Static_assert(offsetof(RecordsWork, _1972BC) == 0x1972BC, "RecordsWork._1972BC is not at 0x1972BC");
+_Static_assert(offsetof(RecordsWork, _1972BE) == 0x1972BE, "RecordsWork._1972BE is not at 0x1972BE");
 _Static_assert(offsetof(RecordsWork, _1972C0) == 0x1972C0, "RecordsWork._1972C0 is not at 0x1972C0");
 _Static_assert(offsetof(RecordsWork, rankings) == 0x1972C4, "RecordsWork.rankings is not at 0x1972C4");
 _Static_assert(offsetof(RecordsWork, character) == 0x197404, "RecordsWork.character is not at 0x197404");
@@ -85,7 +113,18 @@ _Static_assert(offsetof(RecordsWork, debugSelection) == 0x1976A0, "RecordsWork.d
 _Static_assert(offsetof(RecordsWork, _1976A4) == 0x1976A4, "RecordsWork._1976A4 is not at 0x1976A4");
 _Static_assert(offsetof(RecordsWork, selectedGroup) == 0x1976FA, "RecordsWork.selectedGroup is not at 0x1976FA");
 _Static_assert(offsetof(RecordsWork, _1976FE) == 0x1976FE, "RecordsWork._1976FE is not at 0x1976FE");
+_Static_assert(offsetof(RecordsWork, _197702) == 0x197702, "RecordsWork._197702 is not at 0x197702");
 _Static_assert(offsetof(RecordsWork, selectedCharacter) == 0x197706, "RecordsWork.selectedCharacter is not at 0x197706");
+_Static_assert(offsetof(RecordsWork, cursorColumn) == 0x197708, "RecordsWork.cursorColumn is not at 0x197708");
+_Static_assert(offsetof(RecordsWork, cursorRow) == 0x19770A, "RecordsWork.cursorRow is not at 0x19770A");
+_Static_assert(offsetof(RecordsWork, _19772E) == 0x19772E, "RecordsWork._19772E is not at 0x19772E");
+_Static_assert(offsetof(RecordsWork, _197730) == 0x197730, "RecordsWork._197730 is not at 0x197730");
+_Static_assert(offsetof(RecordsWork, _197732) == 0x197732, "RecordsWork._197732 is not at 0x197732");
+_Static_assert(offsetof(RecordsWork, _197746) == 0x197746, "RecordsWork._197746 is not at 0x197746");
+_Static_assert(offsetof(RecordsWork, _197845) == 0x197845, "RecordsWork._197845 is not at 0x197845");
+_Static_assert(offsetof(RecordsWork, _197846) == 0x197846, "RecordsWork._197846 is not at 0x197846");
+_Static_assert(offsetof(RecordsWork, _197848) == 0x197848, "RecordsWork._197848 is not at 0x197848");
+_Static_assert(offsetof(RecordsWork, _19784A) == 0x19784A, "RecordsWork._19784A is not at 0x19784A");
 _Static_assert(offsetof(RecordsWork, _19785E) == 0x19785E, "RecordsWork._19785E is not at 0x19785E");
 _Static_assert(offsetof(RecordsWork, showSampleRecords) == 0x197862, "RecordsWork.showSampleRecords is not at 0x197862");
 _Static_assert(offsetof(RecordsWork, activePort) == 0x197863, "RecordsWork.activePort is not at 0x197863");
@@ -97,7 +136,7 @@ extern struct {
     /* 0xC6 */ u8 flags[5][4];
     u8 _DA[0xF4 - 0xDA];
     /* 0xF4 */ u8 _F4;
-    u8 _F5[0x130 - 0xF5];
+    u8 _F5[0xF8 - 0xF5];
 } *lbl_2_bss_1A8244;
 // [unresolved] extern SavedRecords *lbl_2_bss_1A8240;
 #define lbl_2_data_20C48 VAR_ADDRESS(s16*, 0x806F7C88)

@@ -265,105 +265,6 @@ _Static_assert(offsetof(MGFxActor, _253) == 0x253, "MGFxActor._253 is not at 0x2
 _Static_assert(offsetof(MGFxActor, slotIndex) == 0x254, "MGFxActor.slotIndex is not at 0x254");
 _Static_assert(offsetof(MGFxActor, animIndex) == 0x255, "MGFxActor.animIndex is not at 0x255");
 
-/* First part of the minigame effect tuning data (.data object minigameFxData, 0x266A8..0x26B9C). */
-typedef struct _MGFxBase {
-    /*0x000*/ f32 chompTrailScale[2];
-    /*0x008*/ MGFxSlot slotsA[3];
-    /*0x0F8*/ MGFxHeader headerA;
-    /*0x13C*/ s16 effectIds[4][2];
-    /*0x14C*/ MGFxSlot slotsB[3];
-    /*0x23C*/ MGFxSlot* slotPtrs[3];
-    /*0x248*/ u8 _248[0xC];
-    /*0x254*/ s32 offsets[54][3];
-    /*0x4DC*/ u32 colors[4];
-    /*0x4EC*/ f32 tail[2];
-} MGFxBase; // size: 0x4F4
-_Static_assert(offsetof(MGFxBase, chompTrailScale) == 0x0, "MGFxBase.chompTrailScale is not at 0x0");
-_Static_assert(offsetof(MGFxBase, slotsA) == 0x8, "MGFxBase.slotsA is not at 0x8");
-_Static_assert(offsetof(MGFxBase, headerA) == 0xF8, "MGFxBase.headerA is not at 0xF8");
-_Static_assert(offsetof(MGFxBase, effectIds) == 0x13C, "MGFxBase.effectIds is not at 0x13C");
-_Static_assert(offsetof(MGFxBase, slotsB) == 0x14C, "MGFxBase.slotsB is not at 0x14C");
-_Static_assert(offsetof(MGFxBase, slotPtrs) == 0x23C, "MGFxBase.slotPtrs is not at 0x23C");
-_Static_assert(offsetof(MGFxBase, _248) == 0x248, "MGFxBase._248 is not at 0x248");
-_Static_assert(offsetof(MGFxBase, offsets) == 0x254, "MGFxBase.offsets is not at 0x254");
-_Static_assert(offsetof(MGFxBase, colors) == 0x4DC, "MGFxBase.colors is not at 0x4DC");
-_Static_assert(offsetof(MGFxBase, tail) == 0x4EC, "MGFxBase.tail is not at 0x4EC");
-_Static_assert(sizeof(MGFxBase) == 0x4F4, "sizeof(MGFxBase) is not 0x4F4");
-
-/* View of minigameFxData extended over the small tables that follow it (.data 0x266A8..0x26F00); used where the code addresses those tables relative to minigameFxData. */
-typedef struct _MGFxData {
-    /*0x000*/ f32 chompTrailScale[2];
-    /*0x008*/ MGFxSlot slotsA[3];
-    /*0x0F8*/ MGFxHeader headerA;
-    /*0x13C*/ s16 effectIds[4][2];
-    /*0x14C*/ MGFxSlot slotsB[3];
-    /*0x23C*/ MGFxSlot* slotPtrs[3];
-    /*0x248*/ u8 _248[0xC];
-    /*0x254*/ s32 offsets[54][3];
-    /*0x4DC*/ u32 colors[4];
-    /*0x4EC*/ f32 tail[2];
-    /*0x4F4*/ u16 quadUv[4][2];
-    /*0x504*/ f32 trailLo;
-    /*0x508*/ f32 trailHi;
-    /*0x50C*/ Vec hitOffset;
-    /*0x518*/ s32 hitParams[7];
-    /*0x534*/ s32 itemFxA[4];
-    /*0x544*/ s32 itemFxB[4];
-    /*0x554*/ s32 itemFxC[4];
-    /*0x564*/ s32 itemFxD[4];
-    /*0x574*/ f32 corners[8];
-    /*0x594*/ s32 fxE[22];
-    /*0x5EC*/ s32 fxF[9];
-    /*0x610*/ u8 fxG[0x18];
-    /*0x628*/ s32 fxH[12];
-    /*0x658*/ s32 fxI[20];
-    /*0x6A8*/ Vec fxJ;
-    /*0x6B4*/ s32 fxK[11];
-    /*0x6E0*/ s32 fxL[15];
-    /*0x71C*/ s32 fxM[15];
-    /*0x758*/ f32 fxN[9];
-    /*0x77C*/ s32 fxO[7];
-    /*0x798*/ s32 fxP[15];
-    /*0x7D4*/ s32 fxQ[8];
-    /*0x7F4*/ s32 fxR[25];
-} MGFxData; // size: 0x858
-_Static_assert(offsetof(MGFxData, chompTrailScale) == 0x0, "MGFxData.chompTrailScale is not at 0x0");
-_Static_assert(offsetof(MGFxData, slotsA) == 0x8, "MGFxData.slotsA is not at 0x8");
-_Static_assert(offsetof(MGFxData, headerA) == 0xF8, "MGFxData.headerA is not at 0xF8");
-_Static_assert(offsetof(MGFxData, effectIds) == 0x13C, "MGFxData.effectIds is not at 0x13C");
-_Static_assert(offsetof(MGFxData, slotsB) == 0x14C, "MGFxData.slotsB is not at 0x14C");
-_Static_assert(offsetof(MGFxData, slotPtrs) == 0x23C, "MGFxData.slotPtrs is not at 0x23C");
-_Static_assert(offsetof(MGFxData, _248) == 0x248, "MGFxData._248 is not at 0x248");
-_Static_assert(offsetof(MGFxData, offsets) == 0x254, "MGFxData.offsets is not at 0x254");
-_Static_assert(offsetof(MGFxData, colors) == 0x4DC, "MGFxData.colors is not at 0x4DC");
-_Static_assert(offsetof(MGFxData, tail) == 0x4EC, "MGFxData.tail is not at 0x4EC");
-_Static_assert(offsetof(MGFxData, quadUv) == 0x4F4, "MGFxData.quadUv is not at 0x4F4");
-_Static_assert(offsetof(MGFxData, trailLo) == 0x504, "MGFxData.trailLo is not at 0x504");
-_Static_assert(offsetof(MGFxData, trailHi) == 0x508, "MGFxData.trailHi is not at 0x508");
-_Static_assert(offsetof(MGFxData, hitOffset) == 0x50C, "MGFxData.hitOffset is not at 0x50C");
-_Static_assert(offsetof(MGFxData, hitParams) == 0x518, "MGFxData.hitParams is not at 0x518");
-_Static_assert(offsetof(MGFxData, itemFxA) == 0x534, "MGFxData.itemFxA is not at 0x534");
-_Static_assert(offsetof(MGFxData, itemFxB) == 0x544, "MGFxData.itemFxB is not at 0x544");
-_Static_assert(offsetof(MGFxData, itemFxC) == 0x554, "MGFxData.itemFxC is not at 0x554");
-_Static_assert(offsetof(MGFxData, itemFxD) == 0x564, "MGFxData.itemFxD is not at 0x564");
-_Static_assert(offsetof(MGFxData, corners) == 0x574, "MGFxData.corners is not at 0x574");
-_Static_assert(offsetof(MGFxData, fxE) == 0x594, "MGFxData.fxE is not at 0x594");
-_Static_assert(offsetof(MGFxData, fxF) == 0x5EC, "MGFxData.fxF is not at 0x5EC");
-_Static_assert(offsetof(MGFxData, fxG) == 0x610, "MGFxData.fxG is not at 0x610");
-_Static_assert(offsetof(MGFxData, fxH) == 0x628, "MGFxData.fxH is not at 0x628");
-_Static_assert(offsetof(MGFxData, fxI) == 0x658, "MGFxData.fxI is not at 0x658");
-_Static_assert(offsetof(MGFxData, fxJ) == 0x6A8, "MGFxData.fxJ is not at 0x6A8");
-_Static_assert(offsetof(MGFxData, fxK) == 0x6B4, "MGFxData.fxK is not at 0x6B4");
-_Static_assert(offsetof(MGFxData, fxL) == 0x6E0, "MGFxData.fxL is not at 0x6E0");
-_Static_assert(offsetof(MGFxData, fxM) == 0x71C, "MGFxData.fxM is not at 0x71C");
-_Static_assert(offsetof(MGFxData, fxN) == 0x758, "MGFxData.fxN is not at 0x758");
-_Static_assert(offsetof(MGFxData, fxO) == 0x77C, "MGFxData.fxO is not at 0x77C");
-_Static_assert(offsetof(MGFxData, fxP) == 0x798, "MGFxData.fxP is not at 0x798");
-_Static_assert(offsetof(MGFxData, fxQ) == 0x7D4, "MGFxData.fxQ is not at 0x7D4");
-_Static_assert(offsetof(MGFxData, fxR) == 0x7F4, "MGFxData.fxR is not at 0x7F4");
-_Static_assert(sizeof(MGFxData) == 0x858, "sizeof(MGFxData) is not 0x858");
-
-
 /* Texture record as read by the quad drawer. */
 typedef struct _MGTexRecord {
     /*0x00*/ void* image;
@@ -404,39 +305,11 @@ _Static_assert(offsetof(MGQuadVertex, s) == 0x10, "MGQuadVertex.s is not at 0x10
 _Static_assert(offsetof(MGQuadVertex, t) == 0x12, "MGQuadVertex.t is not at 0x12");
 _Static_assert(sizeof(MGQuadVertex) == 0x14, "sizeof(MGQuadVertex) is not 0x14");
 
-/* First part of the minigame effect tuning data (.data object minigameFxData). */
-typedef struct _MGFxHead {
-    /*0x000*/ f32 trailScale[2];
-    /*0x008*/ MGFxSlot slotsA[3];
-    /*0x0F8*/ MGFxHeader headerA;
-} MGFxHead; // size: 0x13C
-_Static_assert(offsetof(MGFxHead, trailScale) == 0x0, "MGFxHead.trailScale is not at 0x0");
-_Static_assert(offsetof(MGFxHead, slotsA) == 0x8, "MGFxHead.slotsA is not at 0x8");
-_Static_assert(offsetof(MGFxHead, headerA) == 0xF8, "MGFxHead.headerA is not at 0xF8");
-_Static_assert(sizeof(MGFxHead) == 0x13C, "sizeof(MGFxHead) is not 0x13C");
-
-/* Object at minigameFxTail: the last slot, the slot pointer table and the offset/colour tables. */
-typedef struct _MGFxTail {
-    /*0x000*/ MGFxSlot slot;
-    /*0x050*/ MGFxSlot* slotPtrs[3];
-    /*0x05C*/ u8 _5C[0xC];
-    /*0x068*/ s32 offsets[54][3];
-    /*0x2F0*/ u32 colors[4];
-    /*0x300*/ f32 tail[2];
-} MGFxTail; // size: 0x308
-_Static_assert(offsetof(MGFxTail, slot) == 0x0, "MGFxTail.slot is not at 0x0");
-_Static_assert(offsetof(MGFxTail, slotPtrs) == 0x50, "MGFxTail.slotPtrs is not at 0x50");
-_Static_assert(offsetof(MGFxTail, _5C) == 0x5C, "MGFxTail._5C is not at 0x5C");
-_Static_assert(offsetof(MGFxTail, offsets) == 0x68, "MGFxTail.offsets is not at 0x68");
-_Static_assert(offsetof(MGFxTail, colors) == 0x2F0, "MGFxTail.colors is not at 0x2F0");
-_Static_assert(offsetof(MGFxTail, tail) == 0x300, "MGFxTail.tail is not at 0x300");
-_Static_assert(sizeof(MGFxTail) == 0x308, "sizeof(MGFxTail) is not 0x308");
-
 static inline void chainChomp_spawnTrailEffect(s32 duration) { ((void(*)(s32))0x80796E4C)(duration); }
 static inline int chainChomp_updateTrailEffect(MGEffect* effect) { return ((int(*)(MGEffect*))0x80796B58)(effect); }
 static inline f32 chainChomp_trailScale(s32 frame) { return ((f32(*)(s32))0x807969B0)(frame); }
 static inline void chainChomp_stopTrailEffect(void) { ((void(*)(void))0x8079698C)(); }
-static inline void piranhaPanic_updateSpitTrailEffect(void) { ((void(*)(void))0x80796710)(); }
+static inline BOOL piranhaPanic_updateSpitTrailEffect(MGTrailEffect* effect) { return ((BOOL(*)(MGTrailEffect*))0x80796710)(effect); }
 static inline Vec* minigameTrail_getPoint(u32 index) { return ((Vec*(*)(u32))0x80796684)(index); }
 static inline void minigameTrail_alloc(int count) { ((void(*)(int))0x8079661C)(count); }
 static inline void minigameTrail_finish(void) { ((void(*)(void))0x80796604)(); }
@@ -480,7 +353,7 @@ static inline void wallBall_spawnNoteBlockBurstEffect(MGWeatherCtx* ctx, Vec* po
 static inline void wallBall_initNoteBlockBurst(MGWeatherEffect* effect, MGWeatherCtx* ctx, Vec* pos) { ((void(*)(MGWeatherEffect*, MGWeatherCtx*, Vec*))0x80790298)(effect, ctx, pos); }
 static inline void wallBall_placeNoteParticle(MGWeatherEffect* effect, MGParticle* p) { ((void(*)(MGWeatherEffect*, MGParticle*))0x807900FC)(effect, p); }
 static inline void wallBall_placeBounceParticle(MGWeatherEffect* effect, MGParticle* p) { ((void(*)(MGWeatherEffect*, MGParticle*))0x8078FE18)(effect, p); }
-static inline int wallBall_updateNoteBlockBurst(MGWeatherEffect* effect) { return ((int(*)(MGWeatherEffect*))0x8078F9D4)(effect); }
+static inline BOOL wallBall_updateNoteBlockBurst(MGEffect* base) { return ((BOOL(*)(MGEffect*))0x8078F9D4)(base); }
 static inline void wallBall_updateNoteParticle(MGWeatherEffect* effect, MGParticle* p) { ((void(*)(MGWeatherEffect*, MGParticle*))0x8078F580)(effect, p); }
 static inline void wallBall_updateBounceParticle(MGWeatherEffect* effect, MGParticle* p) { ((void(*)(MGWeatherEffect*, MGParticle*))0x8078F1B4)(effect, p); }
 static inline void wallBall_updateSomePointers(void) { ((void(*)(void))0x8078F15C)(); }
@@ -494,7 +367,7 @@ static inline void starDash_randomizeSparkOrigin(MGParticle* p) { ((void(*)(MGPa
 static inline int starDash_updateSparks(MGEffect* effect) { return ((int(*)(MGEffect*))0x8078DDB8)(effect); }
 static inline void starDash_placeSparkParticle(MGParticle* p) { ((void(*)(MGParticle*))0x8078DB88)(p); }
 static inline void starDash_offsetSparkToBone(MGParticle* p) { ((void(*)(MGParticle*))0x8078DA84)(p); }
-static inline void starDash_stopSparks(s8 index) { ((void(*)(s8))0x8078DA1C)(index); }
+static inline void starDash_stopSparks(int index) { ((void(*)(int))0x8078DA1C)(index); }
 static inline void starDash_stopSparks2(s8 index) { ((void(*)(s8))0x8078D9B4)(index); }
 static inline void starDash_stopAllSparks(void) { ((void(*)(void))0x8078D928)(); }
 static inline void starDash_stopAllSparks2(void) { ((void(*)(void))0x8078D8A4)(); }
@@ -504,9 +377,9 @@ static inline void starDash_initDustParticles(MGEffect* effect, Vec* pos) { ((vo
 static inline int starDash_updateDust(MGEffect* effect) { return ((int(*)(MGEffect*))0x8078CD98)(effect); }
 static inline void starDash_stopDust(void) { ((void(*)(void))0x8078CD74)(); }
 static inline void barrelBatter_spawnBarrelExplosion(s8 index) { ((void(*)(s8))0x8078CD14)(index); }
-static inline void barrelBatter_spawnBarrelExplosionEffect(u8 index) { ((void(*)(u8))0x8078C7A4)(index); }
+static inline void barrelBatter_spawnBarrelExplosionEffect(s8 index) { ((void(*)(s8))0x8078C7A4)(index); }
 static inline void barrelBatter_initBarrelExplosion(MGEffect* effect) { ((void(*)(MGEffect*))0x8078C768)(effect); }
-static inline void barrelBatter_setupBarrelExplosion(MGEffect* effect, u8 barrelIndex) { ((void(*)(MGEffect*, u8))0x8078C4E0)(effect, barrelIndex); }
+static inline void barrelBatter_setupBarrelExplosion(MGEffect* effect, s32 barrelIndex) { ((void(*)(MGEffect*, s32))0x8078C4E0)(effect, barrelIndex); }
 static inline void barrelBatter_placeExplosionFlash(MGParticle* p) { ((void(*)(MGParticle*))0x8078C3AC)(p); }
 static inline void barrelBatter_attachExplosionToBone(MGParticle* p) { ((void(*)(MGParticle*))0x8078C354)(p); }
 static inline int barrelBatter_updateBarrelExplosion(MGEffect* effect) { return ((int(*)(MGEffect*))0x8078BF60)(effect); }

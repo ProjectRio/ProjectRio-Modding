@@ -31,6 +31,5 @@ static inline void fn_2_8515C(void) { ((void(*)(void))0x806C41F0)(); }
 static inline void fn_2_85160(void) { ((void(*)(void))0x806C41F4)(); }
 static inline void fn_2_851A8(void) { ((void(*)(void))0x806C423C)(); }
 static inline BOOL fn_2_85310(u16 unkR3, u16 buttons, u32 unkR5) { return ((BOOL(*)(u16, u16, u32))0x806C43A4)(unkR3, buttons, unkR5); }
-static inline void fn_2_854B0(void) { ((void(*)(void))0x806C4544)(); }
 
 #endif // !__MENUS_TEXT_82CF0_H_
