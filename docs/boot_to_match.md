@@ -117,7 +117,7 @@ Rosters and per-player arrays are in the game's native draft-slot order
 | stadiumCursor      | stadium-select *cursor* index, mapped through the game's own `cursorToStadIDMapping`: 0=Mario 1=Bowser 2=Wario 3=Yoshi 4=Peach 5=DK. Toy Field is not on this table; a Toy Field boot needs the `selectRandomStadium` toy-field patch instead. Written to `g_d_GameSettings.StadiumID` (`0x800E8705`). |
 | firstBatter        | Who bats when play resumes: 0 = P1, 1 = P2. On a bottom-of-inning boot this is the true home player. The code stages the true away player (`1 - firstBatter` on a bottom boot) as `home_AwaySetting` and starts play in the bottom half; see "Starting in the bottom half". `logo[]` stays P1/P2. |
 | starSkills, innings, mercy | mercy writes `runsNeededForMercy = 10` (MSSB mercy = 10 runs); 0/off handling is unverified |
-| isCpuMatch         | 1 = P1 vs CPU (P2 is the CPU). Who pitches and bats was checked with Bullpen for top and bottom boots with the human away and home, through a half change. |
+| isCpuMatch         | 1 = P1 vs CPU (P2 is the CPU). Bullpen's `bullpen.boot_check` checks top and bottom boots with the human away, home, and against a second human, through a half change: who pitches and bats, the batter, the pitcher and every fielder (logic and models). |
 | p2Port             | physical port of the second human, 2-4 (1-based)         |
 
 ### BootStateConfig
@@ -196,6 +196,38 @@ as `home_AwaySetting` and flip the half, the side and the player together.
 `TestBoot_ApplyGameState` writes the side from `bottom_of_inning` and
 `teamBatting = firstBatter` on every load frame. On a top-half boot these are
 the values the game sets anyway.
+
+#### The fielders' models
+
+Who is on the field comes from two places. The game logic (the pitcher actor,
+`g_Fielders`, the throws and catches) reads `inMemRoster[teamFielding]`. The
+fielders' *models* are loaded once, during the match load, by
+`practice_loadAllGraphics(team)`, and `challengeMapRelated` (`0x8001A6B0`, run
+from `match_flow` by way of `fn_8001AAA4`) passes it `home_AwaySetting ^ 1`:
+the team that fields in a top half. At each half after that,
+`match_transitions` reloads them for `teamFielding`.
+
+`startChallengeModeMatch` handles this by flipping `home_AwaySetting` too, at
+its end, once `match_main` has built `homeTeamInd`, the control flags and the
+logos from it (it flips it back in `exitToMenuControl`). ProjectRio-Modding#21
+missed that step: with the true away player staged, a bottom-half boot loaded
+the home team's models into the field. The home team batted and fielded, and the
+pitcher's model was the home team's pitcher, moving with the away pitcher's
+animations. Two humans or a CPU, it didn't matter.
+
+Flipping `home_AwaySetting` would have to land after `match_main` reads it and
+before the graphics load, a frame or two apart. Instead, while a bottom-half
+boot match loads, the code patches the load's one read of it
+(`0x8001A73C`, `xori r3, r0, 1` to `mr r3, r0`), so the load fields the true
+away player, and puts the instruction back when the match starts or the boot
+is abandoned. Nothing else in a match reads `home_AwaySetting`: the readers in
+the disassembly are `match_main` (`transferSomeValuesOnMatchLoad`,
+`gameInitRelated`), `challengeMapRelated`, the challenge match's own code and
+the menus.
+
+Bullpen's `bullpen.boot_check` checks a boot against its HUD at every pitch: who
+controls each side, the batter, the pitcher, and each fielder in both the game
+logic (`g_Fielders`) and the loaded models.
 
 ### Runners on base
 

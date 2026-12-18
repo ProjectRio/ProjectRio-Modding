@@ -181,6 +181,21 @@ static inline u32 tbm_runnerRestoreInstr(int i) { return (i == 0) ? 0xB0650234 :
 #define tbm_pitcherStamina(team, i) VAR_ADDRESS(u16, 0x803535D8 + ((team) * 9 + (i)) * 0x1E)
 #define TBM_STAMINA_KEEP 0xFFFF
 
+// The match load fetches the fielders' models for home_AwaySetting ^ 1, the team
+// that fields in a top half (challengeMapRelated: lbz r0, home_AwaySetting;
+// xori r3, r0, 1; bl practice_loadAllGraphics). A bottom-of-inning boot stages
+// the true away player as home_AwaySetting, and that player fields, so while the
+// boot match loads the xori becomes mr r3, r0. Everything else in the load reads
+// teamFielding. Put back when the match starts.
+#define TBM_FIELD_MODELS_TEAM_INSTR 0x8001A73C
+#define TBM_XORI_R3_R0_1            0x68030001   // the game's: home_AwaySetting ^ 1
+#define TBM_MR_R3_R0                0x7C030378   // home_AwaySetting
+
+static inline void TestBoot_RestoreFieldModelsTeam(void)
+{
+    PatchInstruction_Conditional(TBM_FIELD_MODELS_TEAM_INSTR, TBM_MR_R3_R0, TBM_XORI_R3_R0_1);
+}
+
 // Outs are applied a few seconds after the match starts: booting with outs on the board silences the first at-bat's BGM.
 #define TBM_OUTS_DELAY_FRAMES 180
 #define TBM_OUTS_BURST_FRAMES 10
@@ -260,6 +275,7 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
 {
     if (!c->apply_state || g_MenuControl.rel != FORCESWAP_REL_GAME)
     {
+        TestBoot_RestoreFieldModelsTeam();
         tbm_bootPhase = TBM_PHASE_DONE;          // left the boot match (or nothing to apply)
         return;
     }
@@ -278,6 +294,12 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
         g_GameLogic.awayTeamBattingInd_battingTeam = c->bottom_of_inning ? 0 : 1;
         g_GameLogic.teamBatting  = s->firstBatter;
         g_GameLogic.teamFielding = s->firstBatter ^ 1;
+        // The challenge match also flips home_AwaySetting once match_main has
+        // read it, so that the graphics load fields the right team. That flip
+        // would have to land between two load steps; patching the load's one
+        // read of it has no timing to get wrong.
+        if (c->bottom_of_inning)
+            PatchInstruction_Conditional(TBM_FIELD_MODELS_TEAM_INSTR, TBM_XORI_R3_R0_1, TBM_MR_R3_R0);
 
         for (int team = 0; team < 2; team++)
         {
@@ -347,7 +369,8 @@ static inline void TestBoot_ApplyGameState(const BootMatchSpec* s, const BootSta
         return;
     }
 
-    // match started: put the runner-clear instructions back
+    // match started: put the patched instructions back
+    TestBoot_RestoreFieldModelsTeam();
     for (int i = 0; i < 3; i++)
     {
         if (c->runner_present[i])
